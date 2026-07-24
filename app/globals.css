@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+/* ————————————————————————————————————————
+   unmuted. design system
+   rules: no outlines/borders — solids and glows only.
+   dark by default; [data-theme="light"] flips the whole site.
+   ———————————————————————————————————————— */
+
+:root {
+  color-scheme: dark;
+
+  /* grounds */
+  --ground: #101113;
+  --deep: #0b0c0d;
+  --surface: #17181b;
+
+  /* text */
+  --text-hi: #f4f4f2;
+  --text-mid: #b9bcc1;
+  --text-low: #7d828a;
+  /* the quietest text tier (mono-label timestamps, copyright line) —
+     lightened from the original #5a5f66, which measured 2.94:1 against
+     --ground and failed WCAG AA even for large text */
+  --text-quiet: #7a7f87;
+
+  /* brand orange and "good news" green as used for TEXT (mono-label
+     eyebrows, metric callouts, checkmarks) — both fine as-is on dark
+     grounds/surfaces, see the light-theme block for why they need their
+     own values there */
+  --signal: #e85d11;
+  --positive: #43a56c;
+
+  /* surfaces: layered charcoal with a lit top edge (glow, not outline) */
+  --surface-grad: linear-gradient(180deg, #1c1d21 0%, #141518 100%);
+  --surface-grad-2: linear-gradient(180deg, #202127 0%, #17181b 100%);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 32px 80px rgba(0, 0, 0, 0.6),
+    0 0 48px rgba(232, 93, 17, 0.1);
+  --shadow-pill:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 40px rgba(0, 0, 0, 0.45);
+  --glow-signal: 0 0 48px rgba(232, 93, 17, 0.18);
+  --pill-bg: rgba(20, 21, 24, 0.72);
+  /* the nav pill once scrolled past the hero — more opaque/present,
+     same color, so the nav feels like it "arrives" instead of sitting
+     static the whole page */
+  --pill-bg-scrolled: rgba(20, 21, 24, 0.92);
+
+  --grain-opacity: 0.035;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --ground: #f4f4f2;
+  --deep: #ececea;
+  --surface: #ffffff;
+
+  --text-hi: #101113;
+  --text-mid: #3f4348;
+  /* darkened from the dark-theme hex it used to share — that value only
+     hit 3.51:1 against this theme's much lighter --ground and failed AA */
+  --text-low: #646870;
+  /* the original dark-theme steel value already clears AA comfortably
+     against this light ground (5.85:1), so it carries over unchanged */
+  --text-quiet: #5a5f66;
+
+  /* darker than the dark-theme hex both of these share — the originals
+     only measured 3.18:1 (signal) and 2.79:1 (positive) against this
+     theme's light ground as plain text, failing WCAG AA. Same hue,
+     deep enough to clear 4.5:1 everywhere they're used as text,
+     including inside the translucent-orange badge backgrounds. */
+  --signal: #a8460a;
+  --positive: #237046;
+
+  --surface-grad: linear-gradient(180deg, #ffffff 0%, #f8f8f6 100%);
+  --surface-grad-2: linear-gradient(180deg, #ffffff 0%, #f2f2f0 100%);
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 24px 60px rgba(16, 17, 19, 0.1);
+  --card-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 32px 80px rgba(16, 17, 19, 0.14),
+    0 0 48px rgba(232, 93, 17, 0.12);
+  --shadow-pill:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 12px 40px rgba(16, 17, 19, 0.12);
+  --glow-signal: 0 0 48px rgba(232, 93, 17, 0.16);
+  --pill-bg: rgba(255, 255, 255, 0.72);
+  --pill-bg-scrolled: rgba(255, 255, 255, 0.92);
+
+  --grain-opacity: 0.03;
+}
+
+@theme {
+  --color-ink: var(--ground);
+  --color-void: var(--deep);
+  --color-card: var(--surface);
+  --color-paper: var(--text-hi);
+  --color-fog: var(--text-mid);
+  --color-mist: var(--text-low);
+  --color-steel: var(--text-quiet);
+  --color-signal: var(--signal);
+  --color-signal-hot: #f06a1d;
+  --color-positive: var(--positive);
+
+  /* exactly two typefaces, both self-hosted — see app/layout.tsx */
+  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, monospace;
+
+  /* one headline scale, three tiers — replaces the ~8 near-duplicate
+     clamp() values each section used to invent for itself */
+  /* the 2.7rem floor this used to have was fine on tablet/desktop widths
+     but forced 43px text into a 320-375px column — long four-word phrases
+     like "Now become the name" wrapped mid-phrase into an oddly tall,
+     staccato stack. 1.6rem keeps every phrase on one line down to a
+     320px-wide phone (tested), and the vw/max terms are untouched so
+     tablet and desktop look exactly as before. */
+  --text-hero: clamp(1.6rem, 6.8vw, 5.2rem);
+  --text-section: clamp(2.25rem, 5.2vw, 4rem);
+  --text-subhead: clamp(1.9rem, 4.2vw, 3rem);
+}
+
+/* smooth scrolling is owned entirely by Lenis (wheel input + anchor
+   links via its anchors:true option) — html-level smooth-behavior is
+   NOT used because it also hijacks Next.js's programmatic scroll-to-top
+   on route changes, turning an instant reset into a visible, janky
+   scroll animation from wherever the previous page had scrolled to. */
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--ground);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #e85d11;
+  color: #0b0c0d;
+}
+
+:focus-visible {
+  /* Tailwind's transition-colors/transition-all utilities explicitly list
+     outline-color among their transitioned properties — combined with
+     !important below, that leaves outline-color computing unreliably on
+     any element carrying one of those classes. Excluding outline-* from
+     the transition while focused makes the ring apply instantly instead,
+     without touching the element's own hover transitions. */
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, transform, box-shadow, opacity !important;
+  outline-width: 2px !important;
+  outline-style: solid !important;
+  outline-color: #e85d11 !important;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* ————————————————————————————————————————
+   type
+   ———————————————————————————————————————— */
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-weight: 600;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+/* headline accent word — solid signal with a soft bloom */
+.glow-word {
+  color: #e85d11;
+  text-shadow: 0 0 60px rgba(232, 93, 17, 0.4);
+}
+
+/* ————————————————————————————————————————
+   surfaces — solids + glows, never outlines
+   ———————————————————————————————————————— */
+
+.card-surface {
+  background: var(--surface-grad);
+  box-shadow: var(--card-shadow);
+}
+
+.card-surface-2 {
+  background: var(--surface-grad-2);
+  box-shadow: var(--card-shadow);
+}
+
+.card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.21, 0.6, 0.35, 1),
+    box-shadow 0.35s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* solid CTA with ember glow */
+.btn-signal {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f06a1d, #d95208);
+  color: #0b0c0d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 8px 28px rgba(232, 93, 17, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-signal:hover {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 10px 40px rgba(232, 93, 17, 0.55);
+}
+
+/* pressed state reads on top of :hover since it comes later in the
+   cascade — gives buttons a tactile "give" instead of just a hover glow */
+.btn-signal:active {
+  transform: scale(0.97);
+}
+
+/* a light diagonal sweep on hover — same technique as TrustBar's
+   scroll-triggered shine, just hover-driven here */
+.btn-signal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-signal:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.11);
+  transform: scale(1.02);
+}
+
+.btn-ghost:active {
+  transform: scale(0.96);
+}
+
+[data-theme="light"] .btn-ghost {
+  background: rgba(16, 17, 19, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="light"] .btn-ghost:hover {
+  background: rgba(16, 17, 19, 0.12);
+}
+
+/* ————————————————————————————————————————
+   texture
+   ———————————————————————————————————————— */
+
+/* every caller already sets its own position (fixed/absolute/relative) via
+   a Tailwind utility class — .grain must NOT declare position itself, or
+   this rule's later cascade position silently overwrites that utility */
+.grain {
+  isolation: isolate;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+.vignette::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 115% at 50% 40%,
+    transparent 55%,
+    color-mix(in srgb, var(--deep) 62%, transparent) 100%
+  );
+}
+
+/* warm ember bleed — light leaking across a dark studio.
+   layered, low-alpha, oversized radials: no visible edges.
+   NOTE: base color is always --ground, matching every plain section —
+   these are accent overlays, never a different page background. */
+.ember-glow {
+  background:
+    radial-gradient(
+      110% 70% at 50% 160%,
+      rgba(232, 93, 17, 0.14) 0%,
+      rgba(196, 74, 10, 0.06) 38%,
+      rgba(120, 46, 8, 0.025) 60%,
+      transparent 78%
+    ),
+    radial-gradient(
+      70% 45% at 50% -38%,
+      rgba(244, 244, 242, 0.03) 0%,
+      transparent 70%
+    ),
+    var(--ground);
+}
+
+.ember-top {
+  background:
+    radial-gradient(
+      110% 65% at 50% -52%,
+      rgba(232, 93, 17, 0.1) 0%,
+      rgba(196, 74, 10, 0.04) 40%,
+      transparent 72%
+    ),
+    var(--ground);
+}
+
+/* ————————————————————————————————————————
+   motion
+   ———————————————————————————————————————— */
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--tilt, 0deg)); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 93, 17, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(232, 93, 17, 0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 30px rgba(232, 93, 17, 0.22);
+  }
+  50% {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 55px rgba(232, 93, 17, 0.42);
+  }
+}
+
+@keyframes rec-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.25; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.94) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.25s ease-out both; }
+.animate-scale-in { animation: scale-in 0.28s cubic-bezier(0.21, 0.6, 0.35, 1) both; }
+
+/* per-route fade — PageTransition.tsx remounts this div (keyed on
+   pathname) on every navigation, restarting the animation. Enter-only,
+   no exit phase, so this doesn't need AnimatePresence.
+   Opacity-only, deliberately: animating `transform` here (even a subtle
+   rise that ends at translateY(0)) keeps this ancestor's containing
+   block "primed" for the animation's full fill duration, which silently
+   breaks position:sticky in every descendant — including HowItWorks'
+   scroll-pinned illustration. Fine print, but it cost a real bug once. */
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-transition {
+  animation: page-in 0.55s cubic-bezier(0.21, 0.6, 0.35, 1) both;
+}
+
+.animate-drift { animation: drift 7s ease-in-out infinite; }
+.animate-rec { animation: rec-blink 1.6s steps(1) infinite; }
+.animate-pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2.8s ease-in-out infinite; }
+
+/* opening ident — hidden instantly for repeat visits (class set pre-hydration) */
+.ident-done #ident {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ident { display: none; }
+  .animate-drift,
+  .animate-rec,
+  .animate-pulse-dot,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+  .btn-signal::after {
+    display: none;
+  }
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* orange underline sweep on links */
+.link-orange {
+  background-image: linear-gradient(#e85d11, #e85d11);
+  background-repeat: no-repeat;
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  transition: background-size 0.25s ease;
+  padding-bottom: 2px;
+}
+
+.link-orange:hover {
+  background-size: 100% 1.5px;
+}
