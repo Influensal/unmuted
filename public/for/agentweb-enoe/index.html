@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Andrey's content plan · unmuted.</title>
+<meta name="description" content="The Y Combinator announcement went out on November 15, and your Demo Day is still ahead. If people know your story before the batch goes on stage, they&#39;ll already be paying attention when you do.">
+<meta property="og:title" content="Andrey's content plan">
+<meta property="og:description" content="The Y Combinator announcement went out on November 15, and your Demo Day is still ahead. If people know your story before the batch goes on stage, they&#39;ll already be paying attention when you do.">
+<meta property="og:site_name" content="unmuted.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #101113; --deep: #0b0c0d; --surface: #17181b;
+    --text-hi: #f4f4f2; --text-mid: #b9bcc1; --text-low: #7d828a; --text-quiet: #7a7f87;
+    --signal: #e85d11; --signal-hot: #f06a1d; --positive: #43a56c;
+    --surface-grad: linear-gradient(180deg, #1c1d21 0%, #141518 100%);
+    --surface-grad-2: linear-gradient(180deg, #202127 0%, #17181b 100%);
+    --card-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.5);
+    --card-shadow-hover: inset 0 1px 0 rgba(255,255,255,.09), 0 32px 80px rgba(0,0,0,.6), 0 0 48px rgba(232,93,17,.1);
+    --ease: cubic-bezier(0.21, 0.6, 0.35, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+  body { margin: 0; background: var(--ground); color: var(--text-mid); font: 400 17px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+  .mono-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: var(--text-low); }
+  .display { font-family: Inter, system-ui, sans-serif; letter-spacing: -0.03em; line-height: 1.02; font-weight: 600; color: var(--text-hi); text-wrap: balance; margin: 0; }
+  .glow-word { color: var(--signal); text-shadow: 0 0 60px rgba(232,93,17,.4); }
+  .card { background: var(--surface-grad); box-shadow: var(--card-shadow); border-radius: 22px; }
+  .card-hover { transition: transform .35s var(--ease), box-shadow .35s ease; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+
+  /* atmosphere */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .045; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 240px 240px; }
+  .ember-top { background: radial-gradient(110% 65% at 50% -52%, rgba(232,93,17,.16) 0%, rgba(196,74,10,.05) 40%, transparent 72%), var(--ground); }
+  .ember-glow { background: radial-gradient(110% 70% at 50% 160%, rgba(232,93,17,.18) 0%, rgba(196,74,10,.07) 38%, rgba(120,46,8,.03) 60%, transparent 78%), var(--ground); }
+
+  /* nav pill */
+  .nav { position: sticky; top: 14px; z-index: 50; display: flex; justify-content: center; padding-top: 14px; }
+  .pill { display: flex; align-items: center; gap: 18px; padding: 9px 10px 9px 20px; border-radius: 999px; background: rgba(20,21,24,.82);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.45); }
+  .wordmark { font-weight: 800; font-size: 19px; letter-spacing: -0.04em; color: var(--text-hi); text-decoration: none; }
+  .wordmark span { color: var(--signal); }
+  .pill .mono-label { font-size: .66rem; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .btn-signal { position: relative; overflow: hidden; background: linear-gradient(180deg, #f06a1d, #d95208); color: #0b0c0d;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(232,93,17,.35); transition: transform .2s ease, box-shadow .25s ease; }
+  .btn-signal:hover { transform: scale(1.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 40px rgba(232,93,17,.55); }
+  .btn-signal:active { transform: scale(.97); }
+  .btn-signal::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%); transition: transform .6s ease;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
+  .btn-signal:hover::after { transform: translateX(100%); }
+  .btn-sm { padding: 8px 16px; font-size: 14px; }
+  .btn-lg { padding: 18px 32px; font-size: 17px; }
+
+  /* hero */
+  .hero { padding: 88px 0 80px; text-align: center; }
+  .rec { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 12px var(--signal); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.6rem); margin: 26px auto 0; max-width: 20ch; }
+  .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--text-mid); max-width: 44ch; margin: 26px auto 0; text-wrap: pretty; }
+  .meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin-top: 34px; }
+  .meta b { color: var(--text-hi); font-weight: 500; }
+
+  /* the read */
+  section { padding: 72px 0; }
+  .eyebrow { display: block; margin-bottom: 18px; }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.4rem); max-width: 22ch; }
+  .read { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .read .card { padding: 34px; }
+  .read p.big { margin: 14px 0 0; color: var(--text-hi); font-size: clamp(1.1rem, 1.9vw, 1.32rem); line-height: 1.5; letter-spacing: -0.01em; text-wrap: pretty; }
+  .read .card.hot { background: radial-gradient(120% 90% at 100% 0%, rgba(232,93,17,.16), transparent 60%), var(--surface-grad-2); }
+
+  /* month strip */
+  .month { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+  .week { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.025); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .week .slots { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-grad); box-shadow: var(--card-shadow); text-decoration: none;
+    font-size: 14px; color: var(--text-hi); transition: transform .3s var(--ease); }
+  .slot:hover { transform: translateX(3px); }
+  .slot .n { font: 500 12px "JetBrains Mono", monospace; color: var(--text-low); }
+  .slot.reel-slot { background: linear-gradient(180deg, #f06a1d, #c94c07); color: #0b0c0d; box-shadow: 0 8px 28px rgba(232,93,17,.3); }
+  .slot.reel-slot .n { color: rgba(11,12,13,.65); }
+
+  /* posts */
+  .posts { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+  .post { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; overflow: hidden; scroll-margin-top: 96px; }
+  .mock { padding: 30px 32px; background: var(--surface-grad-2); }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #0b0c0d; font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    background: linear-gradient(140deg, #f06a1d, #b8460a); box-shadow: 0 0 0 3px rgba(232,93,17,.15); }
+  .who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .who .plat { margin-left: auto; display: flex; gap: 6px; }
+  .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.06); color: var(--text-hi); }
+  .ico svg { width: 14px; height: 14px; fill: currentColor; }
+  .hook { margin: 22px 0 0; color: var(--text-hi); font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.42; letter-spacing: -0.015em; font-weight: 500; white-space: pre-line; text-wrap: pretty; }
+  .more { color: var(--text-low); font-size: 15px; margin-top: 10px; }
+  .eng { display: flex; gap: 22px; margin-top: 22px; padding-top: 16px; color: var(--text-quiet); font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .why { padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .why .num { position: absolute; top: 14px; right: 24px; font: 600 5.5rem/1 Inter, sans-serif; letter-spacing: -0.06em; color: rgba(255,255,255,.035); }
+  .why p { margin: 12px 0 0; font-size: 16px; text-wrap: pretty; }
+  .why .when { margin-top: 22px; color: var(--signal); }
+
+  /* reel */
+  .reel { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; margin-top: 44px; scroll-margin-top: 96px; }
+  .phone { position: relative; aspect-ratio: 9 / 16; border-radius: 36px; padding: 10px; background: linear-gradient(180deg, #26272c, #141518);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(232,93,17,.22); transform: rotate(-3deg); transition: transform .5s var(--ease); }
+  .phone:hover { transform: rotate(0deg) scale(1.02); }
+  .screen { position: relative; height: 100%; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(90% 60% at 30% 20%, rgba(240,106,29,.55), transparent 60%), radial-gradient(80% 60% at 80% 90%, rgba(120,46,8,.8), transparent 70%), #0b0c0d; }
+  .screen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75)); }
+  .screen .top { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .screen .cap { position: absolute; left: 18px; right: 18px; bottom: 54px; color: #fff; font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .screen .bar { position: absolute; left: 18px; right: 18px; bottom: 28px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .screen .bar i { display: block; height: 100%; width: 0; background: var(--signal-hot); animation: play 9s linear infinite; }
+  @keyframes play { to { width: 100%; } }
+  .reel h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 16px 0 0; }
+  .reel p.concept { margin: 20px 0 0; font-size: 18px; white-space: pre-line; text-wrap: pretty; max-width: 56ch; }
+
+  /* cta */
+  .cta { text-align: center; padding: 120px 0 110px; }
+  .cta h2 { font-size: clamp(1.8rem, 4.4vw, 3.2rem); max-width: 18ch; margin: 0 auto; }
+  .cta p { max-width: 46ch; margin: 22px auto 34px; font-size: 18px; text-wrap: pretty; }
+  .cta .fine { font-size: 14px; color: var(--text-low); margin: 18px auto 0; }
+  footer { padding: 28px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--deep); }
+  footer .mono-label { color: var(--text-quiet); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .phone { transform: none; }
+  }
+  @media (max-width: 860px) {
+    .read, .post { grid-template-columns: 1fr; }
+    .month { grid-template-columns: 1fr 1fr; }
+    .reel { grid-template-columns: 1fr; gap: 36px; justify-items: center; }
+    .reel > div:last-child { justify-self: stretch; }
+    .phone { width: min(260px, 70vw); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 56px 0 48px; }
+    section { padding: 48px 0; }
+    .read .card, .mock, .why { padding: 24px 22px; }
+    .month { grid-template-columns: 1fr; }
+    .pill .mono-label { display: none; }
+    .cta { padding: 80px 0 72px; }
+    .btn-lg { padding: 16px 26px; }
+  }
+</style>
+</head>
+<body>
+  <div class="nav"><div class="pill">
+    <a class="wordmark" href="https://www.unmutedstudio.com">unmuted<span>.</span></a>
+    <span class="mono-label">for Andrey</span>
+    <a class="btn btn-signal btn-sm" href="https://unmutedstudio.com/start">Book a call</a>
+  </div></div>
+
+  <header class="hero ember-top grain">
+    <div class="wrap">
+      <span class="rec mono-label"><span class="dot"></span>content plan · AgentWeb</span>
+      <h1 class="display">The founder who skipped his own <span class="glow-word">graduation.</span></h1>
+      <p class="lede">Five posts and one reel for this month, built from things you've already said and done. Nothing here is made up.</p>
+      <div class="meta mono-label">
+        <span>for <b>Andrey Marey</b></span>
+        <span>5 posts <b>+</b> 1 reel</span>
+        <span>about <b>4 weeks</b></span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow mono-label">the read</span>
+      <h2 class="display section-title">Where you stand, and why it matters now.</h2>
+      <div class="read">
+        <div class="card"><span class="mono-label">where you are</span><p class="big">You have at least 7 LinkedIn posts, 5 of them in the last 90 days, and we couldn&#39;t find any on X. The launch and the Y Combinator news are real moments that most people haven&#39;t heard you tell in your own words.</p></div>
+        <div class="card hot"><span class="mono-label" style="color:var(--signal)">why now</span><p class="big">The Y Combinator announcement went out on November 15, and your Demo Day is still ahead. If people know your story before the batch goes on stage, they&#39;ll already be paying attention when you do.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow mono-label">the month</span>
+      <h2 class="display section-title">One month, mapped out.</h2>
+      <div class="month">
+        
+        <div class="week">
+          <span class="mono-label">week 1</span>
+          <div class="slots">
+            
+            <a class="slot" href="#post-1"><span class="n">Mon</span>Post 1 · X</a>
+            
+            <a class="slot" href="#post-2"><span class="n">Wed</span>Post 2 · X</a>
+            
+            
+          </div>
+        </div>
+        
+        <div class="week">
+          <span class="mono-label">week 2</span>
+          <div class="slots">
+            
+            <a class="slot" href="#post-3"><span class="n">Mon</span>Post 3 · LinkedIn</a>
+            
+            
+          </div>
+        </div>
+        
+        <div class="week">
+          <span class="mono-label">week 3</span>
+          <div class="slots">
+            
+            <a class="slot" href="#post-4"><span class="n">Thu</span>Post 4 · LinkedIn</a>
+            
+            <a class="slot reel-slot" href="#reel"><span class="n">Fri</span>The reel</a>
+          </div>
+        </div>
+        
+        <div class="week">
+          <span class="mono-label">week 4</span>
+          <div class="slots">
+            
+            <a class="slot" href="#post-5"><span class="n">Tue</span>Post 5 · X + LinkedIn</a>
+            
+            
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow mono-label">the posts</span>
+      <h2 class="display section-title">Five posts, in <span class="glow-word">your</span> voice.</h2>
+      <div class="posts">
+        
+        <article class="post card card-hover" id="post-1">
+          <div class="mock">
+            <div class="who">
+              <div class="avatar">AM</div>
+              <div><div class="name">Andrey Marey</div><div class="sub">AgentWeb</div></div>
+              <div class="plat">
+                <span class="ico" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></span>
+                
+              </div>
+            </div>
+            <p class="hook">i left santa clara one year before my degree.
+i told myself i wouldn&#39;t walk the graduation stage. i had a company to start.</p>
+            <div class="more">…the rest we write with you</div>
+            <div class="eng mono-label"><span>reply</span><span>repost</span><span>like</span><span>share</span></div>
+          </div>
+          <div class="why">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="mono-label">origin · why this works</span>
+            <p>Gives a founder-story hook that stands on its own, aimed at people who wonder why someone would leave a degree this close to done, including students and early hires.</p>
+            <span class="when mono-label">week 1 · Mon · X</span>
+          </div>
+        </article>
+        
+        <article class="post card card-hover" id="post-2">
+          <div class="mock">
+            <div class="who">
+              <div class="avatar">AM</div>
+              <div><div class="name">Andrey Marey</div><div class="sub">AgentWeb</div></div>
+              <div class="plat">
+                <span class="ico" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></span>
+                
+              </div>
+            </div>
+            <p class="hook">all agentic browsers are going to die.
+cost and speed. screenshot-and-mouse computer use takes around 30 to 40 seconds a task.</p>
+            <div class="more">…the rest we write with you</div>
+            <div class="eng mono-label"><span>reply</span><span>repost</span><span>like</span><span>share</span></div>
+          </div>
+          <div class="why">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="mono-label">contrarian · why this works</span>
+            <p>Takes a clear side against the approach most of the agent market is building on, which pulls in developers and AI teams who already feel that pain.</p>
+            <span class="when mono-label">week 1 · Wed · X</span>
+          </div>
+        </article>
+        
+        <article class="post card card-hover" id="post-3">
+          <div class="mock">
+            <div class="who">
+              <div class="avatar">AM</div>
+              <div><div class="name">Andrey Marey</div><div class="sub">AgentWeb</div></div>
+              <div class="plat">
+                
+                <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+              </div>
+            </div>
+            <p class="hook">At a To Data &amp; Beyond talk, I ran a live demo.
+Claude collected 661 pages and sent a connection request. It took 23 AgentWeb calls and about $1.15.</p>
+            <div class="more">…the rest we write with you</div>
+            <div class="eng mono-label"><span>reply</span><span>repost</span><span>like</span><span>share</span></div>
+          </div>
+          <div class="why">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="mono-label">proof · why this works</span>
+            <p>Turns a hard number into a scene people can picture, which speaks to operators and buyers who need to see work get done on real sites, not just read claims.</p>
+            <span class="when mono-label">week 2 · Mon · LinkedIn</span>
+          </div>
+        </article>
+        
+        <article class="post card card-hover" id="post-4">
+          <div class="mock">
+            <div class="who">
+              <div class="avatar">AM</div>
+              <div><div class="name">Andrey Marey</div><div class="sub">AgentWeb</div></div>
+              <div class="plat">
+                
+                <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+              </div>
+            </div>
+            <p class="hook">The launch video took about 2 hours to film, with about 6 hours of prep and no studio.
+My tweets had been getting around 1k views. That video passed half a million.</p>
+            <div class="more">…the rest we write with you</div>
+            <div class="eng mono-label"><span>reply</span><span>repost</span><span>like</span><span>share</span></div>
+          </div>
+          <div class="why">
+            <span class="num" aria-hidden="true">04</span>
+            <span class="mono-label">behind the scenes · why this works</span>
+            <p>Shows how the work actually got made, which reaches founders and marketers who are deciding whether they can film their own content without a production team.</p>
+            <span class="when mono-label">week 3 · Thu · LinkedIn</span>
+          </div>
+        </article>
+        
+        <article class="post card card-hover" id="post-5">
+          <div class="mock">
+            <div class="who">
+              <div class="avatar">AM</div>
+              <div><div class="name">Andrey Marey</div><div class="sub">AgentWeb</div></div>
+              <div class="plat">
+                <span class="ico" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></span>
+                <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+              </div>
+            </div>
+            <p class="hook">I lived in a hacker hotel in Finland.
+I shipped three startups before I turned 20.</p>
+            <div class="more">…the rest we write with you</div>
+            <div class="eng mono-label"><span>reply</span><span>repost</span><span>like</span><span>share</span></div>
+          </div>
+          <div class="why">
+            <span class="num" aria-hidden="true">05</span>
+            <span class="mono-label">personal · why this works</span>
+            <p>Shows an unusual path that makes people curious about you as a person, which helps with hires who want to work with someone who moves fast and with investors looking at the founder, not just the product.</p>
+            <span class="when mono-label">week 4 · Tue · X + LinkedIn</span>
+          </div>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="ember-glow grain">
+    <div class="wrap">
+      <div class="reel" id="reel">
+        <div class="phone" aria-hidden="true"><div class="screen">
+          <div class="top"><span class="rec mono-label" style="background:rgba(0,0,0,.35);color:#fff"><span class="dot"></span>rec</span><span class="mono-label" style="color:#fff">0:40</span></div>
+          <div class="cap">661 pages, 23 calls, $1.15</div>
+          <div class="bar"><i></i></div>
+        </div></div>
+        <div>
+          <span class="mono-label">the reel · filmed with you</span>
+          <h3 class="display">661 pages, 23 calls, $1.15</h3>
+          <p class="concept">Screen-record a live run of an agent collecting pages and sending a connection request on LinkedIn, with the cost counter visible in the corner. Cut to you on camera saying what the run just did and why clicking through screenshots would have been slower and more expensive. The payoff is the number on screen: it&#39;s the same run you showed at the To Data &amp; Beyond talk, and people can watch it happen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta ember-glow grain">
+    <div class="wrap">
+      <span class="eyebrow mono-label">your move</span>
+      <h2 class="display">Want these made <span class="glow-word">with you?</span></h2>
+      <p>We plan, film, write and post it with you. 20 minutes to see if it fits.</p>
+      <a class="btn btn-signal btn-lg" href="https://unmutedstudio.com/start">Book a 20-min call →</a>
+      <p class="fine">Made for Andrey only. This page isn't public or indexed.</p>
+    </div>
+  </section>
+
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+    <span class="mono-label">made for Andrey by unmuted.</span>
+    <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
+  </div></footer>
+</body>
+</html>
