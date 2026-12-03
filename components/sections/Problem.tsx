@@ -85,20 +85,24 @@ export default function Problem() {
           </p>
         </Reveal>
 
-        {/* three quiet columns, not boxes: a short rule, a title, a line.
-            The orange does the work; the layout stays out of its way. */}
-        <div className="mx-auto mt-20 grid max-w-4xl gap-14 text-left sm:mt-24 md:grid-cols-3 md:gap-12">
+        {/* three cards, with room around them: wide gaps and generous inner
+            padding keep them from crowding the paragraph above */}
+        <div className="mx-auto mt-20 grid max-w-5xl gap-6 text-left sm:mt-24 md:grid-cols-3 md:gap-8">
           {WINDOW_CARDS.map((c, i) => (
-            <Reveal key={c.title} delay={0.1 + i * 0.07}>
-              <span
-                className="block h-0.5 w-10 rounded-full"
-                style={{ background: "rgba(11,12,13,0.45)" }}
-                aria-hidden="true"
-              />
-              <h3 className="font-display mt-6 text-2xl">{c.title}</h3>
-              <p className="mt-3 text-[1.02rem] font-medium leading-relaxed opacity-75">
-                {c.body}
-              </p>
+            <Reveal key={c.title} delay={0.1 + i * 0.07} className="flex">
+              <div
+                className="flex w-full flex-col rounded-3xl p-8 sm:p-9"
+                style={{
+                  background: "rgba(11,12,13,0.1)",
+                  boxShadow:
+                    "inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 40px rgba(120,40,0,0.18)",
+                }}
+              >
+                <h3 className="font-display text-2xl">{c.title}</h3>
+                <p className="mt-3 text-[1.02rem] font-medium leading-relaxed opacity-80">
+                  {c.body}
+                </p>
+              </div>
             </Reveal>
           ))}
         </div>

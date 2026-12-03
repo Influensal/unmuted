@@ -42,7 +42,9 @@ export default function ClientStory() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid items-center gap-10 text-left lg:grid-cols-[1.3fr_1fr] lg:gap-14">
+        {/* the testimonial is a portrait (9:16) phone video, so it sits in a
+            fixed-width column beside the quote instead of filling a 16:9 frame */}
+        <div className="mx-auto mt-16 grid max-w-4xl items-center gap-12 text-left lg:grid-cols-[340px_1fr] lg:gap-20">
           <Reveal delay={0.1}>
             {/* self-hosted, click to play with sound: no autoplay */}
             <video
@@ -50,7 +52,7 @@ export default function ClientStory() {
               playsInline
               preload="metadata"
               poster={poster}
-              className="aspect-video w-full rounded-[28px] bg-black object-cover"
+              className="mx-auto aspect-[478/850] w-full max-w-[340px] rounded-[28px] bg-black object-cover"
               style={{ boxShadow: "var(--card-shadow)" }}
               aria-label={`${NAME}, ${COMPANIES}, on working with Unmuted`}
             >
@@ -59,12 +61,12 @@ export default function ClientStory() {
                 <track kind="captions" src={CAPTIONS} srcLang="en" label="English" default />
               )}
             </video>
-            <p className="mt-4 text-[0.95rem] text-fog">
+            <p className="mx-auto mt-5 max-w-[340px] text-center text-[0.95rem] text-fog lg:text-left">
               <span className="font-semibold text-paper">{NAME}</span>, {COMPANIES}
             </p>
           </Reveal>
 
-          <Reveal delay={0.16}>
+          <Reveal delay={0.16} className={QUOTE ? "" : "hidden lg:block"}>
             <figure>
               {QUOTE && (
                 <blockquote
@@ -74,9 +76,9 @@ export default function ClientStory() {
                   &ldquo;{QUOTE}&rdquo;
                 </blockquote>
               )}
-              <figcaption className={QUOTE ? "mt-6" : ""}>
-                <p className="font-semibold text-paper">{NAME}</p>
-                <p className="mt-1 text-fog">{COMPANIES}</p>
+              <figcaption className={QUOTE ? "mt-8" : ""}>
+                <p className="font-display text-2xl text-paper">{NAME}</p>
+                <p className="mt-2 text-lg text-fog">{COMPANIES}</p>
               </figcaption>
             </figure>
           </Reveal>
