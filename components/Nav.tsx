@@ -7,12 +7,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { LogoLockup } from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
-/* only the destinations that actually matter for a decision, not every
-   anchor on the homepage: two links and the CTA keeps the pill calm */
-const LINKS = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "How it works", href: "/#how" },
-];
+/* the one destination that matters for a decision; everything else is a
+   scroll away on the homepage. Keeps the pill calm. */
+const LINKS = [{ label: "Pricing", href: "/pricing" }];
 
 /* the mobile overlay is the same list plus the CTA — big stacked
    headlines, so no more than this */
@@ -81,7 +78,7 @@ export default function Nav() {
           initial={reduced ? false : { opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.21, 0.6, 0.35, 1] }}
-          className="flex w-full max-w-[860px] items-center justify-between gap-4 rounded-full py-2 pl-6 pr-2 backdrop-blur-xl transition-[background-color,box-shadow] duration-300"
+          className="flex w-full max-w-[860px] items-center justify-between gap-4 rounded-full py-2 pl-6 pr-2 backdrop-blur-xl transition-[background-color,box-shadow] duration-300 lg:grid lg:grid-cols-[1fr_auto_1fr]"
           style={{
             background: scrolled ? "var(--pill-bg-scrolled)" : "var(--pill-bg)",
             boxShadow: scrolled
@@ -92,13 +89,15 @@ export default function Nav() {
           <Link
             href="/"
             aria-label="unmuted, home"
-            className="text-paper"
+            className="justify-self-start text-paper"
             onClick={() => setOpen(false)}
           >
             <LogoLockup textClass="text-[1.15rem]" />
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          {/* -translate-x-2 cancels the pill's uneven padding (pl-6 vs pr-2 =
+              8px of drift in the grid's middle), so this sits dead center */}
+          <div className="hidden items-center gap-7 lg:flex lg:-translate-x-2">
             {LINKS.map((l) => {
               const active = pathname === l.href;
               return (
@@ -116,7 +115,7 @@ export default function Nav() {
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-self-end gap-2">
             <ThemeToggle className="hidden sm:flex" />
             <Link
               href="/start"
