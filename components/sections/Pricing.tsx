@@ -8,23 +8,26 @@ import Reveal from "../Reveal";
 export const PLANS = [
   {
     name: "Signal",
+    slug: "signal",
     price: "$2,500",
     list: "$3,000",
-    blurb: "Your voice, live on every channel.",
+    blurb: "Start showing up while your raise is still news.",
     features: [
       "6–10 edited short videos/mo",
       "8–12 LinkedIn posts, 15–20 tweets",
       "publishing across LinkedIn, X, Instagram",
       "monthly results report",
     ],
-    cta: "Start with Signal",
+    cta: "Book a call for Signal",
+    badge: null,
     featured: false,
   },
   {
     name: "Engine",
+    slug: "engine",
     price: "$5,000",
     list: "$6,000",
-    blurb: "The full media department.",
+    blurb: "For founders selling and hiring at the same time.",
     features: [
       "20–25 edited short videos/mo",
       "12–16 LinkedIn posts, 25–35 tweets",
@@ -32,21 +35,24 @@ export const PLANS = [
       "daily engagement across all channels",
       "monthly results report",
     ],
-    cta: "Start with Engine",
+    cta: "Book a call for Engine",
+    badge: "Best fit after a seed round",
     featured: true,
   },
   {
     name: "Broadcast",
+    slug: "broadcast",
     price: "$8,500",
     list: "$10,000",
-    blurb: "Own the whole conversation.",
+    blurb: "For founders heading into their Series A.",
     features: [
       "everything in Engine, plus",
       "2–4 long-form pieces/mo",
       "podcast placement, 2 bookings/mo",
       "dedicated senior strategist",
     ],
-    cta: "Start with Broadcast",
+    cta: "Book a call for Broadcast",
+    badge: null,
     featured: false,
   },
 ];
@@ -96,11 +102,11 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
   return (
     <section
       id="pricing"
-      className={`ember-top grain relative scroll-mt-24 text-center ${standalone ? "pb-20 pt-32 sm:pb-28 sm:pt-44" : "py-20 sm:py-36"}`}
+      className={`ember-top grain relative scroll-mt-24 text-center ${standalone ? "pb-24 pt-32 sm:pb-28 sm:pt-44" : "py-24 sm:py-36"}`}
     >
       <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
-          <p className="mono-label text-signal">§06 / pricing</p>
+          <p className="mono-label text-signal">pricing</p>
         </Reveal>
         <Reveal delay={0.06}>
           <Heading className="font-display text-section mx-auto mt-4 max-w-3xl text-paper">
@@ -110,8 +116,8 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
         </Reveal>
         <Reveal delay={0.12}>
           <p className="measure mx-auto mt-6 text-lg text-fog">
-            Public and fixed. Founding rates lock forever for the first
-            twenty founders.
+            Public and fixed. Founding rates are locked for life for the first
+            20 founders.
           </p>
         </Reveal>
 
@@ -139,7 +145,7 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
                       }),
                 }}
               >
-                {plan.featured && (
+                {plan.badge && (
                   <p
                     className="mono-label absolute -top-3.5 rounded-full px-3.5 py-1.5 text-[#0B0C0D]"
                     style={{
@@ -147,14 +153,14 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
                       boxShadow: "0 6px 24px rgba(232,93,17,0.5)",
                     }}
                   >
-                    most founders start here
+                    {plan.badge}
                   </p>
                 )}
                 <h3 className="font-display text-2xl text-paper">
                   {plan.name.toLowerCase()}
                   <span className="text-signal">.</span>
                 </h3>
-                <p className="mt-1 text-sm text-mist">{plan.blurb}</p>
+                <p className="mt-2 max-w-[16rem] text-balance text-sm text-mist">{plan.blurb}</p>
                 <p className="mt-6 flex items-baseline justify-center gap-2.5">
                   <span className="font-mono text-4xl font-medium text-paper">
                     {plan.price}
@@ -164,19 +170,23 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
                     {plan.list}
                   </span>
                 </p>
-                <ul className="mt-7 w-full flex-1 space-y-3">
+                {/* left-aligned: a centered list with a checkmark on each line
+                    zig-zags the eye */}
+                <ul className="mt-7 w-full flex-1 space-y-3 text-left">
                   {plan.features.map((f) => (
                     <li
                       key={f}
-                      className="flex items-center justify-center gap-2.5 text-[0.95rem]"
+                      className="flex items-start gap-2.5 text-[0.95rem]"
                     >
-                      <Check />
+                      <span className="mt-[0.4em]">
+                        <Check />
+                      </span>
                       <span className="text-fog">{f}</span>
                     </li>
                   ))}
                 </ul>
                 <Link
-                  href="/start"
+                  href={`/start?plan=${plan.slug}`}
                   className={`mt-9 w-full rounded-full px-6 py-3.5 text-center font-semibold ${plan.featured ? "btn-signal" : "btn-ghost text-paper"}`}
                 >
                   {plan.cta}

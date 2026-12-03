@@ -28,29 +28,31 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+const SITE_TITLE = "Unmuted · Content for B2B founders who just raised";
+const SITE_DESCRIPTION =
+  "You raised. Now buyers, hires and your next investors should know your name. Record one hour a week; we turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice.";
+
+/* the og:image / twitter:image come from app/opengraph-image.tsx and
+   app/twitter-image.tsx (Next adds the tags itself) — a 1200×630 card, not
+   the bare logo */
 export const metadata: Metadata = {
   metadataBase: new URL("https://unmutedstudio.com"),
   title: {
-    default: "unmuted. one hour a week. everywhere that matters.",
+    default: SITE_TITLE,
     template: "%s - unmuted.",
   },
-  description:
-    "The done-for-you media department for venture-backed founders. Record one hour a week, and we turn it into your entire presence across LinkedIn, X, and Instagram. In your real voice, with receipts.",
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "unmuted. one hour a week. everywhere that matters.",
-    description:
-      "The done-for-you media department for venture-backed founders. One hour of your week becomes a full week of founder-led content.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: "https://unmutedstudio.com",
     siteName: "Unmuted Studio",
     type: "website",
-    images: [{ url: "/logo.png", width: 1254, height: 1254, alt: "unmuted." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "unmuted. one hour a week. everywhere that matters.",
-    description:
-      "The done-for-you media department for venture-backed founders. One hour of your week becomes a full week of founder-led content.",
-    images: ["/logo.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 

@@ -262,7 +262,7 @@ function CentralReel({
         />
 
         <p className="mono-label relative z-[1] mb-1 text-[0.58rem] text-steel">
-          everywhere that matters
+          this week, posted
         </p>
 
         {FEED_ITEMS.map((item, i) => {
@@ -309,7 +309,7 @@ function HeroVisual({
   reduced: boolean | null;
 }) {
   return (
-    <div className="relative mx-auto mt-10 h-[420px] w-full max-w-[640px] sm:mt-20 sm:h-[480px]">
+    <div className="relative mx-auto mt-16 h-[420px] w-full max-w-[640px] sm:mt-24 sm:h-[480px]">
       {PLATFORM_CARDS.map((c, i) => (
         <PlatformCardView key={c.id} card={c} smx={smx} smy={smy} reduced={reduced} index={i} />
       ))}
@@ -325,12 +325,10 @@ function HeroVisual({
 
 /* ————— hero ————— */
 
-const H1_LINES: (string | { hot: string })[][] = [
-  ["You", "built", "the", "company."],
-  ["Now", "become", "the", "name"],
-  [{ hot: "people" }, { hot: "trust." }],
-];
-
+/* text and buttons render immediately, in the first paint — only the
+   decoration (the card stack, the glow pulse) animates. A visitor on a phone
+   used to wait 1–3 seconds for faded-in text, and the primary button showed
+   up mid-fade as a dim brown. */
 export default function Hero() {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -347,71 +345,41 @@ export default function Hero() {
     my.set(((e.clientY - r.top) / Math.min(r.height, window.innerHeight) - 0.5) * 2);
   };
 
-  let word = 0;
-
   return (
     <section
       ref={ref}
       onMouseMove={onMove}
-      className="ember-glow grain relative overflow-hidden px-5 pb-20 pt-32 sm:pb-36 sm:pt-48"
+      className="ember-glow grain relative overflow-hidden px-5 pb-24 pt-32 sm:pb-36 sm:pt-48"
     >
       <div className="relative z-[2] mx-auto max-w-[1160px]">
-        <div className="mx-auto max-w-4xl text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 14, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ delay: 0.15, duration: 0.55, ease: [0.21, 0.6, 0.35, 1] }}
+        <div className="mx-auto max-w-5xl text-center">
+          <p
             className="animate-pulse-glow inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-[0.92rem] font-medium text-paper"
             style={{ background: "var(--surface-grad-2)" }}
           >
-            <span className="animate-pulse-dot h-2.5 w-2.5 rounded-full bg-signal" />
-            Built for YC &amp; a16z-backed founders
-          </motion.p>
+            <span className="animate-pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-signal" />
+            For B2B founders who just raised · seed to Series A
+          </p>
 
-          <h1 className="font-display text-hero mt-9 text-paper">
-            {H1_LINES.map((line, li) => (
-              <span key={li} className="flex flex-wrap justify-center gap-x-[0.28em]">
-                {line.map((w) => {
-                  const text = typeof w === "string" ? w : w.hot;
-                  const i = word++;
-                  return (
-                    <motion.span
-                      key={i}
-                      className={`inline-block ${typeof w !== "string" ? "glow-word" : ""}`}
-                      initial={reduced ? false : { opacity: 0, y: "0.55em" }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: 0.28 + i * 0.05,
-                        duration: 0.55,
-                        ease: [0.21, 0.6, 0.35, 1],
-                      }}
-                    >
-                      {text}
-                    </motion.span>
-                  );
-                })}
-              </span>
-            ))}
+          {/* dedicated clamp: this headline is a full sentence, so it can't use
+              the shared --text-hero size (sized for 4-word lines) without
+              running to five or six lines */}
+          <h1
+            className="font-display mt-10 text-balance text-paper"
+            style={{ fontSize: "clamp(1.85rem, 5.9vw, 4.3rem)", lineHeight: 1.05 }}
+          >
+            You just raised. Now make sure buyers, hires and your next
+            investors <span className="glow-word">know your name.</span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.6, ease: [0.21, 0.6, 0.35, 1] }}
-            className="measure mx-auto mt-8 text-balance text-lg leading-relaxed text-fog"
-          >
-            Unmuted is the done-for-you media department for founders. You
-            record one hour a week, and we turn it into your entire presence
-            across LinkedIn, X, and Instagram. In your real voice, with
-            receipts.
-          </motion.p>
+          <p className="measure mx-auto mt-10 text-balance text-lg leading-relaxed text-fog sm:text-xl">
+            Record one hour on Sunday. We turn it into a full week of video and
+            posts on LinkedIn, X and Instagram, in your own voice. Every month
+            we report what it brought in: demos, candidates, investor DMs.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1, duration: 0.6, ease: [0.21, 0.6, 0.35, 1] }}
-          >
-            <div className="mt-11 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div>
+            <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/start"
                 className="btn-signal rounded-full px-8 py-4 text-base font-semibold"
@@ -422,13 +390,21 @@ export default function Hero() {
                 href="#how"
                 className="btn-ghost rounded-full px-8 py-4 text-base font-medium text-paper"
               >
-                See how it works ↓
+                See a real week ↓
               </a>
             </div>
-            <p className="mono-label mt-8 text-steel">
-              no pitch on the call · no AI avatars · no long contracts
-            </p>
-          </motion.div>
+            <ul className="mt-12 flex flex-col items-center justify-center gap-x-4 gap-y-2 font-mono text-[0.8125rem] uppercase tracking-[0.1em] text-fog sm:flex-row">
+              <li>We map your first month on the call</li>
+              <li aria-hidden="true" className="hidden text-signal sm:block">
+                ·
+              </li>
+              <li>No AI avatars</li>
+              <li aria-hidden="true" className="hidden text-signal sm:block">
+                ·
+              </li>
+              <li>Quarterly, not annual</li>
+            </ul>
+          </div>
         </div>
 
         <HeroVisual smx={smx} smy={smy} reduced={reduced} />

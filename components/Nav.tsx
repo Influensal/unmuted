@@ -7,21 +7,16 @@ import { motion, useReducedMotion } from "motion/react";
 import { LogoLockup } from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
-/* same principle as the mobile overlay: only the destinations that
-   actually matter for a decision, not every anchor on the homepage */
+/* only the destinations that actually matter for a decision, not every
+   anchor on the homepage: two links and the CTA keeps the pill calm */
 const LINKS = [
   { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/faq" },
+  { label: "How it works", href: "/#how" },
 ];
 
-/* the mobile overlay gets a shorter list than the desktop nav — six
-   giant stacked headlines read as clutter on a phone screen, so this
-   keeps only the destinations that actually matter for a decision */
-const OVERLAY_LINKS = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Book a call", href: "/start" },
-];
+/* the mobile overlay is the same list plus the CTA — big stacked
+   headlines, so no more than this */
+const OVERLAY_LINKS = [...LINKS, { label: "Book a 20-min call", href: "/start" }];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -127,7 +122,7 @@ export default function Nav() {
               href="/start"
               className="btn-signal hidden rounded-full px-5 py-2.5 text-[0.92rem] font-semibold lg:block"
             >
-              Book a call
+              Book a 20-min call
             </Link>
             {/* menu toggle */}
             <button
@@ -187,13 +182,13 @@ export default function Nav() {
                         onClick={() => setOpen(false)}
                         tabIndex={open ? 0 : -1}
                         aria-current={active ? "page" : undefined}
-                        className="group flex items-baseline gap-4"
+                        className="group flex items-baseline gap-4 py-2"
                       >
                         <span className={`mono-label ${active ? "text-signal" : "text-steel"}`}>
                           0{i + 1}
                         </span>
                         <span
-                          className={`font-display text-[12vw] leading-[1.06] tracking-tight transition-colors group-hover:text-signal sm:text-6xl md:text-7xl ${
+                          className={`font-display text-[9vw] leading-[1.06] tracking-tight transition-colors group-hover:text-signal sm:text-6xl md:text-7xl ${
                             active ? "text-signal" : "text-paper"
                           }`}
                         >

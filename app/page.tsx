@@ -4,7 +4,7 @@ import TrustBar from "@/components/sections/TrustBar";
 import Problem from "@/components/sections/Problem";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Work from "@/components/sections/Work";
-import CaseStudy from "@/components/sections/CaseStudy";
+import ClientStory from "@/components/sections/ClientStory";
 import Testimonials from "@/components/sections/Testimonials";
 import ValueFraming from "@/components/sections/ValueFraming";
 import Pricing from "@/components/sections/Pricing";
@@ -23,7 +23,7 @@ export default function Home() {
         <Problem />
         <HowItWorks />
         <Work />
-        <CaseStudy />
+        <ClientStory />
         <Testimonials />
         <ValueFraming />
         <Pricing />

@@ -15,7 +15,7 @@ const STEPS = [
   {
     when: "mon–tue",
     title: "We produce & you approve",
-    body: "We cut, caption, and write it all. You approve in ten minutes, and nothing goes out unseen.",
+    body: "We cut, caption and write it all. You approve in 8 minutes, and nothing goes out unseen.",
   },
   {
     when: "the week after",
@@ -30,7 +30,7 @@ const STEPS = [
   {
     when: "monthly",
     title: "We prove it",
-    body: "Inbound demos, investor DMs, candidates, podcast invites. The numbers that matter.",
+    body: "Every month: demos booked, candidates who mention your posts, investor DMs, podcast invites. The numbers you'd show your board.",
   },
 ];
 
@@ -46,7 +46,7 @@ function ApprovalChat() {
   return (
     <figure
       className="card-surface mx-auto mt-5 w-full overflow-hidden rounded-3xl text-left"
-      aria-label="Example of the ten-minute approval flow, and the week it unlocks"
+      aria-label="Example of the 8-minute approval flow, and the week it unlocks"
     >
       {/* window chrome — sells this as a screen, not just a chat log */}
       <figcaption className="mono-label flex items-center justify-between border-b border-white/5 px-5 py-4 text-steel sm:px-7">
@@ -217,7 +217,7 @@ function StepCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
 
 export default function HowItWorks() {
   return (
-    <section id="how" className="ember-top grain relative scroll-mt-24 py-20 text-center sm:py-36">
+    <section id="how" className="ember-top grain relative scroll-mt-24 py-24 text-center sm:py-36">
       <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
           <p className="mono-label text-signal">the weekly loop</p>
@@ -225,8 +225,14 @@ export default function HowItWorks() {
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mx-auto mt-4 max-w-3xl text-paper">
             One hour in.
-            <br />A week of <span className="glow-word">presence</span> out.
+            <br />A week of <span className="glow-word">content</span> out.
           </h2>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="measure mx-auto mt-6 text-lg text-fog">
+            Built for a founder who&rsquo;s selling, hiring and running a company
+            at the same time.
+          </p>
         </Reveal>
 
         {/* the loop, as a grid — reads left-to-right in rows of three,
@@ -262,8 +268,8 @@ export default function HowItWorks() {
           >
             <p className="mono-label text-signal">the buffer</p>
             <p className="mx-auto mt-3 max-w-lg text-lg text-fog">
-              You&rsquo;re always a week ahead. That buffer is why your feed
-              never goes dark, even the week you&rsquo;re slammed.
+              You&rsquo;re always a week ahead. Your feed keeps going the week
+              you&rsquo;re closing a customer, hiring or on the road.
             </p>
           </aside>
         </Reveal>

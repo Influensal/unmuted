@@ -33,7 +33,7 @@ export default function FAQPage() {
         </div>
       </section>
 
-      <section className="bg-ink pb-20 sm:pb-36">
+      <section className="bg-ink pb-24 sm:pb-36">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
           {/* jump nav — this page is long, let people skip straight to a category */}
           <Reveal>

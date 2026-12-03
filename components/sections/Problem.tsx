@@ -1,23 +1,25 @@
 import Reveal from "../Reveal";
 
-/* seeded so heights are stable across renders — same generator Work.tsx's
-   Waveform uses, but rendered frozen and muted instead of lit: a literal
-   flatlined signal sitting quietly behind "you've been on mute." */
+/* seeded so heights are stable across renders. The bars start tall and
+   decay to almost nothing: the attention a raise brings, fading out. */
 function seededBars(seed: number, count: number) {
   let s = seed;
   const rand = () => {
     s = (s * 9301 + 49297) % 233280;
     return s / 233280;
   };
-  return Array.from({ length: count }, () => 4 + Math.round(rand() * 22));
+  return Array.from({ length: count }, (_, i) => {
+    const decay = 1 - (i / count) * 0.88;
+    return Math.max(3, Math.round((4 + rand() * 22) * decay));
+  });
 }
 
-function FlatWaveform() {
+function FadingWaveform() {
   const bars = seededBars(7, 48);
   return (
     <svg
       viewBox="0 0 288 28"
-      className="mx-auto mt-7 h-6 w-full max-w-sm sm:max-w-md"
+      className="mx-auto mt-10 h-6 w-full max-w-sm sm:max-w-md"
       aria-hidden="true"
     >
       {bars.map((h, i) => (
@@ -29,43 +31,77 @@ function FlatWaveform() {
           height={h}
           rx="1.25"
           fill="#0B0C0D"
-          opacity={0.16}
+          opacity={0.16 + (1 - i / bars.length) * 0.2}
         />
       ))}
     </svg>
   );
 }
 
+const WINDOW_CARDS = [
+  {
+    title: "Pipeline.",
+    body: "Buyers who've watched you for a month show up to the first call half-sold.",
+  },
+  {
+    title: "Hiring.",
+    body: "Your first 10 hires choose between founders. They pick the one they already know.",
+  },
+  {
+    title: "Next round.",
+    body: "Your Series A starts before you send the deck. Investors who follow you are already warm.",
+  },
+];
+
 export default function Problem() {
   return (
     <section
-      className="px-5 py-24 text-center sm:px-8 sm:py-44"
+      className="px-5 py-28 text-center sm:px-8 sm:py-44"
       style={{
         background:
           "radial-gradient(90% 120% at 50% -20%, #F06A1D 0%, #E85D11 55%, #D14F07 100%)",
         boxShadow: "inset 0 -40px 120px rgba(0,0,0,0.18)",
       }}
     >
-      <div className="mx-auto max-w-3xl text-[#0B0C0D]">
+      <div className="mx-auto max-w-5xl text-[#0B0C0D]">
         <Reveal>
-          <p className="mono-label opacity-70">§02 / the problem</p>
+          <p className="mono-label opacity-70">the window</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h2 className="font-display text-hero mt-5">
-            You&rsquo;ve been on mute since you founded the company.
+          <h2 className="font-display text-section mx-auto mt-6 max-w-4xl text-balance">
+            Your raise bought you a few weeks of attention. Most founders let it
+            fade.
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <FlatWaveform />
+          <FadingWaveform />
         </Reveal>
         <Reveal delay={0.14}>
-          <p className="mx-auto mt-8 max-w-xl text-xl font-medium leading-relaxed opacity-80">
-            The founders winning your category aren&rsquo;t smarter than you.
-            They&rsquo;re just visible. Every week you stay heads-down,
-            they&rsquo;re in the feed, in front of the exact buyers,
-            investors, and hires you&rsquo;re both fighting for.
+          <p className="mx-auto mt-10 max-w-2xl text-lg font-medium leading-relaxed opacity-80 sm:text-xl">
+            The announcement and Demo Day put your name in front of buyers,
+            candidates and investors for a moment. Then you go back to building
+            and the feed moves on. The founders who keep showing up get the
+            warmer sales calls, the better hires and an easier next round.
           </p>
         </Reveal>
+
+        {/* three quiet columns, not boxes: a short rule, a title, a line.
+            The orange does the work; the layout stays out of its way. */}
+        <div className="mx-auto mt-20 grid max-w-4xl gap-14 text-left sm:mt-24 md:grid-cols-3 md:gap-12">
+          {WINDOW_CARDS.map((c, i) => (
+            <Reveal key={c.title} delay={0.1 + i * 0.07}>
+              <span
+                className="block h-0.5 w-10 rounded-full"
+                style={{ background: "rgba(11,12,13,0.45)" }}
+                aria-hidden="true"
+              />
+              <h3 className="font-display mt-6 text-2xl">{c.title}</h3>
+              <p className="mt-3 text-[1.02rem] font-medium leading-relaxed opacity-75">
+                {c.body}
+              </p>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

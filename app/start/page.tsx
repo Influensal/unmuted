@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { preconnect, prefetchDNS, preload } from "react-dom";
 import Reveal from "@/components/Reveal";
 import StartForm from "@/components/StartForm";
-import { LinkedInIcon, XIcon, InstagramIcon } from "@/components/BrandIcons";
 
 export const metadata: Metadata = {
   title: "book a call",
@@ -9,13 +9,20 @@ export const metadata: Metadata = {
     "A 20-minute call. We'll show you exactly what your first month would look like. No pitch, no pressure, no obligation.",
 };
 
-const SOCIALS = [
-  { label: "LinkedIn", href: "https://linkedin.com", Icon: LinkedInIcon },
-  { label: "X", href: "https://x.com", Icon: XIcon },
-  { label: "Instagram", href: "https://instagram.com", Icon: InstagramIcon },
+const ON_THE_CALL = [
+  "We look at what you're posting today, if anything.",
+  "We map your first month: topics, formats, channels.",
+  "You decide. No follow-up sequence if it's a no.",
 ];
 
 export default function StartPage() {
+  // the booking calendar is the slow part of this page — start the connection
+  // and the embed script download during the first paint instead of after
+  // hydration
+  prefetchDNS("https://app.cal.com");
+  preconnect("https://app.cal.com");
+  preload("https://app.cal.com/embed/embed.js", { as: "script" });
+
   return (
     <main
       id="main-content"
@@ -41,32 +48,28 @@ export default function StartPage() {
             </span>
           </h1>
         </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="mx-auto mt-10 max-w-md text-left">
+            <p className="mono-label text-signal">on the call</p>
+            <ol className="mt-4 space-y-3">
+              {ON_THE_CALL.map((step, i) => (
+                <li key={step} className="flex items-baseline gap-3.5 text-fog">
+                  <span className="font-mono text-sm text-signal">{i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Reveal>
       </div>
 
       <div className="relative z-[2] mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
-        <Reveal delay={0.12} className="mx-auto mt-14">
+        <Reveal delay={0.12} className="mx-auto mt-12">
           <StartForm />
         </Reveal>
 
         <Reveal delay={0.2} className="mt-10 flex flex-col items-center gap-4">
-          <div className="flex items-center gap-3">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-mist transition-all duration-200 hover:-translate-y-0.5 hover:text-paper"
-                style={{
-                  background: "rgba(255,255,255,0.05)",
-                  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.05)",
-                }}
-              >
-                <s.Icon className="h-4 w-4" />
-              </a>
-            ))}
-          </div>
           <a
             href="mailto:hello@unmutedstudio.com"
             className="link-orange text-fog transition-colors hover:text-paper"

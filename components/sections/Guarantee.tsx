@@ -47,7 +47,7 @@ function ShieldCheck() {
 
 export default function Guarantee() {
   return (
-    <section className="bg-ink pb-20 pt-6 text-center sm:pb-36">
+    <section className="bg-ink pb-24 pt-6 text-center sm:pb-36">
       <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
         <Reveal>
           <div
@@ -64,9 +64,9 @@ export default function Guarantee() {
               The get-it-right <span className="glow-word">guarantee.</span>
             </h3>
             <p className="measure mx-auto mt-5 text-lg leading-relaxed text-fog">
-              Your only job is one hour of recording. If your first batch
-              doesn&rsquo;t sound exactly like you, we&rsquo;ll revise it
-              until it does, at no extra cost. The risk is entirely ours.
+              If your first batch doesn&rsquo;t sound like you, we rewrite it
+              until it does, free. You approve every piece before it goes
+              live.
             </p>
           </div>
         </Reveal>

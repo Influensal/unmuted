@@ -425,6 +425,15 @@ body {
   display: none;
 }
 
+/* ...and never shown on a phone: it's a desktop brand moment, and on mobile it
+   covered the whole page (a blank screen) for ~3 seconds before any content
+   was visible. Phones go straight to the hero. */
+@media (max-width: 639px) {
+  #ident {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #ident { display: none; }
   .animate-drift,

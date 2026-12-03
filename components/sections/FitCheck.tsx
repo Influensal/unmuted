@@ -1,27 +1,29 @@
 import Reveal from "../Reveal";
 
 const FOR = [
-  "funded and building B2B",
-  "can give one hour a week on camera",
-  "want pipeline, not just followers",
+  "you raised pre-seed, seed or Series A in the last 12 months",
+  "you sell to businesses, and your buyers are on LinkedIn or X",
+  "you're hiring and want candidates who already know you",
+  "you can give one hour a week on camera",
 ];
 
 const NOT = [
-  "pre-launch with nothing to say",
-  "unwilling to be on camera",
-  "want fabricated stories or an AI avatar",
+  "you haven't launched and have nothing to show",
+  "you won't go on camera",
+  "you want an AI avatar or made-up stories",
+  "you care more about follower counts than pipeline",
 ];
 
 export default function FitCheck() {
   return (
-    <section className="bg-ink pb-20 text-center sm:pb-36">
+    <section className="bg-ink pb-24 text-center sm:pb-36">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
-          <p className="mono-label text-signal">§08 / fit check</p>
+          <p className="mono-label text-signal">fit check</p>
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mt-4 text-paper">
-            Built for venture-backed founders.
+            Built for founders who just raised.
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-2">

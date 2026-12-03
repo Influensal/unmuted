@@ -18,7 +18,7 @@ const LOGOS = [
 
 export default function TrustBar() {
   return (
-    <section className="bg-ink py-12 text-center sm:py-16">
+    <section className="bg-ink py-14 text-center sm:py-16">
       <Container>
         <Reveal>
           <p className="mono-label text-steel">

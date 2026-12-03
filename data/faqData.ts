@@ -9,19 +9,23 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     items: [
       {
         q: "What exactly is unmuted?",
-        a: "A done-for-you media department for venture-backed founders. You give us one hour a week, on camera, and we turn it into a full week of content across LinkedIn, X, and Instagram, plus a newsletter, daily engagement, and a monthly report. You get an entire team's output for a fraction of what that team would cost to hire.",
+        a: "A done-for-you content team for B2B founders who just raised. You give us one hour a week, on camera, and we turn it into a full week of content across LinkedIn, X, and Instagram, plus a newsletter, daily engagement, and a monthly report. You get a whole team's output without hiring one.",
+      },
+      {
+        q: "We just raised. Isn't content a distraction from building?",
+        a: "It's one hour on Sunday, reading scripts we write from what you're already saying on sales and investor calls. Everything else is on us: planning, editing, posting, replies and reporting.",
       },
       {
         q: "Who is this actually for?",
-        a: "Funded, B2B founders who can give one hour a week on camera and want the content to produce pipeline, not just follower counts. If that's not you yet, see the fit-check questions below.",
+        a: "B2B founders who raised pre-seed, seed or Series A in the last 12 months, sell to businesses, and can give one hour a week on camera. If that's not you yet, see the fit-check questions below.",
       },
       {
         q: "What do I get, concretely, every month?",
         a: "Depends on the plan: 6 to 25 edited short videos, 8 to 16 LinkedIn posts, 15 to 35 tweets, publishing across every channel, and a monthly results report. Engine and Broadcast add a newsletter and daily engagement; Broadcast adds long-form pieces and podcast placement. Full breakdown is on the pricing page.",
       },
       {
-        q: "How is this different from hiring a ghostwriter?",
-        a: "A ghostwriter gives you text on one channel. Unmuted is a full department: video, LinkedIn, X, Instagram, a newsletter, daily engagement, and a monthly report, all from one hour of your time. It's the difference between hiring one freelancer and hiring a whole team you'd otherwise pay $8,500+/mo for.",
+        q: "How is this different from a ghostwriter?",
+        a: "A ghostwriter gives you text on one channel. We give you video, LinkedIn, X, Instagram, a newsletter, daily replies and a monthly report, all from one hour of your time.",
       },
       {
         q: "How is this different from a social media agency?",
@@ -43,7 +47,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     items: [
       {
         q: "Walk me through a normal week.",
-        a: "Thursday and Friday we plan the next batch: scripts and talking points built from what's already landing with your audience. Sunday you record, one hour, phone camera, our scripts in front of you. Monday and Tuesday we cut, caption, and write everything, and you approve it in about ten minutes. The week after, your approved batch publishes daily while you're already recording the next one. Every day we handle replies, comments, and DMs. Monthly, we send the results report.",
+        a: "Thursday and Friday we plan the next batch: scripts and talking points built from what's already landing with your audience. Sunday you record, one hour, phone camera, our scripts in front of you. Monday and Tuesday we cut, caption, and write everything, and you approve it in 8 minutes. The week after, your approved batch publishes daily while you're already recording the next one. Every day we handle replies, comments, and DMs. Monthly, we send the results report.",
       },
       {
         q: "What does the recording session actually look like?",
@@ -59,11 +63,11 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "How much of my time does approval take?",
-        a: "About ten minutes. You watch the batch once, tap approve, and it's live all week. Nothing else to do, and nothing goes out without your sign-off.",
+        a: "About 8 minutes. You watch the batch once, tap approve, and it's live all week. Nothing else to do, and nothing goes out without your sign-off.",
       },
       {
         q: "What if I don't like something before it's published?",
-        a: "You flag it during the ten-minute approval window and we fix it before anything goes live. Nothing publishes without your explicit approval first.",
+        a: "You flag it during the 8-minute approval window and we fix it before anything goes live. Nothing publishes without your explicit approval first.",
       },
       {
         q: "Who writes the scripts and talking points?",
@@ -111,7 +115,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     items: [
       {
         q: "What are the actual plans and prices?",
-        a: "Signal is $2,500/mo (list $3,000): 6 to 10 edited videos, 8 to 12 LinkedIn posts, 15 to 20 tweets, published everywhere, monthly report. Engine is $5,000/mo (list $6,000), most founders start here: 20 to 25 videos, 12 to 16 LinkedIn posts, 25 to 35 tweets, a newsletter, and daily engagement. Broadcast is $8,500/mo (list $10,000): everything in Engine plus long-form pieces, 2 to 4 podcast bookings a month, and a dedicated senior strategist.",
+        a: "Signal is $2,500/mo (list $3,000): 6 to 10 edited videos, 8 to 12 LinkedIn posts, 15 to 20 tweets, published everywhere, monthly report. Engine is $5,000/mo (list $6,000), best fit after a seed round: 20 to 25 videos, 12 to 16 LinkedIn posts, 25 to 35 tweets, a newsletter, and daily engagement. Broadcast is $8,500/mo (list $10,000): everything in Engine plus long-form pieces, 2 to 4 podcast bookings a month, and a dedicated senior strategist.",
       },
       {
         q: "Why are the prices public instead of \"contact us for a quote\"?",
@@ -123,7 +127,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "Which plan should I start with?",
-        a: "Most founders start with Engine: it's the first tier that includes the newsletter and daily engagement, which is where most of the compounding effect comes from. Signal is a fine starting point if you want to test the system on video and LinkedIn/X first. Broadcast makes sense once you're actively chasing podcast placement or need a dedicated strategist.",
+        a: "Signal if you want to start showing up while your raise is still news. Engine if you're selling and hiring at the same time: it's the first tier with the newsletter and daily engagement, where most of the compounding comes from. Broadcast if you're heading into your Series A and want podcast placement and a dedicated senior strategist.",
       },
       {
         q: "Can I upgrade or downgrade my plan later?",
@@ -148,8 +152,8 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     label: "Contracts & the guarantee",
     items: [
       {
-        q: "Am I locked into a long contract?",
-        a: "It's a quarterly commitment, because founder content compounds over 90 days, not because we're trying to trap you. Founding-rate founders keep their price for life.",
+        q: "Am I locked in?",
+        a: "It's a quarterly commitment, not annual. Founder content compounds over about 90 days, so that's the shortest window where you can judge it. Founding-rate clients keep their price for life.",
       },
       {
         q: "What happens at the end of the quarter?",
@@ -157,7 +161,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "What's the actual guarantee?",
-        a: "Your only job is one hour of recording. If your first batch doesn't sound exactly like you, we'll revise it until it does, at no extra cost. The risk of getting the voice right is entirely ours, not yours.",
+        a: "If your first batch doesn't sound like you, we rewrite it until it does, free. You approve every piece before it goes live.",
       },
       {
         q: "What if I want to cancel mid-quarter?",
@@ -169,7 +173,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "What if I'm unhappy with the content quality generally, not just the voice match?",
-        a: "That's exactly what the ten-minute weekly approval is for, nothing ships without your sign-off. If a pattern of misses keeps happening, raise it with your strategist and the next batch gets rebuilt around the fix.",
+        a: "That's exactly what the 8-minute weekly approval is for, nothing ships without your sign-off. If a pattern of misses keeps happening, raise it with your strategist and the next batch gets rebuilt around the fix.",
       },
     ],
   },
@@ -221,11 +225,11 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "What stage or size of company is the sweet spot?",
-        a: "Funded, post-traction B2B companies, from early seed through growth stage. What matters more than headcount is whether you have real customers, real traction, or a real raise story to build content around.",
+        a: "B2B companies that raised pre-seed, seed or Series A in the last 12 months. What matters more than headcount is whether you have a raise, real customers or a launch to build content around.",
       },
       {
         q: "I already post content myself. Why would I need this?",
-        a: "If it's sustainable and working, keep doing it. Most founders in that position hit a wall: posting consistently while running the company is the first thing that slips. This replaces the hours of writing, filming, and editing with one hour of recording, and keeps the output far more consistent than solo posting usually is.",
+        a: "If it's sustainable and working, keep doing it. The usual wall: posting consistently while running the company is the first thing that slips. This replaces the hours of writing, filming, and editing with one hour of recording, and keeps the output far more consistent than solo posting usually is.",
       },
     ],
   },
@@ -242,12 +246,16 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
         a: "We ask about your company, your audience, and what you want the content to do for you, pipeline, hiring, investor attention. Then we sketch out what a real first batch would look like for your specific business.",
       },
       {
+        q: "What happens in the first 30 days?",
+        a: "We start with an onboarding call and plan your first batch that week. You record on Sunday, approve on Monday or Tuesday, and your first posts go live the week after. Your first monthly report lands at day 30.",
+      },
+      {
         q: "How soon after signing up does content start going out?",
         a: "Planning starts the same week you sign, your first Sunday recording follows, and your first batch typically publishes within two to three weeks of kickoff.",
       },
       {
         q: "Do I need a marketing team on my side to make this work?",
-        a: "No. The one hour of recording plus the ten-minute weekly approval is the entire internal time cost. Everything else, scripting, editing, captioning, publishing, engagement, reporting, is on us.",
+        a: "No. The one hour of recording plus the 8-minute weekly approval is the entire internal time cost. Everything else, scripting, editing, captioning, publishing, engagement, reporting, is on us.",
       },
       {
         q: "Who will I actually be working with day to day?",

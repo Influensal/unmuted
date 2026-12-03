@@ -3,7 +3,7 @@ import Reveal from "../Reveal";
 const INCLUDED = [
   "built from your own recorded words, not a house style",
   "one hour of recording, one Sunday a week",
-  "a ten-minute weekly approval, nothing ships unseen",
+  "an 8-minute weekly approval, nothing ships unseen",
   "published across every channel for you",
   "a monthly results report",
 ];
@@ -11,19 +11,19 @@ const INCLUDED = [
 const PICKER = [
   {
     name: "Signal",
-    when: "you want to test the system first",
+    when: "you want to start showing up while your raise is still news",
     detail:
-      "Video plus LinkedIn and X, published every week. The smallest way to see your own voice working before going further.",
+      "Video plus LinkedIn and X, published every week. The smallest way to hear your own voice working before going further.",
   },
   {
     name: "Engine",
-    when: "you want the full compounding effect",
+    when: "you're selling and hiring at the same time",
     detail:
-      "Most founders start here. Adds the newsletter and daily engagement, the two things that turn one-off posts into a real, growing audience.",
+      "Adds the newsletter and daily engagement, the two things that turn one-off posts into a growing audience.",
   },
   {
     name: "Broadcast",
-    when: "you're chasing press and podcasts",
+    when: "you're heading into your Series A",
     detail:
       "Everything in Engine, plus long-form pieces, podcast bookings, and a dedicated senior strategist running the whole channel with you.",
   },
@@ -31,7 +31,7 @@ const PICKER = [
 
 export default function PricingHelp() {
   return (
-    <section className="bg-ink py-20 text-center sm:py-36">
+    <section className="bg-ink py-24 text-center sm:py-36">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         {/* what every tier shares, regardless of plan */}
         <Reveal>

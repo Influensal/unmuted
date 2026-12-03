@@ -12,7 +12,7 @@ import { FAQ_CATEGORIES } from "@/data/faqData";
 export const metadata: Metadata = {
   title: "pricing",
   description:
-    "Three plans. Public and fixed. Founding rates lock forever for the first twenty founders.",
+    "Three plans. Public and fixed. Founding rates are locked for life for the first 20 founders.",
 };
 
 const PRICING_QA = FAQ_CATEGORIES.filter(
@@ -27,7 +27,7 @@ export default function PricingPage() {
       <Guarantee />
       <ValueFraming />
 
-      <section className="bg-ink pb-20 pt-20 text-center sm:pb-36 sm:pt-36">
+      <section className="bg-ink pb-24 pt-24 text-center sm:pb-36 sm:pt-36">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
           <Reveal>
             <p className="mono-label text-signal">before you book a call</p>
