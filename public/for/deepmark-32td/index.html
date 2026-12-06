@@ -379,6 +379,26 @@
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
   .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-tabs { display: none; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); width: fit-content; }
+  .js .fd-tabs { display: flex; }
+  .fd-tabs button { border: 0; cursor: pointer; padding: 8px 16px; border-radius: 999px; background: none; color: var(--text-low); font: 500 14px Inter, sans-serif; transition: color .2s, background .2s; }
+  .fd-tabs button.on { background: rgba(255,255,255,.1); color: var(--text-hi); }
+  .fd-tabs button:not(.on):hover { color: var(--text-hi); }
+  .fd-pane[hidden] { display: none; }
+  .fd-car { position: relative; }
+  .fd-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-track::-webkit-scrollbar { display: none; }
+  .fd-img .fd-track img { flex: 0 0 100%; scroll-snap-align: start; border-radius: 0; box-shadow: none; }
+  .fd-ctl { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .fd-arr { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.07); color: var(--text-hi);
+    font: 400 24px/1 Inter, sans-serif; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); transition: opacity .2s, background .2s; }
+  .fd-arr:hover { background: rgba(255,255,255,.13); }
+  .fd-arr:disabled { opacity: .3; cursor: default; }
+  .fd-arr.next { margin-left: auto; }
+  .fd-dots { display: flex; gap: 6px; }
+  .fd-dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.22); transition: width .25s var(--ease), background .25s; }
+  .fd-dots i.on { width: 18px; background: var(--text-hi); }
+  .fd-count { color: var(--text-low); }
   .fd-kit { display: inline-flex; margin-top: 18px; }
   .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
     box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
@@ -475,8 +495,29 @@ If you build voice agents, send us a sample of your own audio and we will show y
           <button type="button" class="fd-more">…see more</button>
           
           
-          <figure class="fd-img">
-            <img src="/for/deepmark-32td/post-1.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+          <figure class="fd-img has-car">
+            
+            <div class="fd-tabs" role="tablist">
+              <button type="button" class="on" data-m="img">Image</button>
+              <button type="button" data-m="car">Carousel · 5 slides</button>
+            </div>
+            
+            <div class="fd-pane" data-p="img">
+              <img src="/for/deepmark-32td/post-1.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            </div>
+            
+            <div class="fd-pane fd-car" data-p="car" hidden>
+              <div class="fd-track">
+                <img src="/for/deepmark-32td/post-1-s1.jpg" alt="Carousel slide 1 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-1-s2.jpg" alt="Carousel slide 2 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-1-s3.jpg" alt="Carousel slide 3 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-1-s4.jpg" alt="Carousel slide 4 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-1-s5.jpg" alt="Carousel slide 5 for DeepMark" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="fd-ctl">
+                <button type="button" class="fd-arr prev" aria-label="Previous slide">‹</button>
+                <span class="fd-dots"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="fd-count mono-label">1 / 5</span>
+                <button type="button" class="fd-arr next" aria-label="Next slide">›</button>
+              </div>
+            </div>
+            
             <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-1.png" download="deepmark-32td-post-1.png">download image ↓</a>
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-1.pdf" download="deepmark-32td-carousel-1.pdf">carousel (PDF) ↓</a>
@@ -515,8 +556,29 @@ For fraud alerts and account servicing, that is the difference between a voice t
           <button type="button" class="fd-more">…see more</button>
           
           
-          <figure class="fd-img">
-            <img src="/for/deepmark-32td/post-2.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+          <figure class="fd-img has-car">
+            
+            <div class="fd-tabs" role="tablist">
+              <button type="button" class="on" data-m="img">Image</button>
+              <button type="button" data-m="car">Carousel · 5 slides</button>
+            </div>
+            
+            <div class="fd-pane" data-p="img">
+              <img src="/for/deepmark-32td/post-2.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            </div>
+            
+            <div class="fd-pane fd-car" data-p="car" hidden>
+              <div class="fd-track">
+                <img src="/for/deepmark-32td/post-2-s1.jpg" alt="Carousel slide 1 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-2-s2.jpg" alt="Carousel slide 2 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-2-s3.jpg" alt="Carousel slide 3 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-2-s4.jpg" alt="Carousel slide 4 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-2-s5.jpg" alt="Carousel slide 5 for DeepMark" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="fd-ctl">
+                <button type="button" class="fd-arr prev" aria-label="Previous slide">‹</button>
+                <span class="fd-dots"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="fd-count mono-label">1 / 5</span>
+                <button type="button" class="fd-arr next" aria-label="Next slide">›</button>
+              </div>
+            </div>
+            
             <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-2.png" download="deepmark-32td-post-2.png">download image ↓</a>
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-2.pdf" download="deepmark-32td-carousel-2.pdf">carousel (PDF) ↓</a>
@@ -551,8 +613,29 @@ If you are a generative AI provider working out what Article 50 means for your p
           <button type="button" class="fd-more">…see more</button>
           
           
-          <figure class="fd-img">
-            <img src="/for/deepmark-32td/post-3.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+          <figure class="fd-img has-car">
+            
+            <div class="fd-tabs" role="tablist">
+              <button type="button" class="on" data-m="img">Image</button>
+              <button type="button" data-m="car">Carousel · 6 slides</button>
+            </div>
+            
+            <div class="fd-pane" data-p="img">
+              <img src="/for/deepmark-32td/post-3.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            </div>
+            
+            <div class="fd-pane fd-car" data-p="car" hidden>
+              <div class="fd-track">
+                <img src="/for/deepmark-32td/post-3-s1.jpg" alt="Carousel slide 1 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-3-s2.jpg" alt="Carousel slide 2 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-3-s3.jpg" alt="Carousel slide 3 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-3-s4.jpg" alt="Carousel slide 4 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-3-s5.jpg" alt="Carousel slide 5 for DeepMark" width="1080" height="1350" loading="lazy"><img src="/for/deepmark-32td/post-3-s6.jpg" alt="Carousel slide 6 for DeepMark" width="1080" height="1350" loading="lazy">
+              </div>
+              <div class="fd-ctl">
+                <button type="button" class="fd-arr prev" aria-label="Previous slide">‹</button>
+                <span class="fd-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="fd-count mono-label">1 / 6</span>
+                <button type="button" class="fd-arr next" aria-label="Next slide">›</button>
+              </div>
+            </div>
+            
             <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-3.png" download="deepmark-32td-post-3.png">download image ↓</a>
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-3.pdf" download="deepmark-32td-carousel-3.pdf">carousel (PDF) ↓</a>
@@ -643,6 +726,23 @@ And your data never has to go anywhere to get that answer.</div>
       if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
+    });
+    document.querySelectorAll('.fd-img.has-car').forEach(fig => {
+      const tabs = fig.querySelectorAll('.fd-tabs button'), panes = fig.querySelectorAll('.fd-pane');
+      tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.classList.toggle('on', x === t));
+        panes.forEach(p => p.hidden = p.dataset.p !== t.dataset.m);
+      }));
+      const track = fig.querySelector('.fd-track'), count = fig.querySelector('.fd-count'),
+            prev = fig.querySelector('.prev'), next = fig.querySelector('.next'), n = track.children.length;
+      const at = () => Math.round(track.scrollLeft / track.clientWidth);
+      const dots = fig.querySelectorAll('.fd-dots i');
+      const show = () => { const i = at(); count.textContent = (i + 1) + ' / ' + n; prev.disabled = i === 0; next.disabled = i === n - 1;
+        dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+      prev.addEventListener('click', () => track.scrollTo({ left: (at() - 1) * track.clientWidth, behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollTo({ left: (at() + 1) * track.clientWidth, behavior: 'smooth' }));
+      track.addEventListener('scroll', () => requestAnimationFrame(show), { passive: true });
+      show();
     });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
