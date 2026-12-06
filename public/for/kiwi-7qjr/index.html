@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,193 +393,250 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">Kiwi · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Melanie Chen</span></h1>
-      <p class="pr-lede">This plan is built on Kiwi&#39;s data-first approach: every agent step shows its SQL and snapshot, and runs stop when data is stale. It spans the buyer&#39;s workflows, the checks they can use today, and the 20 hours a week that started it.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Melanie · Kiwi</span>
+      <h1 class="display fd-h1">You built the data layer agents <span class="glow-word">trust</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about Kiwi. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Kiwi</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Melanie would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Kiwi is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Show your SQL</h3>
-            <p>How Kiwi keeps agent data auditable and fresh, for GTM leaders who need to trust what agents tell them.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Agents in the real workflow</h3>
-            <p>Concrete GTM workflows Kiwi runs across Gong, Salesforce, Granola and Linear, for sales and post-sales teams.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The 20 hours</h3>
-            <p>Melanie&#39;s path from fixing agent output by hand to building the platform she wanted, for founders and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Kiwi</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Show your SQL</span>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">MC</div>
+            <div class="fd-id"><div class="name">Melanie Chen</div><div class="sub">Founder · Kiwi</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">The run that stops</h3>
+          <div class="fd-body" id="post-text-1">When a data source is out of date, a Kiwi run stops.
+
+It tells you the source hasn&#39;t synced recently enough.
+
+It doesn&#39;t hand back old or partial data and hope you don&#39;t notice.
+
+Without that, an agent will write a confident answer from stale rows.
+
+This is how the data side works:
+
+&gt; We sync Gmail, Slack, Salesforce, Gong, HubSpot, Notion, Linear and Granola into a data lake
+
+&gt; Each agent declares the data it needs
+
+&gt; Every data step shows the SQL it ran
+
+&gt; Every data step shows a snapshot of what it pulled
+
+&gt; Any run can be replayed on the exact data it saw
+
+The replay shows which rows changed.
+
+So when an agent gets something wrong, you can see why.
+
+An agent that can&#39;t show its SQL is a trust problem.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your view that agents must show their SQL into a checkable list of how Kiwi works.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
-          <h3>The run that refuses to guess</h3>
-          <p class="full-post" id="post-text-1">When a source hasn&#39;t synced recently enough, a Kiwi run stops and tells you. It does not hand back an answer built on stale or partial data.
-
-Without that, an agent reports on an account using last week&#39;s Salesforce and this morning&#39;s Gong, and nobody can tell which parts are old.
-
-Behind a Kiwi run:
-
-&gt; Data from Gmail, Slack, Salesforce, Gong, HubSpot, Notion, Linear and Granola syncs into a data lake
-&gt; Each agent declares the data it needs before it runs
-&gt; Every step that pulls external data shows the SQL query that ran and a snapshot of what came back
-&gt; If a needed source is behind, the run stops and says so
-&gt; Any run can be replayed against the exact data it saw, with the rows that changed shown
-
-An agent that can&#39;t show its SQL and its data creates a trust problem on top of an accuracy problem. A wrong answer you can open and inspect can be traced to the rows behind it. A wrong answer you can&#39;t inspect leaves a doubt about every answer.
-
-If an agent tells your team something about an account, you should be able to open the query and look at the rows.</p>
-          <p class="pr-why"><b>Why this one:</b> It puts your strongest belief, that agents without visible data are a trust problem, on top of how Kiwi actually behaves, and it speaks to your data infra background.</p>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Agents in the real workflow</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">MC</div>
+            <div class="fd-id"><div class="name">Melanie Chen</div><div class="sub">Founder · Kiwi</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three checks before you roll out an agent change</h3>
-          <p class="full-post" id="post-text-2">If your team runs GTM agents, three things are worth checking this week.
+          
+          <h3 class="fd-title">3 checks before you trust an agent&#39;s output</h3>
+          <div class="fd-body" id="post-text-2">If you lead post-sales and use agents, run these 3 checks this week.
 
-1. Who has forked the skill?
-One agent skill is easy to adopt. Once operators fork skills or context, nobody can audit what is running where, and a fix can&#39;t be pushed to everyone&#39;s copy. List the copies. If you can&#39;t, that is the finding.
+1. Ask where the data came from.
 
-2. Where do the corrections go?
-When someone edits or declines an agent&#39;s draft, that is a labeled example of what good looks like. If the edit lives only in a Slack thread or someone&#39;s head, the agent makes the same mistake next week. We store approvals, edits and declines and use them as evals.
+If nobody can name the source, the answer is a guess.
 
-3. Did you test the change on old runs?
-A prompt tweak that fixes today&#39;s case can break last month&#39;s. Replaying a change against data from historical runs before rollout catches that before your account team does.
+2. Ask how fresh it was.
 
-Each Kiwi agent declares the data it needs, and any run can be replayed against the exact data it saw.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives GTM leaders three things to check themselves, built from your view on forked skills and from how Kiwi uses approvals and historical runs.</p>
-        </article>
-        
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · The 20 hours</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
-          </div>
-          <h3>Twenty hours in one week</h3>
-          <p class="full-post" id="post-text-3">I had spent 20 hours that week reviewing and fixing the work that my GTM teams&#39; agents had done.
+A call from last week and a call from today can give two different answers.
 
-I was leading the post-sales team at a startup. Before Kiwi I was Head of Post Sales at Chalk AI, the 8th employee, where I scaled the forward deployed engineering org and hired account teams. I also worked as a data infra engineer at Plaid and as a founding engineer at two seed-stage startups.
+3. Ask who approved it.
 
-Then I talked with over 100 GTM companies. Two obstacles kept coming up: continuous enablement, and missing data infrastructure.
+If a human signed off, you should be able to see who and when.
 
 An agent is only as good as the data you give it.
 
-So we&#39;re building the platform that we wish we had, and could not find on the market. You describe a workflow in plain language. Kiwi drafts the steps, the tool integrations and the human checkpoints, and every data step shows its SQL.
+Most bad output starts with missing or inconsistent data.
 
-My co-founder Bill Qin previously led development of Chalk SQL, a federated query engine, at Chalk AI. Kiwi is in the Fall 2026 YC batch and based in San Francisco.</p>
-          <p class="pr-why"><b>Why this one:</b> It tells your real story, from the 20-hour week to the two obstacles to Kiwi, using your own words and background.</p>
+So check the inputs first.
+
+You&#39;ll spend far fewer hours fixing the outputs.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives post-sales leaders something to use now, from your belief that agents depend on their data.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 55 seconds · Agents in the real workflow</span>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">MC</div>
+            <div class="fd-id"><div class="name">Melanie Chen</div><div class="sub">Founder · Kiwi</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">The 20-hour week</h3>
+          <div class="fd-body" id="post-text-3">I led a post-sales team at a startup.
+
+One week, I spent 20 hours reviewing and fixing the work our GTM agents had done.
+
+That&#39;s half a work week spent on cleanup.
+
+Before Chalk AI I worked on data infra at Plaid.
+
+At Chalk AI I was the 8th employee and scaled the post-sales and FDE org.
+
+Then I started talking to GTM companies.
+
+I&#39;ve now talked with over 100.
+
+Two obstacles kept coming up.
+
+Teams need continuous enablement for their agents.
+
+And they lack the data infrastructure underneath.
+
+So my co-founder Bill and I are building the platform we wish we had, and could not find on the market.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It tells the story of the 20 hours and the 100 conversations in your own words, in true order.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
+        </article>
+        
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 39 sec</span>
+          </div>
+          
+          <h3 class="fd-title">Describe it, then review it</h3>
+          <div class="fd-body" id="post-text-4">Most teams never build agents because they&#39;d need a data engineer first.
+
+So we skipped that step.
+
+You describe the workflow in plain language.
+
+Kiwi drafts the steps, the tool integrations, and the human checkpoints.
+
+Take one you could build.
+
+A call happens, and you take notes in Granola.
+
+Kiwi writes a Linear ticket from it.
+
+The customer quote is attached.
+
+The ticket goes to the product owner.
+
+And every data step shows the SQL it ran and a snapshot of the data.
+
+So you can check the work.
+
+You describe the job, you review the draft, and you ship it.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It makes the plain-language builder concrete with the Granola-to-Linear workflow.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>Finding expansion in call recordings</h3>
-          <p class="full-post" id="post-text-4">Your customers tell you they&#39;re about to expand, and then it goes nowhere.
-
-Someone on a Gong call mentions a new team. Or more headcount. Or a budget that just opened up. Or a second use case.
-
-Nobody writes it down. It&#39;s forty minutes into a recording nobody replays.
-
-So we built a workflow that scans your Gong calls for exactly those four things. New team, headcount, budget, second use case.
-
-When it finds one, it doesn&#39;t just go change your CRM. It asks a person to confirm first. Only after a human says yes does it tag the account in Salesforce.
-
-And you can see the data it used for every step.
-
-You describe that in plain language, and Kiwi drafts the steps and the checkpoint for you.
-
-The signal was already in the call. It just needed somewhere to go.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows a buyer a concrete expansion workflow from Gong to Salesforce with a human checkpoint, which is easy to picture.</p>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 49 seconds · Agents in the real workflow</span>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 37 sec</span>
+          </div>
+          
+          <h3 class="fd-title">Every decline makes it better</h3>
+          <div class="fd-body" id="post-text-5">When an agent asks a person to approve something, that answer matters.
+
+In Kiwi, the approval can go to a teammate in Slack.
+
+They approve it, edit it, or decline it.
+
+We store every one of those decisions.
+
+Then we use them as evals to improve the agent.
+
+So your team&#39;s corrections don&#39;t disappear.
+
+They teach the agent.
+
+And before you roll out a change, you can test it.
+
+We run it against data from past runs.
+
+You see what would have happened before anyone is affected.
+
+That&#39;s how you stop spending your week fixing agent output.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows how human review becomes a loop that improves agents, which matches the 20-hour problem you started from.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>The ticket with the quote attached</h3>
-          <p class="full-post" id="post-text-5">A customer says something on a call, and engineering never hears it the way they said it.
-
-Someone summarizes it. The summary gets shorter. By the time it&#39;s a ticket, the customer&#39;s actual words are gone.
-
-We have a workflow that goes from your Granola notes to Linear. It writes the ticket for you, attaches the customer&#39;s quote, and assigns it to the product owner.
-
-So the person building the fix reads the customer&#39;s own words.
-
-And if you want a person to look at a step first, it can route to a teammate in Slack, and their approval gets tracked as a decision.
-
-You describe it in plain language. Kiwi drafts the steps.
-
-The customer already said it. Now it shows up where the work happens.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the product-feedback side of GTM, a different buyer and workflow from your expansion and data posts.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan is built on what Kiwi can prove: every data step shows its SQL and snapshot, and a stale source stops the run. It also draws on your time in post-sales and data infra.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Show the query</h3><p>Proof of how Kiwi keeps agent data honest, for GTM leaders who need to trust what agents say.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Post-sales, from the inside</h3><p>Practical lessons from running post-sales and agent output, for GTM and account team leaders.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Workflows in plain language</h3><p>What teams can build by describing the work, and how humans stay in the loop.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

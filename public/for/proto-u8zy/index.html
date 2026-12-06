@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,196 +393,272 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">Proto · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Maayan Albert</span></h1>
-      <p class="pr-lede">This plan is built on Proto as the coding agent for product design: designers who build working prototypes, the engineers they hand off to, and a founder who has spent a decade on creative tools.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Maayan · Proto</span>
+      <h1 class="display fd-h1">You&#39;re building the coding agent for product <span class="glow-word">design</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about Proto. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Proto</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Maayan would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Proto is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Designers Who Ship</h3>
-            <p>How Proto turns a designer&#39;s idea into a working prototype, for product designers and the teams around them.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Code as Material</h3>
-            <p>Maayan&#39;s view on design, engineering and coding agents, for designers, engineers and the people who hire them.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Ten Years of Tools</h3>
-            <p>The founder behind Proto and why craft still matters, for investors, early users and future teammates.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Proto</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Designers Who Ship</span>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">MA</div>
+            <div class="fd-id"><div class="name">Maayan Albert</div><div class="sub">Founder · Proto</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Many versions, one pick</h3>
+          <div class="fd-body" id="post-text-1">Proto generates several versions of a component at once.
+
+You look at them side by side and pick one.
+
+Without that, a coding agent hands you one answer.
+
+You either take it or start over.
+
+Designers don&#39;t work like that.
+
+They explore first and choose later.
+
+So Proto works in four steps:
+
+&gt; Generate multiple versions of a component
+
+&gt; Map out the user flow around it
+
+&gt; Iterate on a working prototype
+
+&gt; Push it straight to production
+
+It also works with the agents you already use, including Claude, Codex and Cursor.
+
+The idea comes from Midjourney&#39;s quick exploration, paired with what Claude Code can build.
+
+Proto is in early access now at prototypes.fun.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the product&#39;s core move in plain terms, and speaks to designers who want to explore before they commit.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
-          <h3>From ticket to prototype</h3>
-          <p class="full-post" id="post-text-1">A Linear ticket, a Notion PRD or a page of meeting notes can now become a prototype a designer can open and push on.
-
-Without that, the usual path is a written spec that someone interprets, a few static frames, and a long wait before anyone sees how the thing behaves.
-
-Proto handles it like this:
-
-&gt; It generates a prototype from a Linear ticket, a Notion PRD or meeting notes
-&gt; You iterate on a fully functional prototype that can be pushed directly to production
-&gt; You can generate multiple versions of a component and choose between them
-&gt; You can map out user flows as part of the same work
-&gt; It is compatible with every agent, including Claude, Codex and Cursor
-
-The designer stays in a tool built for designers, and the output is working software instead of a picture of it.
-
-Proto is in early access with a limited number of select users. If you design products and want to try it, sign up at prototypes.fun.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows your product&#39;s real inputs and outputs in plain terms, drawn from what Proto does today.</p>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Designers Who Ship</span>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">MA</div>
+            <div class="fd-id"><div class="name">Maayan Albert</div><div class="sub">Founder · Proto</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">3 starting points for a prototype</h3>
+          <div class="fd-body" id="post-text-2">Most prototypes start from something a designer already has.
+
+Here are 3 places to start this week:
+
+1. A ticket.
+
+A Linear ticket already says what the feature must do.
+
+Turn it into something you can click.
+
+2. A PRD.
+
+A Notion PRD holds the full intent.
+
+Build from it instead of rereading it.
+
+3. Meeting notes.
+
+Notes from a messy call hold real decisions.
+
+A prototype shows which ones still don&#39;t fit.
+
+A written spec lets everyone nod and still picture different things.
+
+A working prototype ends that.
+
+Proto can generate a prototype from any of these three.
+
+Send it to your team with a link, the way you&#39;d share a Figma file.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives designers a practical habit they can use now, built on the inputs and sharing Proto supports.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
           </div>
-          <h3>Three things to ask of a design tool</h3>
-          <p class="full-post" id="post-text-2">If you design products and use AI every week, three questions will tell you quickly whether your tool is slowing you down.
-
-1. Can you see several versions of one component side by side? Picking from options beats refining the first thing the model gave you. A tool that returns one answer makes you the editor of a single draft.
-
-2. Can someone else open your work from a link? If sharing means exporting, screenshotting or recording a walkthrough, feedback arrives late and out of context. Figma-style sharing set the standard here, and working prototypes should meet it.
-
-3. Does the prototype behave like the product? A flow mapped on a canvas shows the happy path. A functional prototype shows what happens when someone does the unexpected thing.
-
-The stat behind these questions: 76% of designers get frustrated trying to use coding agents for design. Canvas-based tools slow designers down, and engineer IDEs were not built for them.
-
-Proto lets you generate multiple versions of a component, map user flows, and share a working prototype with a link.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives designers something usable this week and ties to the frustration stat and sharing features in your product.</p>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Code as Material</span>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">MA</div>
+            <div class="fd-id"><div class="name">Maayan Albert</div><div class="sub">Founder · Proto</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Coding is not engineering</h3>
+          <div class="fd-body" id="post-text-3">76% of designers get frustrated trying to use coding agents for design.
+
+That number says a lot.
+
+Coding agents were built for engineers.
+
+They put designers inside an IDE made for someone else.
+
+Producing code is not the same as building something with it.
+
+Design and engineering are practices that anyone can pick up.
+
+Code is a material.
+
+A designer who can work in it closes the gap between a Figma wireframe and a working product.
+
+The tools should say so.
+
+Canvas-based tools are too slow for AI workflows.
+
+Generic IDEs ignore how designers think.
+
+That&#39;s the gap we&#39;re building Proto for.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your stated beliefs and the 76% stat into one clear argument that engineers, designers and investors can all follow.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
-          <h3>Coding is not engineering</h3>
-          <p class="full-post" id="post-text-3">Producing code and building something with it are different jobs, and coding agents have made the gap easy to see.
-
-An agent can write a lot of code quickly. Deciding what a product should do, how it should feel and which of ten versions is right is still work somebody has to do. That is design work, and it is also engineering work. Design and engineering are practices that anyone with the skill can take up, whatever their title.
-
-So code becomes a material, the way paint or type is a material. A designer who can work in it closes the gap between a Figma wireframe and a working product.
-
-The trouble is where that designer ends up working. Design tools haven&#39;t kept up with AI workflows, which pushes designers into IDEs built for engineers. Those tools assume you want a file tree and a terminal. A designer wants to explore ideas fast, compare options and share the result.
-
-That is why Proto exists: all the building capability of Claude Code, with the rapid idea exploration of a tool like Midjourney.</p>
-          <p class="pr-why"><b>Why this one:</b> It argues the opinions you hold, that coding is not engineering and code is a material, and lands on why Proto exists.</p>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 42 seconds · Ten Years of Tools</span>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 35 sec</span>
+          </div>
+          
+          <h3 class="fd-title">From prototype to production</h3>
+          <div class="fd-body" id="post-text-4">Most prototypes die in a handoff.
+
+Someone makes it in a design tool.
+
+Someone else rebuilds it in code.
+
+With Proto, you iterate on a prototype that already works.
+
+It&#39;s fully functional.
+
+When it&#39;s ready, you can push it straight to production.
+
+No rebuild.
+
+And you share it with a link.
+
+Just like you&#39;d share a Figma file.
+
+Your team opens it and uses it.
+
+They don&#39;t have to imagine it.
+
+Proto is the coding agent for product design.
+
+We&#39;re in early access right now.
+
+You can sign up at prototypes.fun.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the shortest path from idea to shipped work, which is the clearest pain for teams that rebuild designs in code.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>A decade of creative tools</h3>
-          <p class="full-post" id="post-text-4">I&#39;ve been building creative tools for ten years.
+        </article>
+        
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 37 sec</span>
+          </div>
+          
+          <h3 class="fd-title">A decade of creative tools</h3>
+          <div class="fd-body" id="post-text-5">I&#39;ve been building creative tools for a decade.
 
-In college I built an IDE for computational artists. It got published at CHI.
+In college, I built an IDE for computational artists.
 
-I studied design and computer science at Carnegie Mellon.
+It got published at CHI.
 
-I&#39;ve also worked at Google and Apple, and at Browserbase as a design engineer.
+I studied design and CS at Carnegie Mellon.
 
-And in recent years I&#39;ve gotten frustrated. Design tools haven&#39;t kept up with how people work with AI now.
+Later I worked at Google and Apple.
 
-Designers end up in tools made for engineers, and that&#39;s a bad fit.
+Then I was a design engineer at Browserbase.
 
-So my co-founder Ooj and I started Proto. It&#39;s an IDE built for designers.
+Now I&#39;m building Proto with Ooj.
 
 It&#39;s my second company.
 
-It&#39;s in early access now. If you design products, come try it at prototypes.fun.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your real path, from a CHI-published IDE to Proto, into a short personal introduction.</p>
-        </article>
-        
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 42 seconds · Ten Years of Tools</span>
+In recent years, I&#39;ve gotten frustrated with how design tools haven&#39;t kept up with AI workflows.
+
+So Proto is an IDE built for designers.
+
+Design is older than ChatGPT.
+
+It&#39;s older than computers.
+
+AGI won&#39;t kill it.
+
+Craft still matters.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It lets people meet the person behind the tool through your real history and your own words on why you built it.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>Design predates ChatGPT</h3>
-          <p class="full-post" id="post-text-5">People keep asking if AI is going to kill design.
-
-Design is older than ChatGPT. It&#39;s older than computers.
-
-So I don&#39;t think AGI ends it.
-
-What changes is the tools. A model can give you a hundred options in a minute, and somebody still has to choose the right one.
-
-That choosing is the craft. Taste, judgment, knowing what a person will actually feel when they use the thing.
-
-So if you&#39;re a designer, keep honing it.
-
-And you should get to build with the same power engineers have, in a tool made for how you think.
-
-That&#39;s what we&#39;re making at Proto.
-
-The craft stays yours.</p>
-          <p class="pr-why"><b>Why this one:</b> It carries your view that design predates ChatGPT and gives designers a confident, shareable stance.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan is built on Proto as an IDE for product designers, and on your decade of building creative tools, from a CHI-published IDE in college to a second company.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Inside the IDE</h3><p>How Proto works for product designers: versions, flows, prototypes and sharing.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Designers who build</h3><p>Practical lessons for designers and design leads who want to ship working prototypes.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Ten years of tools</h3><p>Maayan&#39;s view and history building creative tools, for designers, engineers and investors.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

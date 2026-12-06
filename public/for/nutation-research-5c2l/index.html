@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,193 +393,264 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">Nutation Research · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Shiva Mudide</span></h1>
-      <p class="pr-lede">This plan is built on your embodied model, from onboard ASIC inference and per-move control pain to the physics and materials results Nutation claims.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Shiva · Nutation Research</span>
+      <h1 class="display fd-h1">One model for robots that do <span class="glow-word">science</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about Nutation Research. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Nutation Research</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Shiva would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Nutation Research is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Under the hood</h3>
-            <p>How one model takes language, body state and a 4D world and turns them into actions. For robotics teams and technical investors.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Robot teams&#39; real problems</h3>
-            <p>The control headaches humanoid and manipulation builders hit, and what removes them. For robotics engineers.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Physics first</h3>
-            <p>Discovery work, creative tasks and the researcher behind them. For scientists, labs and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Nutation Research</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Under the hood</span>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">SM</div>
+            <div class="fd-id"><div class="name">Shiva Mudide</div><div class="sub">Founder · Nutation Research</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Three inputs, two outputs</h3>
+          <div class="fd-body" id="post-text-1">Our model reads language, body state and a 4D world at the same time.
+
+It doesn&#39;t hand off between separate parts.
+
+It&#39;s one model.
+
+It gives back two things:
+
+&gt; slow thinking
+
+&gt; fast actions
+
+The slow part plans the task.
+
+The fast part moves the body.
+
+They come from the same model, so the plan and the movement see the same world.
+
+Split them across separate systems and they can drift apart.
+
+The plan says one thing and the body sees another.
+
+We say this single model scores #1 on the humanoid motion tracking benchmark.
+
+It also scores #1 on libero-plus and libero-pro, which test manipulation.
+
+One model. Walking and grasping.
+
+If you build on humanoid or manipulation hardware, we&#39;d like you to try it.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains your core architecture in plain words and gives robotics teams one clear reason to look closer.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
-          <h3>Weights in silicon</h3>
-          <p class="full-post" id="post-text-1">We plan to etch our unified model&#39;s weights into an ASIC that generates more than 15,000 tokens per second, onboard soft robotic arms.
-
-A robot that has to ask a remote server what to do next inherits the server&#39;s delay. The arm moves at the speed of the round trip. Every command that leaves the arm and comes back adds to that wait.
-
-The design we&#39;re working toward:
-
-&gt; One model takes language, body state and a 4D world at the same time
-&gt; It outputs slow thinking and fast actions together
-&gt; The weights are fixed into the chip, so inference runs onboard the arm
-&gt; The target is 15,000+ tokens per second
-
-With the weights in silicon on the arm, the round trip to a server is gone from the loop.
-
-The chip is a plan that hasn&#39;t shipped yet. What we have introduced so far is text-to-humanoid control on a Unitree G1: text in, the move performed about 30 seconds later.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives robotics investors and engineers a concrete picture of your hardware direction, built from your ASIC plan and the unified model design.</p>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Robot teams&#39; real problems</span>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">SM</div>
+            <div class="fd-id"><div class="name">Shiva Mudide</div><div class="sub">Founder · Nutation Research</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Why long tasks break robots</h3>
+          <div class="fd-body" id="post-text-2">3 reasons a robot demo looks great and the full task still fails.
+
+1. The task is long.
+
+Frontier models struggle with long-horizon physical work. Small errors pile up over many steps.
+
+2. The plan and the body disagree.
+
+One system plans. Another moves. Each sees the world a little differently.
+
+3. The robot has to think while it moves.
+
+If thinking is slow, the body waits. If acting is fast but blind, it drifts.
+
+That&#39;s why we build one model that takes language, body state and a 4D world together.
+
+It outputs slow thinking and fast actions in the same pass.
+
+When you test your own robot, check these three first.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It names failure modes your buyers know well and ties them to your unified model without retelling your launch.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
           </div>
-          <h3>Three costs of per-move control</h3>
-          <p class="full-post" id="post-text-2">3 places humanoid teams lose weeks on control, and what to check in your own stack this week:
-
-1. A fine-tuned policy for every move. Each new behavior means new data, a new training run and a new validation pass. Count how many moves you&#39;ve shipped and multiply by that cycle.
-
-2. Motion capture as the entry ticket. If a move can&#39;t exist until someone performs it in a suit, your behavior library grows at the speed of your mocap schedule.
-
-3. Torque limits treated as an afterthought. A move that works in sim and sits at the edge of the motor limits on hardware will fail on a bad day. Ask how much headroom each move leaves.
-
-On our text-to-humanoid control for the Unitree G1, text goes in, the move is performed about 30 seconds later, with 20% headroom on the torque limits, and there is no motion capture and no fine-tuned policy per move.
-
-If you run a G1, send us a move you&#39;d normally need mocap for.</p>
-          <p class="pr-why"><b>Why this one:</b> It hands robotics teams a checklist they can use today, drawn from the buyer pain and the G1 control facts, without repeating your launch post.</p>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Physics first</span>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">SM</div>
+            <div class="fd-id"><div class="name">Shiva Mudide</div><div class="sub">Founder · Nutation Research</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Materials and Higgs</h3>
+          <div class="fd-body" id="post-text-3">Most robotics companies stop at pick and place.
+
+We want the robot to help find new things.
+
+Our model works on materials discovery.
+
+We say it outperforms Periodic Labs&#39; model on X-ray diffraction.
+
+We also claim two results on the two-Higgs-doublet potential.
+
+That&#39;s physics research, and it sits next to our robot work.
+
+The long-term goal is a system that reasons over long horizons and stays creative.
+
+The targets are:
+
+&gt; battery tech
+
+&gt; magnets
+
+&gt; high-throughput sequencing
+
+A lab robot that can reason about the experiment is worth more than one that only moves samples.
+
+That&#39;s the system we&#39;re building.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the science side of your company, which almost no other robotics founder can claim, using your own results.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
-          <h3>From joints to diffraction patterns</h3>
-          <p class="full-post" id="post-text-3">I studied physics at Caltech, graduating in 2021. After that came research at MIT on diffusion models and physics-informed generative AI, which ran through May 2026, and a stretch at Onto Innovation as an ML and physics R&amp;D scientist, from May 2025 to January 2026.
-
-Now I&#39;m building Nutation. Our unified model takes language, body state and a 4D world at the same time and produces both slow thinking and fast actions.
-
-Robot control usually needs a fine-tuned policy per move. We say our single model scores #1 on the humanoid motion tracking benchmark and on the libero-plus and libero-pro manipulation benchmarks.
-
-The science side of Nutation has its own claims. We say we outperform Periodic Labs&#39; model on X-ray diffraction for materials discovery, and we claim two results on the two-Higgs-doublet potential.
-
-Long term, the target is long-horizon reasoning and creativity for discoveries in battery tech, magnets and high-throughput sequencing.
-
-From a humanoid&#39;s joints to a diffraction pattern, that is the range we are building toward.</p>
-          <p class="pr-why"><b>Why this one:</b> It ties your Caltech, MIT and Onto Innovation background to a company that spans robots and science.</p>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 46 seconds · Physics first</span>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 39 sec</span>
+          </div>
+          
+          <h3 class="fd-title">Weights in silicon</h3>
+          <div class="fd-body" id="post-text-4">We plan to put our model into a chip.
+
+We&#39;d etch the weights into an ASIC, instead of running on a server.
+
+The target is over 15,000 tokens per second.
+
+And the chip sits onboard a soft robotic arm.
+
+Think about what that means.
+
+The arm doesn&#39;t wait on a network.
+
+It thinks where it moves.
+
+Soft arms handle delicate things, so they need fast decisions.
+
+The plan is to put the model right there in the arm.
+
+We&#39;re a team of 2 in San Francisco.
+
+It&#39;s early.
+
+But that&#39;s where we&#39;re headed.
+
+A robot that thinks fast, right where it works.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives you a vivid hardware direction that investors and robotics teams can picture in seconds.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>Materials results</h3>
-          <p class="full-post" id="post-text-4">We&#39;re a robotics company, and we also do materials discovery.
-
-That sounds like a strange mix, so let me be plain about it.
-
-On the robot side, we build a model that takes language, the state of a body, and a four-dimensional picture of the world, all at once. It gives back slow thinking and fast actions.
-
-On the science side, we say we outperform Periodic Labs&#39; model on X-ray diffraction. That&#39;s how you read the structure of a material.
-
-We&#39;ve also claimed two results on the two-Higgs-doublet potential, which is a physics problem.
-
-The long-term goal is discovery. Batteries. Magnets. High-throughput sequencing.
-
-A system that can reason over a long horizon and be creative.
-
-That&#39;s where we&#39;re headed.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the materials and physics side of Nutation, a different story from the robot control work, built from your X-ray diffraction and Higgs claims.</p>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 43 seconds · Under the hood</span>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 38 sec</span>
+          </div>
+          
+          <h3 class="fd-title">From physics to robots</h3>
+          <div class="fd-body" id="post-text-5">I studied physics at Caltech. I graduated in 2021.
+
+Then I did research.
+
+MIT, working on diffusion models and physics-informed generative AI.
+
+Onto Innovation, as an ML and physics scientist.
+
+Then I started Nutation Research.
+
+So I come at robots as a physicist.
+
+I think current RL is crude.
+
+I think lowering cross-entropy loss is crude too.
+
+Creative discovery needs something new.
+
+That&#39;s what we&#39;re building toward.
+
+A model that moves a body and also helps do science.
+
+We went through YC in the Fall 2026 batch.
+
+We&#39;re two people in San Francisco.
+
+And we&#39;re just getting started.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It lets hires and investors see why a physicist is building robots, using only your real path and views.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>The Köhler test</h3>
-          <p class="full-post" id="post-text-5">Chimpanzees get tested on a puzzle called the Köhler test.
-
-You give them a few tools and a reward they can&#39;t reach, and they have to combine the tools in a way nobody showed them.
-
-Our model passes it. Zero-shot.
-
-That&#39;s the claim. The task mixes scientific reasoning with manipulation. You have to think about how things fit together, and then actually do it with hands.
-
-Most systems are good at one half. They reason well, or they move well.
-
-We built a single model that holds both.
-
-Creativity is the part I think current methods can&#39;t reach, and it&#39;s the part we&#39;re going after.
-
-The test is old. The robot is new.</p>
-          <p class="pr-why"><b>Why this one:</b> It makes a rare claim vivid for a general audience, using your Köhler test result and your view on creativity and current RL.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan is built on your single embodied model, from humanoid control to materials and physics work, and on a physicist&#39;s path into robotics.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>One Model, Whole Body</h3><p>How the unified model works and what robotics teams can build on it. For robotics engineers and researchers.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Robots That Do Science</h3><p>Materials and physics discovery with an embodied model. For researchers, labs and investors.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The Physicist Builder</h3><p>Your path from Caltech physics to building embodied AI. For hires, peers and investors.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,192 +393,250 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">Phone Harness · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Shawn Pana</span></h1>
-      <p class="pr-lede">This plan is built on how Phone Harness actually works, from iPhone Mirroring and adb on your own phone to real cloud iPhones that keep their logins, and on a solo founder who came up through Browser Use.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Shawn · Phone Harness</span>
+      <h1 class="display fd-h1">You built the phone layer agents were <span class="glow-word">missing</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about Phone Harness. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Phone Harness</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Shawn would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Phone Harness is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>How the hands work</h3>
-            <p>The mechanics of controlling real phones, for developers who need to trust what the agent is touching.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Always-on phones</h3>
-            <p>Cloud phones, logins, numbers and pricing, for teams running agents or phone farms around the clock.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>One person, one harness</h3>
-            <p>Shawn&#39;s path from Browser Use growth to building phone control solo, for builders and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Phone Harness</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · How the hands work</span>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">SP</div>
+            <div class="fd-id"><div class="name">Shawn Pana</div><div class="sub">Founder · Phone Harness</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Two ways onto a phone</h3>
+          <div class="fd-body" id="post-text-1">Phone Harness controls an iPhone without touching the phone&#39;s software.
+
+Without that, you&#39;d need a jailbreak or a sideloaded app.
+
+So we use what&#39;s already there.
+
+&gt; iPhone: iPhone Mirroring on a Mac
+
+&gt; Android: adb
+
+&gt; No jailbreak
+
+&gt; No custom API
+
+&gt; Nothing to install on the phone
+
+The agent sees the screen with vision OCR or the phone&#39;s accessibility tree.
+
+Then it acts with real input.
+
+That&#39;s how it taps, types and scrolls like a person would.
+
+The harness is MIT licensed. You can read every line of it on GitHub.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your launch post said nothing to install. This shows the mechanism that makes it true, which is what developers want to check.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
-          <h3>Eyes and hands on a real phone</h3>
-          <p class="full-post" id="post-text-1">Phone Harness drives a real iPhone from a Mac and a real Android over adb, and neither needs a single thing installed on the phone.
-
-Without that, every phone agent starts with a compromise: a jailbroken device, a sideloaded app, or a custom API someone has to build first.
-
-The mechanism:
-
-&gt; iPhone: the harness uses iPhone Mirroring on a Mac
-&gt; Android: it talks to the device over adb
-&gt; Eyes: vision OCR or the phone&#39;s accessibility tree tells the agent what is on screen
-&gt; Hands: real input, so the agent taps, types and scrolls like a person would
-&gt; No jailbreak, no API, nothing to install on the phone
-&gt; Works with Claude Code, Codex, or any agent through MCP, CLI or API
-
-The whole thing is MIT licensed, so you can read exactly what touches your phone before you let an agent near it.
-
-The code is on GitHub with 4K+ stars, and it&#39;s in open beta.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your product mechanics into a post developers can verify themselves, which is what they need before trusting an agent with a phone.</p>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Always-on phones</span>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">SP</div>
+            <div class="fd-id"><div class="name">Shawn Pana</div><div class="sub">Founder · Phone Harness</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Agents and verification codes</h3>
+          <div class="fd-body" id="post-text-2">Most agents hit the same wall at login.
+
+The app sends a text code, and the agent has nowhere to read it.
+
+3 things that break an agent at sign-in:
+
+1. It has no real phone number. Many apps reject the number outright.
+
+2. It can&#39;t read the SMS. The run stalls waiting on a code.
+
+3. It loses the session. Next run, it logs in all over again.
+
+Our cloud phones cover all three.
+
+Each one has a real phone number.
+
+The agent reads its own verification codes.
+
+Logins stay put between runs.
+
+If your agent works on mobile-only apps, test it at the login screen first.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Mobile logins, SMS and 2FA are the pain you named for buyers. This turns them into a checklist a builder can use today.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
           </div>
-          <h3>Three things that break phone agents</h3>
-          <p class="full-post" id="post-text-2">If you are building an agent that needs a phone, three things will break it before the model does.
-
-1. The login expires between runs.
-An agent that signs in fresh every time gets flagged, challenged, or locked out. A phone that stays on and keeps its session between runs avoids most of that.
-
-2. The verification code goes somewhere the agent can&#39;t see.
-Mobile-only apps send SMS and 2FA codes to a number. If the agent has no number of its own, a human ends up copying codes by hand.
-
-3. The phone isn&#39;t actually always on.
-A device that sleeps, reboots or gets borrowed for something else makes an &#34;always-on&#34; agent a part-time one.
-
-These are the reasons Phone Harness Cloud gives agents real iPhones and Androids that stay on 24/7 and keep logins between runs, with real phone numbers where the agent can read its own verification codes.
-
-Check your own agent against all three before you blame the prompt.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives agent builders a checklist they can use this week and ties the cloud product to the real problems of logins and 2FA.</p>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Always-on phones</span>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">SP</div>
+            <div class="fd-id"><div class="name">Shawn Pana</div><div class="sub">Founder · Phone Harness</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Why not build your own phone farm</h3>
+          <div class="fd-body" id="post-text-3">Plenty of teams start by wiring up a rack of phones themselves.
+
+Then the devices need to stay on, stay logged in and stay reserved for you.
+
+That&#39;s the part we took on.
+
+Our Scale plan gives you dedicated real iPhones.
+
+&gt; Kept on and reserved for you
+
+&gt; Multiple profiles per phone
+
+&gt; Proxies of your choice
+
+They&#39;re real devices.
+
+Your team writes the agent.
+
+We keep the phones running.
+
+If you&#39;re maintaining a phone farm in-house right now, I&#39;d like to hear what breaks first.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Phone farms are one of your named buyers, and nothing you&#39;ve posted speaks to them. This gives them a reason to talk to you.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
-          <h3>A phone farm is a lot of phones</h3>
-          <p class="full-post" id="post-text-3">Running your own phone farm means owning a lot of phones that all have to be on, logged in, and on the right network.
-
-For a team building computer-use agents, that is a hardware job sitting in front of the product job.
-
-The Scale plan in Phone Harness Cloud takes that part off the list. You get dedicated real iPhones that are kept on and reserved for you, with multiple profiles per phone and proxies of your choice.
-
-For smaller needs, the pricing starts low. A basic Android phone is 5 cents per phone-minute, with $5 of starter credit. Plus is $20 a month for 1,000 minutes. A cloud iPhone is $50 a month for the first phone, or $40 on an annual plan, with eSIM options.
-
-So the same agent can start on a few cents of Android time and move to a reserved iPhone when it needs one.</p>
-          <p class="pr-why"><b>Why this one:</b> It speaks to the in-house phone farm buyer directly and uses your real pricing tiers, which most cold readers never see laid out.</p>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 40 seconds · One person, one harness</span>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 35 sec</span>
+          </div>
+          
+          <h3 class="fd-title">Eyes and hands</h3>
+          <div class="fd-body" id="post-text-4">An agent can&#39;t use a phone if it can&#39;t see it.
+
+So we gave it eyes.
+
+It reads the screen with vision OCR, or with the phone&#39;s accessibility tree.
+
+Then it needs hands.
+
+So it uses real input.
+
+It taps. It types. It scrolls.
+
+Same as you would.
+
+And you don&#39;t jailbreak anything.
+
+You don&#39;t build an API.
+
+You don&#39;t install anything on the phone.
+
+That&#39;s the whole idea.
+
+One agent, one real phone, and it just uses the apps.
+
+The code is open source, MIT licensed.
+
+Go watch it work.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> A plain spoken version of how an agent actually operates a phone, built from how your harness works.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>Solo, after Browser Use</h3>
-          <p class="full-post" id="post-text-4">I&#39;m building Phone Harness by myself.
-
-No cofounder, no team. Just me.
-
-Before this I was Head of Growth at Browser Use. I led product launches and developer partnerships, so I spent my days around open-source agent tools and the developers who use them.
-
-That&#39;s the world Phone Harness comes from. It&#39;s open source, MIT licensed, and it&#39;s already past 4K stars on GitHub.
-
-I graduated from UC San Diego this year, in math and computer science, and I went through Y Combinator&#39;s Fall 2026 batch with this company.
-
-So it&#39;s one person building one harness.
-
-If you build agents, come try it.</p>
-          <p class="pr-why"><b>Why this one:</b> It tells your solo-founder path from Browser Use growth to your own company using only your real background and the open-source traction.</p>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 48 seconds · How the hands work</span>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 37 sec</span>
+          </div>
+          
+          <h3 class="fd-title">Five cents to try it</h3>
+          <div class="fd-body" id="post-text-5">You can get an agent on a phone for five cents a minute.
+
+That&#39;s our basic Android cloud phone.
+
+You get $5 in starter credit, so you can try it before you pay anything.
+
+Want more? Plus is $20 a month for 1,000 minutes.
+
+Want an iPhone? That&#39;s $50 a month for the first phone.
+
+It&#39;s $40 if you pay annually.
+
+And if you&#39;d rather use your own phone, the open-source harness is free.
+
+It works with Claude Code, Codex, or any agent.
+
+We&#39;re in open beta.
+
+So go break it, and tell me what you find.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your pricing has a low entry point that no post has used yet. It gives a builder an easy first step.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>Try it on your own phone</h3>
-          <p class="full-post" id="post-text-5">You can try this today, and it&#39;s free.
-
-The harness is open source, MIT licensed. If you have an iPhone and a Mac, it works through iPhone Mirroring. If you have an Android, it works over adb.
-
-Your agent, Claude Code, Codex, whatever you use, can then tap and type on your actual phone.
-
-I&#39;ve had Claude Code book a Waymo on my personal iPhone.
-
-And if you don&#39;t want an agent on your own phone, we&#39;ve got phones in the cloud. The basic Android is five cents a minute, and there&#39;s five dollars of credit to start.
-
-So you can find out if your agent can handle a phone for the price of a coffee. Probably less.
-
-It&#39;s in open beta right now.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives viewers a way to try the product in under a minute and grounds it in your own Waymo demo and real pricing.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan covers the full Phone Harness product: how agents reach a phone, how they handle logins and codes, what teams running many phones need, and what it costs to start.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>How it works</h3><p>The mechanics of how agents see and control a real phone, for developers who want to trust it.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Phones at scale</h3><p>Cloud phones, numbers, logins and dedicated devices, for teams running always-on agents.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Start small</h3><p>Pricing and the fastest path from zero to a working agent on a phone, for builders trying it out.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

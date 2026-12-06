@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,193 +393,248 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">OpenHack · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Ananay Arora</span></h1>
-      <p class="pr-lede">This plan is built on what OpenHack does after a finding: verifying it, ranking it by business impact, and patching it safely, plus the bug hunter behind it.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Ananay · OpenHack</span>
+      <h1 class="display fd-h1">You hunt bugs the way attackers <span class="glow-word">think</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about OpenHack. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for OpenHack</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Ananay would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what OpenHack is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Fix it safely</h3>
-            <p>How OpenHack carries a vulnerability through patching and verification, for engineering leads who fear touching production.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Hunt like an attacker</h3>
-            <p>What scanners miss and how logic bugs and chained findings really get companies breached, for security and engineering teams.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The person behind the pentest</h3>
-            <p>Ananay&#39;s background and why a founder who hunts bugs himself answers your Slack.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for OpenHack</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Fix it safely</span>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">AA</div>
+            <div class="fd-id"><div class="name">Ananay Arora</div><div class="sub">Founder · OpenHack</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">How a patch rolls out</h3>
+          <div class="fd-body" id="post-text-1">Our patching doesn&#39;t touch every server at once.
+
+A bad fix on all your servers is worse than the bug.
+
+So a rollout runs like this.
+
+&gt; We back up before any change
+
+&gt; We patch one server at a time
+
+&gt; We run health checks as we go
+
+&gt; Your team approves before we continue
+
+You see it in Slack, where your team already works.
+
+Finding a vulnerability is half the job.
+
+Getting the fix live without an outage is the other half.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the part of your product that answers the biggest fear about automated fixes, using the rollout steps from your Slack demo.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
-          <h3>Patching without breaking prod</h3>
-          <p class="full-post" id="post-text-1">OpenHack doesn&#39;t push a patch to every server at once and hope.
-
-Most teams sit on a vulnerability backlog because the fix feels riskier than the bug. A patch that takes down production is a bad week for everyone.
-
-So the patching flow is built around the ways a rollout goes wrong:
-
-&gt; Backups are taken before anything changes
-&gt; The patch rolls out one server at a time
-&gt; Health checks run after each server
-&gt; The team approves before the rollout continues
-
-Findings and approvals show up in Slack and Linear, so the person who has to say yes sees it where they already work.
-
-Finding a bug is the easy half. Getting it fixed without an outage is what clears a backlog, and a rollout that can stop after one server limits the damage if something is wrong.
-
-The managed platform also opens fix pull requests, so the change goes through your normal review.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the part of your product that goes beyond finding bugs, built from your Slack patching flow and integrations.</p>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Hunt like an attacker</span>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">AA</div>
+            <div class="fd-id"><div class="name">Ananay Arora</div><div class="sub">Founder · OpenHack</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">3 bugs your scanner can&#39;t see</h3>
+          <div class="fd-body" id="post-text-2">Scanners match patterns.
+
+The bugs that get companies breached often have no pattern.
+
+Here are 3 kinds to look for in your own app this week.
+
+1. Payment bypass
+
+The code works as written. Nobody checked what happens if a step gets skipped.
+
+2. Account takeover
+
+Every endpoint passes its own check. Chain two of them and someone else&#39;s account is yours.
+
+3. Exposed storage
+
+A bucket that was meant to be private, with a config that says otherwise.
+
+None of these look wrong line by line.
+
+You only see them when you know what the system was supposed to do.
+
+Try it on your checkout flow first.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your view on logic bugs into a checklist a security lead can use, drawing on the finding types OpenHack has surfaced for customers.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
           </div>
-          <h3>Four things your scanner report hides</h3>
-          <p class="full-post" id="post-text-2">4 things a scanner report can&#39;t tell you:
-
-1. Whether the finding is real. Pattern matching floods a team with false positives, and each one costs an engineer an afternoon to disprove.
-
-2. What the code was supposed to do. Payment bypass and account takeover are logic bugs. No signature matches them, because the code runs exactly as written.
-
-3. How findings chain. A low-severity issue next to another low-severity issue can be a full account takeover. A list sorted by severity score won&#39;t show that.
-
-4. What to fix first. A critical in a dead internal tool and a medium on your login flow are not the same risk to the business.
-
-This week, take your last scanner export and pick the ten highest items. For each one, write down whether anyone confirmed it is exploitable, and what an attacker would reach next.
-
-If you can&#39;t answer, that is your backlog problem.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your opinion on scanners and logic bugs into a checklist your buyers can run this week, drawing on the chained pentesting and verification you sell.</p>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · The person behind the pentest</span>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">AA</div>
+            <div class="fd-id"><div class="name">Ananay Arora</div><div class="sub">Founder · OpenHack</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">The code you didn&#39;t write</h3>
+          <div class="fd-body" id="post-text-3">Your code is only part of what you ship.
+
+Every dependency goes to production with it.
+
+So does every key someone pasted into a config file.
+
+A vulnerable package gets in through a normal install.
+
+A leaked secret gives access without breaking anything.
+
+So we scan both.
+
+OpenHack checks your dependencies across the supply chain.
+
+It looks for secrets sitting where they shouldn&#39;t.
+
+Then it builds compliance reports from what it finds.
+
+It connects to Vanta, so the evidence lands where your audit already lives.
+
+An attacker will use whichever part of your stack is weakest.
+
+Your scanning should cover all of it.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It covers a whole side of OpenHack your posts haven&#39;t touched: dependencies, secrets and compliance, for buyers with audits to pass.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
-          <h3>Who is on the other end of your pentest</h3>
-          <p class="full-post" id="post-text-3">A pentest report is only as good as the tester&#39;s grasp of what your system is supposed to do.
-
-I have been hacking for over 12 years, with bounties from Meta, Apple, Perplexity, YC and DHS. I have also worked as a software engineer at Apple. Every time, the bug was simple once you understood what the system was supposed to do.
-
-That sets a bar for anyone you hire to break your product. Before the first test runs, they should be able to describe your product back to you: who the users are, where money moves, which accounts can touch which data. If they can&#39;t, expect a list of generic issues.
-
-OpenHack sells AI and human pentests. The AI pentest runs against your live app and chains findings together the way a real attacker would. Support is founder-led, over Slack, phone and email.
-
-So when a finding looks odd, or you want to know why something was ranked where it was, you can ask someone who has been hunting bugs for over a decade.
-
-If you have a pentest coming up, send me a description of your app and the part you worry about most.</p>
-          <p class="pr-why"><b>Why this one:</b> It puts your bounty record, your line about simple bugs and your founder-led pentest support into one post a buyer can act on.</p>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 49 seconds · Hunt like an attacker</span>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 32 sec</span>
+          </div>
+          
+          <h3 class="fd-title">761 planted bugs</h3>
+          <div class="fd-body" id="post-text-4">Every security tool says it finds real bugs.
+
+So how do you check?
+
+We built a test for it.
+
+It&#39;s called PentestBench.
+
+17 web apps. 761 vulnerabilities planted inside them.
+
+We know exactly what&#39;s in there.
+
+A planted bug has a known answer.
+
+Either a tool finds it, or it doesn&#39;t.
+
+So you can count what a tool finds, and what it misses.
+
+No marketing. Just a count.
+
+I&#39;ve been hacking for over 12 years.
+
+I know a real bug from a lucky guess.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> PentestBench gives security buyers a way to judge any tool by a count, which fits how you talk about the work.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>Map before you scan</h3>
-          <p class="full-post" id="post-text-4">Most security tools start by scanning. OpenHack starts with a map.
-
-If you don&#39;t know what&#39;s deployed where, you can&#39;t know what matters.
-
-So we built OpenHack Blueprint. It maps your infrastructure and how your codebase gets deployed, kind of like a whiteboard you didn&#39;t have to draw.
-
-Once there&#39;s a map, you can ask better questions. What&#39;s exposed? What talks to what? Where does this dependency actually run?
-
-And OpenHack goes past your own code. It scans your dependencies and your secrets too, because a leaked key or a bad package doesn&#39;t care how clean your code is.
-
-There are compliance reports, and a Vanta integration so you&#39;re not copying things by hand.
-
-Security gets a lot less scary once you can see the whole system.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows a product area your posts haven&#39;t touched, Blueprint plus supply chain, secrets and compliance, in a voice made for the camera.</p>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 44 seconds · The person behind the pentest</span>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 33 sec</span>
+          </div>
+          
+          <h3 class="fd-title">A whiteboard of your system</h3>
+          <div class="fd-body" id="post-text-5">Most security tools never see how your system fits together.
+
+We built something for that.
+
+It&#39;s called OpenHack Blueprint.
+
+It maps your infrastructure and how your codebase gets deployed.
+
+Think of it like a whiteboard.
+
+You can see the whole system on one page.
+
+You can&#39;t protect what you can&#39;t see.
+
+Separate from that, we have an open-source CLI.
+
+It runs locally, on your own machine.
+
+The managed platform adds continuous scanning, team controls and fix pull requests.
+
+Start local. See what it finds. Then decide.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains Blueprint in plain words and shows the local CLI as a low-risk way to try OpenHack.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>Skipping class to hack</h3>
-          <p class="full-post" id="post-text-5">I started coding when I was eleven.
-
-In high school I joined the computer club, Exun Clan, and I&#39;d skip classes to go compete in interschool programming competitions.
-
-That was the start of it. I&#39;ve been hacking for over twelve years now.
-
-Somewhere along the way that turned into bug bounties. Meta, Apple, Perplexity, Y Combinator, the Department of Homeland Security. I even authored a CVE.
-
-I also worked as a software engineer at Apple, and did cybersecurity at Arizona State.
-
-Now I run OpenHack, an always-on AI security engineer.
-
-I think the best part of security is the depth. The deeper you go, the more you find out about how computers really work.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives people the real person behind OpenHack, using your coding-at-11 start, your bounty record and your own words about depth.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan is built on your years of bounty hunting and what OpenHack does after the finding: verify, prioritize and carry the fix through to a safe rollout.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Fixes that ship safely</h3><p>How OpenHack carries a finding through patching and verification, for engineering teams who fear auto-fixes.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Hacker&#39;s eye</h3><p>What a 12-year bug hunter knows about the bugs scanners miss, for security and engineering leads.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Proof in the open</h3><p>Open benchmarks, local tooling and clear maps of your system, for buyers who want to check the work.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

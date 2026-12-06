@@ -336,6 +336,51 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -348,195 +393,255 @@
 
   
   
-  <header class="hero pr-head ember-top grain">
-    <div class="wrap narrow">
-      <span class="mono-label">Kairos Health · prepared by unmuted.</span>
-      <h1 class="display">Content Proposal for <span class="glow-word">Tanush Chintala</span></h1>
-      <p class="pr-lede">This plan is built on what Kairos does inside a dental practice: answering every call, finding overdue patients, and verifying insurance, plus the engineer behind it.</p>
-      <div class="pr-book card">
-        <div class="pr-book-copy">
-          <b>Want to go through it together?</b>
-          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
-        </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+  <header class="hero fd-hero ember-top grain">
+    <div class="wrap fd-narrow">
+      <span class="mono-label fd-for">for Tanush · Kairos Health</span>
+      <h1 class="display fd-h1">You&#39;re building the front desk dentists never had time <span class="glow-word">for</span></h1>
+      <p class="fd-lede">We wrote 5 posts for you about Kairos Health. In your voice. Ready to post today.</p>
+      <div class="fd-chips">
+        <span><b>3</b> LinkedIn posts</span>
+        <span><b>2</b> video scripts</span>
+        <span><b>0</b> made-up stories</span>
       </div>
-      <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Kairos Health</a></li>
-        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
-      </ol>
+      <a class="btn btn-signal btn-lg fd-read" href="#posts">Read your posts ↓</a>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Tanush would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Kairos Health is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Inside the Front Desk</h3>
-            <p>How Kairos handles calls, recall and insurance, for practice owners and DSO operators who want to see the mechanism.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Chair Math</h3>
-            <p>Practical lessons on idle production in a dental practice, for owners and office managers.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Builder&#39;s Notes</h3>
-            <p>The engineering and routing choices behind a voice AI front desk, from a founder who has built call routing before.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Kairos Health</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Inside the Front Desk</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">TC</div>
+            <div class="fd-id"><div class="name">Tanush Chintala</div><div class="sub">Founder · Kairos Health</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>How overdue patients get found</h3>
-          <p class="full-post" id="post-text-1">Kairos finds overdue patients by reading the practice&#39;s own scheduling data, then calls and texts them until they are booked.
+          
+          <h3 class="fd-title">3 things sitting idle in your practice</h3>
+          <div class="fd-body" id="post-text-1">Most dental practices have money sitting idle, and nobody sees it.
 
-Without that, overdue cleanings depend on whoever at the front desk has a free ten minutes. Usually nobody does.
+Here are 3 places to look this week.
 
-Here is the mechanism:
+1. Overdue cleanings.
 
-&gt; Kairos plugs into the practice&#39;s software and pulls overdue patients from the practice&#39;s data
-&gt; It reaches them with AI calls and texts
-&gt; It checks availability and books straight into the schedule
-&gt; It follows the practice&#39;s appointment types and provider rules
-&gt; It supports rescheduling by phone, so a patient who can&#39;t make it moves instead of disappearing
-
-It works with Cloud9, Dolphin, OrthoTrac, Athenahealth and eClinicalWorks.
-
-The booked visits land in the practice&#39;s own schedule, the one the front desk already looks at.
-
-If you run a practice and want to see which of your patients are overdue, message me.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the mechanism behind your product, which your earlier posts haven&#39;t explained yet, using how recall and booking work.</p>
-        </article>
-        
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Chair Math</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
-          </div>
-          <h3>Three places production hides</h3>
-          <p class="full-post" id="post-text-2">3 places a dental practice loses production without anyone noticing, and how to check each one this week.
-
-1. Calls that land in voicemail.
-A new patient who reaches voicemail often calls the next practice. Pull your missed call log for last month and count how many were first-time callers. Customers using Kairos report it answers an average of 179 missed calls a month.
+Patients who missed their recall and never got a call. The front desk is on the phones, so nobody dials the list.
 
 2. Unscheduled treatment plans.
-Treatment that was diagnosed and never booked is production that already exists on paper. Pull the list, sort by value, and see how many patients have never been called back.
 
-3. Insurance benefits that expire.
-A patient with unused benefits at the end of the year has a reason to come in, and nobody tells them. Ask your front desk how many patients they contacted about this last quarter.
+The patient said yes in the chair. Then nothing got booked.
 
-All three come from the same cause. The front desk is handling check-ins, phones and insurance at once, and follow-up is the part that gives.
+3. Expiring insurance benefits.
 
-The same customers report about 46 booked appointments and roughly $20,000 in added monthly production.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives practice owners something to act on this week and leads into your results, drawing on the buyer pain and customer numbers.</p>
+Patients have coverage left that disappears at year end. Nobody tells them.
+
+Pull a list for each one. Count the patients.
+
+Then ask who is calling them, and when.
+
+At Kairos, we plug into the practice&#39;s software and find overdue patients from its own data.
+
+Then AI calls and texts book them into the schedule.
+
+The patients were always there. Someone just has to call.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives practice owners a checklist they can use today, built from the exact pain you hear in clinics, and the product shows up last.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Builder&#39;s Notes</span>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">TC</div>
+            <div class="fd-id"><div class="name">Tanush Chintala</div><div class="sub">Founder · Kairos Health</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">Insurance check before the booking</h3>
+          <div class="fd-body" id="post-text-2">Kairos checks a patient&#39;s insurance benefits within seconds.
+
+Without that, the front desk finds out at check-in that coverage is wrong.
+
+Then someone is on hold with a payer while the waiting room fills up.
+
+So this is what we do instead:
+
+&gt; We verify benefits in seconds
+&gt; We book using the practice&#39;s appointment types
+&gt; We follow each provider&#39;s rules
+&gt; We write into the practice&#39;s scheduling software
+
+We work with Cloud9, Dolphin, OrthoTrac, Athenahealth and eClinicalWorks.
+
+So the booking lands in the system your team already uses.
+
+And it follows the rules your team already set.
+
+The front desk keeps its schedule. It just stops chasing the paperwork.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the rigor of your engineering background through the real mechanics of insurance and booking, which buyers and DSOs care about.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
+        </article>
+        
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">TC</div>
+            <div class="fd-id"><div class="name">Tanush Chintala</div><div class="sub">Founder · Kairos Health</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
+          </div>
+          
+          <h3 class="fd-title">What a missed call costs</h3>
+          <div class="fd-body" id="post-text-3">Customers tell us Kairos answers 179 missed calls a month on average.
+
+They also report 46 booked appointments.
+
+That adds about $20,000 in monthly production.
+
+Think about where those 179 calls went before.
+
+Voicemail.
+
+A new patient who hits voicemail usually calls the next office.
+
+The front desk wasn&#39;t slacking. They were checking in a patient, or on another line, or fighting an insurance form.
+
+One person can&#39;t do all of that at once.
+
+So we answer every inbound call, 24/7.
+
+The practice picks when. After hours, or during busy periods.
+
+Pecan Dental reports more than 1,200 calls handled a month.
+
+That&#39;s a lot of patients who would have gone to voicemail.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your customer results into a plain argument about voicemail, which any practice owner can check against their own call log.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
-          <h3>What happens when a call needs a person</h3>
-          <p class="full-post" id="post-text-3">Before Kairos, I developed AI-powered call routing at Nimbus Health. Now I build voice AI for dental practices, and routing is still part of the work.
-
-Kairos answers every inbound patient call, 24/7, in English and Spanish. A lot of calls it can finish by itself: checking availability, booking, rescheduling.
-
-Some calls need a human. Those get routed to the right team member, and the context goes with them, so the patient doesn&#39;t start over.
-
-The practice also chooses when Kairos answers. Some want it after hours. Some want it only during busy periods, when the front desk is with patients in the office.
-
-So a practice can start with the hours that hurt most, and a missed call stops meaning voicemail.
-
-A dental front desk is a person with a phone in one hand and a patient in front of them. The software takes the calls that pull them away and passes along the ones that need them.</p>
-          <p class="pr-why"><b>Why this one:</b> It connects your call routing background to a real product behavior: routing with context, bilingual answering and practice-set hours.</p>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 36 seconds · Inside the Front Desk</span>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 39 sec</span>
+          </div>
+          
+          <h3 class="fd-title">When a person should take over</h3>
+          <div class="fd-body" id="post-text-4">A patient calls your office. They speak Spanish.
+
+Most front desks can&#39;t always cover that.
+
+Our AI handles calls in English and Spanish.
+
+It checks the schedule and books the visit.
+
+It can reschedule over the phone too.
+
+But some calls need a person.
+
+When that happens, we don&#39;t just drop it on someone.
+
+The call goes to the right team member, with context.
+
+They know who it is and what&#39;s happening.
+
+So they don&#39;t start from zero.
+
+That&#39;s the point of an AI front desk.
+
+It takes the repeat work.
+
+And your people get the calls where a human matters.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the handoff, which is the part front desk staff worry about most, using Spanish support and routing from your product.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
-          <h3>Insurance in seconds</h3>
-          <p class="full-post" id="post-text-4">Ask any front desk person what eats their morning, and a lot of the time it&#39;s insurance.
-
-Someone&#39;s on hold, someone&#39;s reading benefits off a screen, and a patient is standing at the counter waiting.
-
-Kairos verifies insurance benefits within seconds.
-
-So the practice isn&#39;t left waiting on coverage while the patient is standing there.
-
-It works with Cloud9, Dolphin, OrthoTrac, Athenahealth and eClinicalWorks, so it sits on top of what practices already run.
-
-Phones and insurance are the two jobs that never stop at a dental front desk, and we take both.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives a visual, spoken story about insurance, which is a different product job from the recall and call flows.</p>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 44 seconds · Chair Math</span>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 38 sec</span>
+          </div>
+          
+          <h3 class="fd-title">From GuardDuty to dental calls</h3>
+          <div class="fd-body" id="post-text-5">I&#39;m a computer science student at Georgia Tech.
+
+I&#39;m also building voice AI for dental practices.
+
+In 2024 I was a data analyst at Nimbus Health in Atlanta.
+
+I developed AI-powered call routing there.
+
+In the summer of 2025 I was a software engineer at AWS, on GuardDuty.
+
+That&#39;s cloud security. Developer infrastructure.
+
+Now I&#39;m at Kairos Health.
+
+We build the front desk for dentists.
+
+It answers calls. It calls overdue patients. It checks insurance.
+
+Call routing is the thing I worked on before.
+
+Dental front desks have a lot of calls to route.
+
+So that&#39;s what we build.</div>
+          <button type="button" class="fd-more">…see more</button>
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It lays your real path, call routing then security infrastructure then dental voice AI, in order and in your own plain words.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
-          <h3>One practice, 1,200 calls</h3>
-          <p class="full-post" id="post-text-5">More than twelve hundred calls a month.
-
-That&#39;s what Pecan Dental says Kairos handles now.
-
-Think about what that number means for a front desk. Every one of those is a patient calling, and somebody has to pick up.
-
-Pecan reports average monthly production above twenty-one thousand dollars.
-
-Across our customers, Kairos answers on average 179 missed calls a month and books 46 appointments.
-
-A missed call is a patient who wanted to come in, and the practice never found out.
-
-Our mission is to keep every chair filled. It starts with picking up the phone.
-
-If you run a practice and your phone rings out after five, that&#39;s the first place to look.</p>
-          <p class="pr-why"><b>Why this one:</b> It uses the customer proof from Pecan Dental and your averages to show what answering every call is worth.</p>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <p class="pr-note">This plan is built on what Kairos does after the phone rings: calling overdue patients, checking insurance, booking by the practice&#39;s own rules, and handing off to a person. It also adds the engineer behind it.</p>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Chairs that stay full</h3><p>How Kairos finds idle patients, benefits and treatment plans and turns them into booked visits. For practice owners and DSOs.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Front desk, handled</h3><p>How calls, booking rules, Spanish and handoffs work in practice, so front desk teams trust it.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The builder behind it</h3><p>Tanush&#39;s engineering path into voice AI for dentists. For investors, hires and dental buyers sizing up the founder.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 
