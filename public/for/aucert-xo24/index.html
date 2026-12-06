@@ -397,7 +397,7 @@
     <div class="wrap narrow">
       <span class="mono-label">Aucert · prepared by unmuted.</span>
       <h1 class="display">Content Proposal for <span class="glow-word">Vivek Soneja</span></h1>
-      <p class="pr-lede">This plan is built on how Aucert&#39;s agents learn an app on their own, gate a release with human approval, and give back the engineering days teams lose to manual checks before release.</p>
+      <p class="pr-lede">This plan is built on what you can prove from running mobile at PhonePe scale and from how Aucert works: agents that explore a build, a release gate with a human in charge, and a loop that sits next to coding agents.</p>
       <div class="pr-book card">
         <div class="pr-book-copy">
           <b>Want to go through it together?</b>
@@ -429,33 +429,21 @@
             <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
           
-          <h3 class="fd-title">The gate that waits for a human</h3>
-          <div class="fd-body" id="post-text-1">Our agents find the issues. They don&#39;t decide what your team enforces.
+          <h3 class="fd-title">Nothing gets enforced without a human</h3>
+          <div class="fd-body" id="post-text-1">Aucert agents suggest standards your team never wrote down, and none of them is enforced until a person approves it.
 
-An agent that blocks a release on its own say-so is hard to trust.
+The flow is short:
 
-So we built the check in a different order.
-
-&gt; Agents learn expectations from your team&#39;s standards
-
-&gt; Experts suggest the unwritten ones
-
-&gt; Nothing is enforced until a human approves it
-
-&gt; Each suite gets its own pass or fail
-
+&gt; The team&#39;s standards are captured first
+&gt; Experts propose the unwritten ones
+&gt; A human approves what counts
+&gt; Each suite gets a pass or fail
 &gt; The release gate shows BLOCKED or ready
 
-&gt; Your team can override it or hold it
-
-The agent does the looking.
-
-Your team keeps the call.
-
-Every build meets the same gate, so a release stops depending on who had time to check.</div>
+If the gate says BLOCKED, you can override it or put the build on hold. The call stays with your team, and the agents bring the evidence.</div>
           <button type="button" class="fd-more">…see more</button>
           <div class="fd-foot">
-            <p class="fd-why"><b>Why it works:</b> It shows the trust story from your product: human approval, a clear gate and an override.</p>
+            <p class="fd-why"><b>Why it works:</b> It shows the part of Aucert nobody has heard you explain yet, the human-approved gate, and it answers the first worry an engineering leader will have.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
           </div>
         </article>
@@ -468,33 +456,19 @@ Every build meets the same gate, so a release stops depending on who had time to
             <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
           
-          <h3 class="fd-title">3 reasons a mobile bug costs more</h3>
-          <div class="fd-body" id="post-text-2">On the web, you roll back a bad release in minutes.
+          <h3 class="fd-title">The bug stays on the phone</h3>
+          <div class="fd-body" id="post-text-2">On the web, a bad release is a bad few minutes. You roll back and move on.
 
-On mobile, you can&#39;t.
+On mobile, the bug sits on people&#39;s phones until they update, and the fix waits on a hotfix and then store review. That gap is why mobile teams check so carefully before they ship, and why so much of that checking is still done by hand.
 
-3 things make a mobile bug expensive:
+Coding agents have made the gap wider. Code arrives faster than a team can verify it, so the checking becomes the slow part of every release.
 
-1. It lives on phones.
+Aucert exists for that slow part. Pick a build, start a scan, and the agents explore it screen by screen like a real user. There are no test scripts to write, because they learn the app on their own.
 
-The bug stays there until each user updates.
-
-2. The fix waits.
-
-A hotfix has to get through store review before anyone gets it.
-
-3. Coding agents write faster than you can check.
-
-The code arrives quicker. The checking is still done by hand.
-
-So the cheapest place to catch a bug is before the build goes out.
-
-Run the check on every build, not once before a big release.
-
-That&#39;s the loop we&#39;re building Aucert around.</div>
+The release still can&#39;t be rolled back. What changes is how much you know before it goes out.</div>
           <button type="button" class="fd-more">…see more</button>
           <div class="fd-foot">
-            <p class="fd-why"><b>Why it works:</b> It names your buyer&#39;s real pain in plain words, from your pitch about rollbacks and store review.</p>
+            <p class="fd-why"><b>Why it works:</b> It puts the core reason mobile verification matters in your own plain words and links it to how a scan actually works, with no scripts to write.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
           </div>
         </article>
@@ -507,29 +481,17 @@ That&#39;s the loop we&#39;re building Aucert around.</div>
             <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
           
-          <h3 class="fd-title">450 engineering days</h3>
-          <div class="fd-body" id="post-text-3">Picture a team of 25 mobile engineers.
+          <h3 class="fd-title">I wrote the first line, then built the team that checked it</h3>
+          <div class="fd-body" id="post-text-3">I wrote the first line of mobile code at PhonePe and headed mobile architecture while the app grew to 500M+ users. Along the way I built the mobile team from zero to 300+ mobile and QA engineers.
 
-They ship 4 releases a month.
+That&#39;s a lot of people whose work was making sure a build was good enough to ship. Before PhonePe I built Flipkart&#39;s first mobile apps and worked on WhatsApp Android at Meta.
 
-Each engineer spends 5 hours validating each release.
+Aucert is the verification work I know from the inside, handed to expert agents that explore the app, find the issues and show their evidence. I left PhonePe in July 2026 to build it with Rajesh Kumar.
 
-Our calculator puts that at 450 engineering days a year.
-
-That&#39;s the time a team gets back when agents do the first pass.
-
-The checking doesn&#39;t vanish. It moves to the build, where it runs every time.
-
-Your engineers fix what the agents find, with the evidence in front of them.
-
-This is one team size, so your numbers will differ.
-
-But add up your own validation hours first.
-
-Most teams have never counted them.</div>
+Rajesh spent 11 years at PayPal, including a settlement engine rewrite, and patented automated payments testing. After that he built Multiplier&#39;s global payroll.</div>
           <button type="button" class="fd-more">…see more</button>
           <div class="fd-foot">
-            <p class="fd-why"><b>Why it works:</b> A concrete worked example gives engineering leaders a number they can test against their own team.</p>
+            <p class="fd-why"><b>Why it works:</b> Your PhonePe, Flipkart and Meta history is the one thing competitors can&#39;t copy, and you haven&#39;t posted it yet.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
           </div>
         </article>
@@ -538,32 +500,24 @@ Most teams have never counted them.</div>
           
           <div class="fd-script-top">
             <span class="fd-rec"><span class="dot"></span>video script</span>
-            <span class="mono-label">about 39 sec</span>
+            <span class="mono-label">about 38 sec</span>
           </div>
           
-          <h3 class="fd-title">From PhonePe&#39;s first line to Aucert</h3>
-          <div class="fd-body" id="post-text-4">I wrote the first line of code for PhonePe.
+          <h3 class="fd-title">Fixing in the same loop</h3>
+          <div class="fd-body" id="post-text-4">Your coding agent just wrote a feature in ten minutes.
 
-Then I headed mobile architecture as it grew to 500 million users.
+So who checks it?
 
-We built the mobile team from zero to 300 mobile and QA engineers.
+For most mobile teams, the answer is still a person with a phone and a checklist.
 
-Before that, I built Flipkart&#39;s first mobile apps.
+That&#39;s the part we&#39;re changing. Aucert plugs into agentic coding workflows, so on every build the issues come back to the developer or the coding agent, and they get fixed in the same loop.
 
-I also worked on WhatsApp Android at Meta.
+Think about what that does to the timing. Checks that used to happen once in a while can run on every pull request.
 
-I&#39;ve been on mobile since Android Cupcake, back in 2009.
-
-Now I&#39;m building Aucert with Rajesh Kumar.
-
-It&#39;s a team of AI agents that test a mobile app before it ships.
-
-They check function, design, accessibility and store policy.
-
-It automates the verification work I used to do by hand, at scale.</div>
+The code is getting faster. The checking should keep up with it.</div>
           <button type="button" class="fd-more">…see more</button>
           <div class="fd-foot">
-            <p class="fd-why"><b>Why it works:</b> Your PhonePe, Flipkart and WhatsApp history is the proof that you know this problem firsthand.</p>
+            <p class="fd-why"><b>Why it works:</b> It speaks directly to teams already using coding agents and shows where Aucert sits in their day.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
           </div>
         </article>
@@ -572,32 +526,24 @@ It automates the verification work I used to do by hand, at scale.</div>
           
           <div class="fd-script-top">
             <span class="fd-rec"><span class="dot"></span>video script</span>
-            <span class="mono-label">about 36 sec</span>
+            <span class="mono-label">about 42 sec</span>
           </div>
           
-          <h3 class="fd-title">No test scripts</h3>
-          <div class="fd-body" id="post-text-5">With Aucert, you don&#39;t write test scripts.
+          <h3 class="fd-title">450 engineering days</h3>
+          <div class="fd-body" id="post-text-5">Let&#39;s look at one worked example from our ROI calculator.
 
-You pick a build and start a scan.
+Take a team of 25 mobile engineers. They ship 4 releases a month, and each engineer spends 5 hours validating every release.
 
-The agents open the app and learn it on their own.
+For that team, the calculator shows 450 engineering days reclaimed every year.
 
-They go screen by screen, like a real user would.
+It&#39;s a worked example with assumed inputs, a model rather than a customer result. But it shows how much time goes into validating by hand on every release.
 
-You can watch it happen.
+The time hides because it&#39;s spread across everybody, a few hours here and a few hours there.
 
-An agent like Iris scans a screen, captures the components and checks touch-target size.
-
-Then it reports what it found, with evidence.
-
-Functional problems, accessibility, design, store policy.
-
-Want to see what it finds in your app?
-
-Send us an App Store or Google Play link, and we&#39;ll email you a report.</div>
+So think about your own release process. How many people touch every build before it ships, and for how long?</div>
           <button type="button" class="fd-more">…see more</button>
           <div class="fd-foot">
-            <p class="fd-why"><b>Why it works:</b> It shows how a scan actually works and ends on an easy first step for a new customer.</p>
+            <p class="fd-why"><b>Why it works:</b> It turns the ROI worked example into a number a buyer can picture for their own team, and it says plainly that the inputs are assumed.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
           </div>
         </article>
@@ -625,11 +571,11 @@ Send us an App Store or Google Play link, and we&#39;ll email you a report.</div
       <h2 class="display pr-h2">What you'd be known for</h2>
       <ol class="fd-pillars">
         
-        <li><span class="pr-n">1</span><div><h3>Release you can trust</h3><p>How the agents explore a build, report with evidence and gate a release, for engineering leaders and QA teams.</p></div></li>
+        <li><span class="pr-n">1</span><div><h3>The Release Gate</h3><p>How Aucert decides a build is ready, and why a human stays in control. For engineering leaders and QA teams.</p></div></li>
         
-        <li><span class="pr-n">2</span><div><h3>Mobile is unforgiving</h3><p>Why a bad mobile release is costly and what verification time really costs, for mobile and engineering leaders.</p></div></li>
+        <li><span class="pr-n">2</span><div><h3>Why Mobile Is Different</h3><p>The hard facts of shipping to phones: no rollback, store review, coding agents moving faster than checks. For mobile teams.</p></div></li>
         
-        <li><span class="pr-n">3</span><div><h3>Built by someone who ran it</h3><p>Vivek&#39;s mobile history at scale and why he&#39;s building the verification layer, for founders, hires and investors.</p></div></li>
+        <li><span class="pr-n">3</span><div><h3>Built By Someone Who Ran It</h3><p>Vivek&#39;s years running mobile at scale and the math of getting that time back. For buyers and investors.</p></div></li>
         
       </ol>
     </div>
