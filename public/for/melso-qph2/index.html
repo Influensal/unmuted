@@ -401,16 +401,15 @@
   .fd-phone { --ph-bg: #0e0f12; --ph-fg: #f4f4f5; --ph-accent: #ff3b30; --ph-font: Inter, "Segoe UI", sans-serif;
     margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
     box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
-  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+  .fd-screen { position: relative; border-radius: 35px; overflow: visible; background: var(--ph-bg); color: var(--ph-fg);
     aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
   .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
     letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
   .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
   .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
   @keyframes phrec { 50% { opacity: .25; } }
-  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 8px; padding: 14px 0 28px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
-    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 8px; padding: 14px 0 20px; overflow: visible; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none; }
   .fd-prompt::-webkit-scrollbar { display: none; }
   .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
   .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
@@ -423,6 +422,28 @@
     .fd-read { width: 100%; justify-content: center; }
     .fd-sec { padding: 40px 0; }
     .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
+  /* phone polish */
+  .fd-kit { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 20px; padding: 14px 20px; border-radius: 16px; text-decoration: none;
+    color: var(--text-hi); font-weight: 600; font-size: 15px; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); transition: background .2s; }
+  .fd-kit:hover { background: rgba(255,255,255,.1); }
+  .fd-kit span { color: var(--text-low); font-weight: 400; font-size: 13px; }
+  .fd-dls { margin-top: 12px; }
+  .fd-dl { white-space: nowrap; font: 500 14px/1 Inter, sans-serif; letter-spacing: 0; text-transform: none; padding: 11px 14px; margin-top: 0; justify-content: center; }
+  .fd-copy { font: 600 14px/1 Inter, sans-serif; padding: 11px 16px; letter-spacing: 0; text-transform: none; min-height: 40px; }
+  .fd-copy.done { background: rgba(52,199,89,.16); color: #5ee08a; }
+  @media (max-width: 640px) {
+    .fd-kit { display: flex; flex-direction: column; width: 100%; justify-content: center; text-align: center; }
+    .fd-tabs { width: 100%; }
+    .fd-tabs button { flex: 1; padding: 10px 8px; }
+    .fd-img .fd-pane[data-p="img"] img, .fd-track { margin: 0 -16px; width: calc(100% + 32px); max-width: none; border-radius: 0; box-shadow: none; }
+    .fd-dls { display: grid; grid-template-columns: 1fr 1fr; }
+    .fd-dls .fd-dl:only-child { grid-column: 1 / -1; }
+    .fd-foot { flex-direction: column; align-items: stretch; }
+    .fd-copy { width: 100%; padding: 13px; }
+    .fd-phone { width: 100%; }
+    .founding { display: block; text-align: center; text-wrap: balance; }
+    .founding .dot { display: none; }
   }
   
 </style>
@@ -462,7 +483,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
-      <a class="fd-kit btn btn-sm" href="/for/melso-qph2/melso-qph2-kit.zip" download>Download everything (.zip) ↓</a>
+      <a class="fd-kit" href="/for/melso-qph2/melso-qph2-kit.zip" download>Download everything ↓ <span>posts, images and carousels · .zip</span></a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -519,14 +540,14 @@ That last line is the one we&#39;d want to read before hiring anyone to file for
             </div>
             
             <div class="fd-dls">
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-1.png" download="melso-qph2-post-1.png">download image ↓</a>
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-1.pdf" download="melso-qph2-carousel-1.pdf">carousel (PDF) ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-1.png" download="melso-qph2-post-1.png">Save image ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-1.pdf" download="melso-qph2-carousel-1.pdf">Save carousel ↓</a>
             </div>
           </figure>
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns your strongest decision, building the engines yourself, into a claim a skeptical buyer can check.</p>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+            <button type="button" class="copy-btn fd-copy" data-copy="post-text-1" data-label="Copy post">Copy post</button>
           </div>
         </article>
         
@@ -585,14 +606,14 @@ A quote that answers both is a quote you can compare.</div>
             </div>
             
             <div class="fd-dls">
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-2.png" download="melso-qph2-post-2.png">download image ↓</a>
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-2.pdf" download="melso-qph2-carousel-2.pdf">carousel (PDF) ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-2.png" download="melso-qph2-post-2.png">Save image ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-2.pdf" download="melso-qph2-carousel-2.pdf">Save carousel ↓</a>
             </div>
           </figure>
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It puts your view on splitting gestoría prices to work as a checklist autónomos can use today, with your real numbers.</p>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+            <button type="button" class="copy-btn fd-copy" data-copy="post-text-2" data-label="Copy post">Copy post</button>
           </div>
         </article>
         
@@ -647,14 +668,14 @@ We want accounting to be something your software calls.</div>
             </div>
             
             <div class="fd-dls">
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-3.png" download="melso-qph2-post-3.png">download image ↓</a>
-            <a class="fd-dl mono-label" href="/for/melso-qph2/post-3.pdf" download="melso-qph2-carousel-3.pdf">carousel (PDF) ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-3.png" download="melso-qph2-post-3.png">Save image ↓</a>
+            <a class="fd-dl" href="/for/melso-qph2/post-3.pdf" download="melso-qph2-carousel-3.pdf">Save carousel ↓</a>
             </div>
           </figure>
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It speaks to the software builders and assistant users in your buyer list, with the two ways to use Melso.</p>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+            <button type="button" class="copy-btn fd-copy" data-copy="post-text-3" data-label="Copy post">Copy post</button>
           </div>
         </article>
         
@@ -690,7 +711,7 @@ So the invoices get collected, the missing documents get asked for, and the retu
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the day-to-day of an autónomo with the WhatsApp agent, which is the most visual part of your product.</p>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+            <button type="button" class="copy-btn fd-copy" data-copy="post-text-4" data-label="Copy script">Copy script</button>
           </div>
         </article>
         
@@ -726,7 +747,7 @@ If you&#39;re an autónomo, or you run a company in Spain, or you build software
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It lays out your path from neuroscience through Altan and Krea to Melso in your own words, ahead of Demo Day.</p>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+            <button type="button" class="copy-btn fd-copy" data-copy="post-text-5" data-label="Copy script">Copy script</button>
           </div>
         </article>
         
@@ -760,7 +781,8 @@ If you&#39;re an autónomo, or you run a company in Spain, or you build software
     });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
-      b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
+      const label = b.dataset.label || 'copy'; b.textContent = b.dataset.label ? 'Copied ✓' : 'copied'; b.classList.add('done');
+      setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1600);
     }));
   </script>
   
