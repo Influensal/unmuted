@@ -17,7 +17,6 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -399,7 +398,8 @@
   .fd-dots i.on { width: 18px; background: var(--text-hi); }
   .fd-count { color: var(--text-low); }
   .fd-kit { display: inline-flex; margin-top: 18px; }
-  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+  .fd-phone { --ph-bg: #0e0f12; --ph-fg: #f4f4f5; --ph-accent: #ff3b30; --ph-font: Inter, "Segoe UI", sans-serif;
+    margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
     box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
   .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
     aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
@@ -408,7 +408,7 @@
   .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
   .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
   @keyframes phrec { 50% { opacity: .25; } }
-  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 8px; padding: 14px 0 28px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
     font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
   .fd-prompt::-webkit-scrollbar { display: none; }
@@ -568,7 +568,9 @@ ProtoFlow is a PCB editor that is free to use. The AI drafts schematics from pla
           
           <h3 class="fd-title">One prompt, whole product</h3>
           
-          <div class="fd-body" id="post-text-4">A schematic is only the start of a hardware project.
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>ProtoFlow AI</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">A schematic is only the start of a hardware project.
 
 From one prompt, ProtoFlow can also generate a 3D-printable enclosure. You get STEP and STL files, a USB-C opening, and a lid held on with M3 screws.
 
@@ -581,7 +583,8 @@ And the time difference is real. An 8-layer i.MX RT1062 compute board took two h
 A 6-layer STM32H7 gateway took one hour seventeen minutes. By hand, about forty-five.
 
 The editor&#39;s free. Try a board you already know how long it takes.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
           
           
           <div class="fd-foot">
@@ -599,7 +602,9 @@ The editor&#39;s free. Try a board you already know how long it takes.</div>
           
           <h3 class="fd-title">Your designs stay yours</h3>
           
-          <div class="fd-body" id="post-text-5">If you design hardware for a company, the first question about AI is where your board goes.
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>ProtoFlow AI</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">If you design hardware for a company, the first question about AI is where your board goes.
 
 So this is what Enterprise does. Zero data retention. No training on customer designs.
 
@@ -612,7 +617,8 @@ And for everyone else, the AI is optional. You can draw the whole board by hand 
 I designed a board that&#39;s now used in neurosurgical procedures.
 
 The answers are in the product.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
           
           
           <div class="fd-foot">

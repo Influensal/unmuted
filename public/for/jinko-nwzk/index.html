@@ -17,7 +17,6 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -399,7 +398,8 @@
   .fd-dots i.on { width: 18px; background: var(--text-hi); }
   .fd-count { color: var(--text-low); }
   .fd-kit { display: inline-flex; margin-top: 18px; }
-  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+  .fd-phone { --ph-bg: #0e0f12; --ph-fg: #f4f4f5; --ph-accent: #ff3b30; --ph-font: Inter, "Segoe UI", sans-serif;
+    margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
     box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
   .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
     aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
@@ -408,7 +408,7 @@
   .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
   .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
   @keyframes phrec { 50% { opacity: .25; } }
-  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 8px; padding: 14px 0 28px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
     font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
   .fd-prompt::-webkit-scrollbar { display: none; }
@@ -627,7 +627,9 @@ If you are shipping an agent and travel is on the list, it is worth pricing it a
           
           <h3 class="fd-title">Zero to $70M at Hopper Europe</h3>
           
-          <div class="fd-body" id="post-text-4">I&#39;ve built in travel four times now.
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Jinko</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">I&#39;ve built in travel four times now.
 
 The first one that really took off was Mowgli. A Gen Z flight app. It got to 450,000 users in six months, with zero marketing spend.
 
@@ -638,7 +640,8 @@ So I&#39;ve sold flights to consumers, and I&#39;ve opened a market from scratch
 That&#39;s the background I bring to Jinko. One integration, and an agent can search, book and manage flights, hotels and car rentals.
 
 I&#39;ve spent my career close to how travel gets sold. Now I get to build the layer agents sell it through.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
           
           
           <div class="fd-foot">
@@ -656,7 +659,9 @@ I&#39;ve spent my career close to how travel gets sold. Now I get to build the l
           
           <h3 class="fd-title">One checkout, one booking reference</h3>
           
-          <div class="fd-body" id="post-text-5">Picture an agent booking a trip for two people.
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Jinko</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Picture an agent booking a trip for two people.
 
 It needs both travellers&#39; details. It needs seats. It needs payment.
 
@@ -671,7 +676,8 @@ That sounds small. But it means the agent can tell the traveller exactly what th
 And the same integration covers flights, hotels and car rentals, so the agent isn&#39;t learning a new way to buy for each one.
 
 That&#39;s the boring part of travel. It&#39;s also the part that has to be right.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
           
           
           <div class="fd-foot">
