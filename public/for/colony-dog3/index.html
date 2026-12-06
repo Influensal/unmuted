@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Rad's content plan · unmuted.</title>
-<meta name="description" content="">
-<meta property="og:title" content="Rad's content plan · unmuted.">
-<meta property="og:description" content="">
+<title>Content Proposal for Rad El Gharbi · unmuted.</title>
+<meta name="description" content="3 LinkedIn posts and 2 short video scripts for Colony, written in Rad&#39;s voice and ready to use.">
+<meta property="og:title" content="Content Proposal for Rad El Gharbi · unmuted.">
+<meta property="og:description" content="3 LinkedIn posts and 2 short video scripts for Colony, written in Rad&#39;s voice and ready to use.">
 <meta property="og:site_name" content="unmuted.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.unmutedstudio.com/for/colony-dog3/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.unmutedstudio.com/for/colony-dog3/og.png">
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,6 +304,38 @@
     .book-grid { gap: 28px; }
     .cal-box { height: 640px; }
   }
+
+  /* proposal layout: reads like a document, booking near the top */
+  .pr-head { text-align: left; padding: 72px 0 56px; }
+  .pr-head h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 18px 0 0; max-width: none; }
+  .pr-lede { font-size: clamp(1.05rem, 2vw, 1.22rem); color: var(--text-mid); max-width: 60ch; margin: 22px 0 0; text-wrap: pretty; }
+  .pr-book { display: flex; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; margin-top: 34px; padding: 24px 26px; }
+  .pr-book-copy { display: flex; flex-direction: column; gap: 4px; max-width: 46ch; }
+  .pr-book-copy b { color: var(--text-hi); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .pr-book-copy span { font-size: 15px; color: var(--text-mid); line-height: 1.55; }
+  .pr-toc { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-direction: column; gap: 4px; }
+  .pr-toc a { display: flex; align-items: baseline; gap: 14px; padding: 8px 0; text-decoration: none; color: var(--text-mid); font-size: 16px; transition: color .25s var(--ease); }
+  .pr-toc a:hover { color: var(--text-hi); }
+  .pr-toc .mono-label { color: var(--signal); }
+  .pr-sec { padding: 64px 0; scroll-margin-top: 80px; }
+  .pr-h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; margin: 0; }
+  .pr-note { font-size: 17px; color: var(--text-mid); max-width: 62ch; margin: 14px 0 0; }
+  .pr-pillars { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .pr-pillars li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 24px; border-radius: 20px; background: var(--surface-grad); box-shadow: var(--card-shadow); }
+  .pr-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(232,93,17,.14); color: var(--signal); font-weight: 600; font-size: 15px; }
+  .pr-pillars h3 { margin: 3px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-hi); }
+  .pr-pillars p { margin: 8px 0 10px; font-size: 16px; }
+  .pr-posts { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .pr-post { padding: 26px 28px; }
+  .pr-post-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pr-post h3 { margin: 14px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-hi); }
+  .pr-post .full-post { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-hi); font-size: 16px; line-height: 1.65; }
+  .pr-why { margin: 18px 0 0; font-size: 15px; color: var(--text-low); }
+  .pr-why b { color: var(--text-mid); font-weight: 600; }
+  .pr-story { margin-top: 32px; }
+  .pr-faq { margin-top: 40px; }
+  .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
+  @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
   
 </style>
 </head>
@@ -312,76 +348,79 @@
 
   
   
-  <header class="hero ember-top grain">
-    <div class="wrap">
-      <span class="rec mono-label"><span class="dot"></span>content plan · Colony</span>
-      <h1 class="display">You&#39;re building drones that survey the <span class="glow-word">unreachable</span></h1>
-      <p class="lede">This plan is built on Colony&#39;s three products, remote sensing, construction verification and perimeter monitoring, and on the one team that owns the aircraft, the software and the data. It speaks to the operators who need ground truth from places nobody wants to send a crew.</p>
-      <div class="meta mono-label">
-        <span>for <b>Rad El Gharbi</b></span>
-        <span><b>3</b> pillars</span>
-        <span><b>3</b> LinkedIn posts</span>
-        <span><b>2</b> video scripts</span>
-      </div>
-      <div class="hero-cta">
+  <header class="hero pr-head ember-top grain">
+    <div class="wrap narrow">
+      <span class="mono-label">Colony · prepared by unmuted.</span>
+      <h1 class="display">Content Proposal for <span class="glow-word">Rad El Gharbi</span></h1>
+      <p class="pr-lede">This plan is built on Colony&#39;s three products, remote sensing, construction verification and perimeter monitoring, and on the one team that owns the aircraft, the software and the data. It speaks to the operators who need ground truth from places nobody wants to send a crew.</p>
+      <div class="pr-book card">
+        <div class="pr-book-copy">
+          <b>Want to go through it together?</b>
+          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
+        </div>
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
-        <a class="text-link" href="#posts">Read your plan first ↓</a>
       </div>
-      <div class="trusted">
-        <div class="faces"><img src="https://www.unmutedstudio.com/yousef-helal-poster.jpg" alt="" loading="lazy"><img src="https://www.unmutedstudio.com/testimonial-alex-makowski.jpg" alt="" loading="lazy"><img src="https://www.unmutedstudio.com/testimonial-ac-rockett.jpg" alt="" loading="lazy"><img src="https://www.unmutedstudio.com/testimonial-jordan-dominguez.jpg" alt="" loading="lazy"></div>
-        <p>Trusted by founders like <b>Yousef Helal</b>, two-time YC founder (Gradon, Vendo)</p>
-      </div>
+      <ol class="pr-toc">
+        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
+        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Colony</a></li>
+        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
+      </ol>
     </div>
   </header>
 
-  <section>
-    <div class="wrap">
-      <span class="eyebrow mono-label">your strategy</span>
-      <h2 class="display section-title">3 things to be known for.</h2>
-      <div class="pillars">
+  <section class="pr-sec" id="known">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">01 · the strategy</span>
+      <h2 class="display pr-h2">What Rad would be known for</h2>
+      <p class="pr-note">3 topics you can own, picked from what Colony is building and what you already say in public.</p>
+      <ol class="pr-pillars">
         
-        <div class="pillar card card-hover">
-          <span class="pillar-n">01</span>
-          <h3>One Team, One Outcome</h3>
-          <p>How Colony&#39;s full-stack setup works and why it matters to buyers who are tired of vendors blaming each other.</p>
-          <div class="chips"></div>
-        </div>
+        <li>
+          <span class="pr-n">1</span>
+          <div>
+            <h3>One Team, One Outcome</h3>
+            <p>How Colony&#39;s full-stack setup works and why it matters to buyers who are tired of vendors blaming each other.</p>
+            
+          </div>
+        </li>
         
-        <div class="pillar card card-hover">
-          <span class="pillar-n">02</span>
-          <h3>Ground Truth From Nowhere</h3>
-          <p>Practical lessons on survey, construction verification and remote monitoring for infrastructure and construction operators.</p>
-          <div class="chips"></div>
-        </div>
+        <li>
+          <span class="pr-n">2</span>
+          <div>
+            <h3>Ground Truth From Nowhere</h3>
+            <p>Practical lessons on survey, construction verification and remote monitoring for infrastructure and construction operators.</p>
+            
+          </div>
+        </li>
         
-        <div class="pillar card card-hover">
-          <span class="pillar-n">03</span>
-          <h3>The Physicist With a Rifle Background</h3>
-          <p>Rad&#39;s science and infantry background applied to aerial defence and autonomy, for investors, recruits and defence buyers.</p>
-          <div class="chips"></div>
-        </div>
+        <li>
+          <span class="pr-n">3</span>
+          <div>
+            <h3>The Physicist With a Rifle Background</h3>
+            <p>Rad&#39;s science and infantry background applied to aerial defence and autonomy, for investors, recruits and defence buyers.</p>
+            
+          </div>
+        </li>
         
-      </div>
+      </ol>
     </div>
   </section>
 
   
-  <section class="ember-glow grain" id="posts">
-    <div class="wrap">
-      <span class="eyebrow mono-label">ready to post</span>
-      <h2 class="display section-title">Written in <span class="glow-word">your</span> voice.</h2>
-      <p class="status-note">The posts are ready to copy. The scripts are ready to read to camera. Everything in them comes from what you've built and said in public.</p>
-      <div class="posts">
+  <section class="pr-sec" id="posts">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">02 · ready to post</span>
+      <h2 class="display pr-h2">5 posts written for Colony</h2>
+      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
+      <div class="pr-posts">
         
-        <article class="post card card-hover" id="post-1">
-          <div class="mock">
-            <div class="who">
-              <div class="avatar">RE</div>
-              <div><div class="name">Rad El Gharbi</div><div class="sub">Colony</div></div>
-              <div class="plat"><span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span></div>
-            </div>
-            
-            <p class="full-post" id="post-text-1">Colony controls the vehicle design, the sensor integration, the flight software, the ground control and the data processing.
+        <article class="card pr-post" id="post-1">
+          <div class="pr-post-top">
+            <span class="mono-label">1 · LinkedIn · One Team, One Outcome</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
+          <h3>One team owns the whole chain</h3>
+          <p class="full-post" id="post-text-1">Colony controls the vehicle design, the sensor integration, the flight software, the ground control and the data processing.
 
 That is five layers, and one team is responsible for the outcome of all of them.
 
@@ -396,27 +435,16 @@ This is what sits under one roof at Colony:
 &gt; Data processing
 
 If a dataset has a problem, the same team that processed it also designed the aircraft that flew it and wrote the software that flew it. Nobody downstream has to guess which layer is at fault, because every layer belongs to the team that answers for the result.</p>
-            <div class="eng mono-label"><span>like</span><span>comment</span><span>repost</span>
-              <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button></div>
-          </div>
-          <div class="why">
-            <span class="num" aria-hidden="true">01</span>
-            <span class="mono-label">One Team, One Outcome</span>
-            <h3 class="post-title">One team owns the whole chain</h3>
-            <p>Your full-stack setup is a claim most drone vendors can&#39;t make, and it speaks straight to the buyer who has been burned by finger-pointing between suppliers.</p>
-            <span class="when mono-label">LinkedIn post</span>
-          </div>
+          <p class="pr-why"><b>Why this one:</b> Your full-stack setup is a claim most drone vendors can&#39;t make, and it speaks straight to the buyer who has been burned by finger-pointing between suppliers.</p>
         </article>
         
-        <article class="post card card-hover" id="post-2">
-          <div class="mock">
-            <div class="who">
-              <div class="avatar">RE</div>
-              <div><div class="name">Rad El Gharbi</div><div class="sub">Colony</div></div>
-              <div class="plat"><span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span></div>
-            </div>
-            
-            <p class="full-post" id="post-text-2">If you run infrastructure or a site in remote terrain, three questions will save you a bad survey this year.
+        <article class="card pr-post" id="post-2">
+          <div class="pr-post-top">
+            <span class="mono-label">2 · LinkedIn · Ground Truth From Nowhere</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
+          <h3>3 things to ask before a remote survey</h3>
+          <p class="full-post" id="post-text-2">If you run infrastructure or a site in remote terrain, three questions will save you a bad survey this year.
 
 1. What sensor does the job, and is it only one?
 LiDAR, photogrammetry, multispectral and thermal each answer different questions. A corridor mapped with the wrong one comes back looking complete and tells you nothing about what you needed to know. Decide what you are trying to find before anyone decides what to fly.
@@ -428,27 +456,16 @@ Manual survey in hard-to-reach terrain is slow and dangerous. The cost is not on
 Many remote sites have nowhere to launch a fixed-wing. A VTOL takes off vertically like a helicopter, then flies forward efficiently like a plane. That removes the runway from your site requirements.
 
 A survey is the first step of a construction project. If the first step is slow, everything after it waits.</p>
-            <div class="eng mono-label"><span>like</span><span>comment</span><span>repost</span>
-              <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button></div>
-          </div>
-          <div class="why">
-            <span class="num" aria-hidden="true">02</span>
-            <span class="mono-label">Ground Truth From Nowhere</span>
-            <h3 class="post-title">3 things to ask before a remote survey</h3>
-            <p>This turns your remote sensing and VTOL material into a checklist your buyers can use this week, and it names the pain of slow, dangerous manual survey in their own words.</p>
-            <span class="when mono-label">LinkedIn post</span>
-          </div>
+          <p class="pr-why"><b>Why this one:</b> This turns your remote sensing and VTOL material into a checklist your buyers can use this week, and it names the pain of slow, dangerous manual survey in their own words.</p>
         </article>
         
-        <article class="post card card-hover" id="post-3">
-          <div class="mock">
-            <div class="who">
-              <div class="avatar">RE</div>
-              <div><div class="name">Rad El Gharbi</div><div class="sub">Colony</div></div>
-              <div class="plat"><span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span></div>
-            </div>
-            
-            <p class="full-post" id="post-text-3">We build aircraft that take off vertically like a helicopter and fly forward like a plane. No runway.
+        <article class="card pr-post" id="post-3">
+          <div class="pr-post-top">
+            <span class="mono-label">3 · LinkedIn · The Physicist With a Rifle Background</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
+          <h3>Why the airframe is a VTOL</h3>
+          <p class="full-post" id="post-text-3">We build aircraft that take off vertically like a helicopter and fly forward like a plane. No runway.
 
 A helicopter is easy to launch from anywhere and inefficient once it is moving. A fixed-wing is efficient in the air and needs ground you may not have. The sites Colony serves are remote corridors, perimeters and construction ground where a runway is not on the list of things that exist.
 
@@ -459,27 +476,16 @@ Our X account describes the drone as a +500km drone built in the team&#39;s gara
 Trinity, our VTOL, has completed its first test flight, a take-off and short maneuver.
 
 Long-range, autonomous and runway-free is the shape of the aircraft because it is the shape of the problem.</p>
-            <div class="eng mono-label"><span>like</span><span>comment</span><span>repost</span>
-              <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button></div>
-          </div>
-          <div class="why">
-            <span class="num" aria-hidden="true">03</span>
-            <span class="mono-label">The Physicist With a Rifle Background</span>
-            <h3 class="post-title">Why the airframe is a VTOL</h3>
-            <p>It argues the VTOL design choice from your product facts and ties the aircraft to the places your buyers actually work.</p>
-            <span class="when mono-label">LinkedIn post</span>
-          </div>
+          <p class="pr-why"><b>Why this one:</b> It argues the VTOL design choice from your product facts and ties the aircraft to the places your buyers actually work.</p>
         </article>
         
-        <article class="post card card-hover script" id="post-4">
-          <div class="mock">
-            <div class="who">
-              <div class="avatar">RE</div>
-              <div><div class="name">Rad El Gharbi</div><div class="sub">Colony</div></div>
-              <div class="plat"><span class="ico" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.12 15.58 2.1 15.2 2.1 12s.02-3.58.07-4.85C2.33 3.92 3.84 2.38 7.1 2.23 8.37 2.17 8.75 2.2 12 2.2Zm0 4.66a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 0 0 0-10.28Zm0 8.48a3.34 3.34 0 1 1 0-6.68 3.34 3.34 0 0 1 0 6.68Zm5.34-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></span></div>
-            </div>
-            <span class="script-tag mono-label"><span class="dot"></span>script · read it to camera · about 42 seconds</span>
-            <p class="full-post" id="post-text-4">Checking progress on a construction site usually means someone walking it.
+        <article class="card pr-post" id="post-4">
+          <div class="pr-post-top">
+            <span class="mono-label">4 · video script · about 42 seconds · Ground Truth From Nowhere</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
+          <h3>Verifying as-built without a crew</h3>
+          <p class="full-post" id="post-text-4">Checking progress on a construction site usually means someone walking it.
 
 Our ground and aerial platforms do that job instead.
 
@@ -492,27 +498,16 @@ It&#39;s one team behind it, too. We handle the vehicle, the sensors, the flight
 And we&#39;re not stopping at the survey. Next up for us is an autonomous excavator.
 
 Stay tuned for that one.</p>
-            <div class="eng mono-label"><span>instagram reel</span>
-              <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button></div>
-          </div>
-          <div class="why">
-            <span class="num" aria-hidden="true">04</span>
-            <span class="mono-label">Ground Truth From Nowhere</span>
-            <h3 class="post-title">Verifying as-built without a crew</h3>
-            <p>It shows buyers in construction exactly what Colony replaces on site, and it carries the excavator you&#39;ve already teased as the next step.</p>
-            <span class="when mono-label">Instagram script</span>
-          </div>
+          <p class="pr-why"><b>Why this one:</b> It shows buyers in construction exactly what Colony replaces on site, and it carries the excavator you&#39;ve already teased as the next step.</p>
         </article>
         
-        <article class="post card card-hover script" id="post-5">
-          <div class="mock">
-            <div class="who">
-              <div class="avatar">RE</div>
-              <div><div class="name">Rad El Gharbi</div><div class="sub">Colony</div></div>
-              <div class="plat"><span class="ico" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58 0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.12 15.58 2.1 15.2 2.1 12s.02-3.58.07-4.85C2.33 3.92 3.84 2.38 7.1 2.23 8.37 2.17 8.75 2.2 12 2.2Zm0 4.66a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 0 0 0-10.28Zm0 8.48a3.34 3.34 0 1 1 0-6.68 3.34 3.34 0 0 1 0 6.68Zm5.34-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></span></div>
-            </div>
-            <span class="script-tag mono-label"><span class="dot"></span>script · read it to camera · about 38 seconds</span>
-            <p class="full-post" id="post-text-5">I spent three years as an infantryman in the Canadian Armed Forces.
+        <article class="card pr-post" id="post-5">
+          <div class="pr-post-top">
+            <span class="mono-label">5 · video script · about 38 seconds · The Physicist With a Rifle Background</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
+          <h3>Particle physicist, infantryman, drone builder</h3>
+          <p class="full-post" id="post-text-5">I spent three years as an infantryman in the Canadian Armed Forces.
 
 I also did research as a particle physicist at SLAC, on dark matter and neutrino experiments.
 
@@ -523,16 +518,7 @@ We build autonomous aircraft for the places nobody wants to send a person. Remot
 The monitoring there is persistent and autonomous. It keeps watching those places, so people don&#39;t have to stand out in them.
 
 That&#39;s the job we built it for.</p>
-            <div class="eng mono-label"><span>instagram reel</span>
-              <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button></div>
-          </div>
-          <div class="why">
-            <span class="num" aria-hidden="true">05</span>
-            <span class="mono-label">The Physicist With a Rifle Background</span>
-            <h3 class="post-title">Particle physicist, infantryman, drone builder</h3>
-            <p>Your physics and infantry history is a combination no competitor can copy, and it connects directly to the perimeter monitoring product.</p>
-            <span class="when mono-label">Instagram script</span>
-          </div>
+          <p class="pr-why"><b>Why this one:</b> Your physics and infantry history is a combination no competitor can copy, and it connects directly to the perimeter monitoring product.</p>
         </article>
         
       </div>
@@ -544,26 +530,31 @@ That&#39;s the job we built it for.</p>
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
-  <section class="midcta">
+  
+
+  
+
+  <section class="book ember-glow grain" id="book">
     <div class="wrap">
-      <div class="midcta-card card">
-        <div>
-          <h3>These 5 are yours, Rad. Post them either way.</h3>
-          <p>Want this every week, plus the videos filmed, edited and posted for you? That's what we do, from one hour of your time.</p>
+      <div class="book-grid">
+        <div class="book-copy">
+          <span class="eyebrow mono-label">03 · next step</span>
+          <h2 class="display section-title">Pick a time, <span class="glow-word">Rad.</span></h2>
+          <p class="status-note">20 minutes. We look at what you post today, turn this proposal into your first month, and you decide.</p>
+          <p class="founding"><span class="dot"></span>The first 20 founders lock their price for life.</p>
+          <p class="small-note">Calendar not loading? <a href="https://unmutedstudio.com/start">Book on our site</a>.</p>
         </div>
-        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+        <div class="cal-box card" id="cal-inline"><div class="cal-loading mono-label">loading calendar…</div></div>
       </div>
     </div>
   </section>
-  
 
-  
-
-  <section class="proof" id="proof">
-    <div class="wrap center">
-      <span class="eyebrow mono-label">client story</span>
-      <h2 class="display section-title">A two-time YC founder on working with Unmuted.</h2>
-      <div class="story">
+  <section class="pr-sec">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">who we are</span>
+      <h2 class="display pr-h2">Unmuted gets founders known</h2>
+      <p class="pr-note">You talk for one hour a week. We turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice, and post it for you once you approve. Approving a week takes about 8 minutes.</p>
+      <div class="story pr-story">
         <video controls playsinline preload="metadata" poster="https://www.unmutedstudio.com/yousef-helal-poster.jpg" aria-label="Yousef Helal, founder of Gradon (YC F26) and Vendo (YC S26), on working with Unmuted">
           <source src="https://www.unmutedstudio.com/yousef-helal-testimonial.mp4" type="video/mp4">
         </video>
@@ -572,128 +563,10 @@ That&#39;s the job we built it for.</p>
           <p>founder of Gradon (YC F26) and Vendo (YC S26)</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="about">
-    <div class="wrap">
-      <span class="eyebrow mono-label">how it works</span>
-      <h2 class="display section-title">We're Unmuted. We get founders <span class="glow-word">known.</span></h2>
-      <p class="status-note">You record one hour a week. We turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice.</p>
-      <div class="steps">
-        <div class="step card"><span class="mono-label">01</span><h3>You talk</h3><p>One hour a week on a call. We pull your stories, opinions and wins out of it.</p></div>
-        <div class="step card"><span class="mono-label">02</span><h3>We make it</h3><p>We write, film, edit and schedule everything, built around the pillars below.</p></div>
-        <div class="step card"><span class="mono-label">03</span><h3>You approve</h3><p>Nothing goes out until you say yes. Then we post it and reply for you.</p></div>
-      </div>
-      <div class="guarantees">
-        <div class="guarantee"><b>Sounds like you, or we rewrite it free.</b>Everything starts from your own words.</div>
-        <div class="guarantee"><b>Nothing goes out without your yes.</b>Approving a week takes about 8 minutes.</div>
-        <div class="guarantee"><b>You own every piece.</b>Keep it all, even if you stop working with us.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap center">
-      <span class="eyebrow mono-label">the work</span>
-      <h2 class="display section-title">Real videos from <span class="glow-word">founders we work with.</span></h2>
-      <p class="status-note center-note">Filmed in one Sunday hour. Cut, captioned and posted by us.</p>
-      <div class="reels">
-        
-        <button type="button" class="reel-tile" data-embed="https://www.instagram.com/reel/Da6VKk5hXMQ/embed/" data-kind="reel" aria-label="Play: pov: you just got into YC">
-          <img src="https://www.unmutedstudio.com/reel-2.jpg" alt="pov: you just got into YC" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-        </button>
-        
-        <button type="button" class="reel-tile drop" data-embed="https://www.instagram.com/reel/Da3O-cqhQZl/embed/" data-kind="reel" aria-label="Play: Meadow July product update">
-          <img src="https://www.unmutedstudio.com/reel-1.jpg" alt="Meadow July product update" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-        </button>
-        
-        <button type="button" class="reel-tile" data-embed="https://www.instagram.com/reel/DaxkQqlzKPm/embed/" data-kind="reel" aria-label="Play: Founder desk-setup reel">
-          <img src="https://www.unmutedstudio.com/reel-3.jpg" alt="Founder desk-setup reel" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-        </button>
-        
-        <button type="button" class="reel-tile drop" data-embed="https://www.instagram.com/reel/DUvgu4AEzJ5/embed/" data-kind="reel" aria-label="Play: Behind-the-scenes editing reel">
-          <img src="https://www.unmutedstudio.com/reel-4.jpg" alt="Behind-the-scenes editing reel" loading="lazy">
-          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-        </button>
-        
-      </div>
-    </div>
-  </section>
-
-
-  <section class="proof">
-    <div class="wrap center">
-      <span class="eyebrow mono-label">in their words</span>
-      <h2 class="display section-title">What other founders have said about us.</h2>
-      <div class="vt-grid">
-        
-        <div>
-          <button type="button" class="vt-tile" data-embed="https://www.youtube-nocookie.com/embed/8SCV92s_hXc?autoplay=1&rel=0" data-kind="video" aria-label="Play video: Alex Makowski, founder testimonial">
-            <img src="https://www.unmutedstudio.com/testimonial-alex-makowski.jpg" alt="Alex Makowski, founder testimonial video" loading="lazy">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-          </button>
-          <p class="vt-name">Alex Makowski</p>
-          <p class="mono-label vt-sub">founder testimonial</p>
-        </div>
-        
-        <div>
-          <button type="button" class="vt-tile" data-embed="https://www.youtube-nocookie.com/embed/XaXNkwnb1kY?autoplay=1&rel=0" data-kind="video" aria-label="Play video: A.C Rockett, founder testimonial">
-            <img src="https://www.unmutedstudio.com/testimonial-ac-rockett.jpg" alt="A.C Rockett, founder testimonial video" loading="lazy">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-          </button>
-          <p class="vt-name">A.C Rockett</p>
-          <p class="mono-label vt-sub">founder testimonial</p>
-        </div>
-        
-        <div>
-          <button type="button" class="vt-tile" data-embed="https://www.youtube-nocookie.com/embed/FG25NwjcG84?autoplay=1&rel=0" data-kind="video" aria-label="Play video: Jordan Dominguez, founder testimonial">
-            <img src="https://www.unmutedstudio.com/testimonial-jordan-dominguez.jpg" alt="Jordan Dominguez, founder testimonial video" loading="lazy">
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z"/></svg></span>
-          </button>
-          <p class="vt-name">Jordan Dominguez</p>
-          <p class="mono-label vt-sub">founder testimonial</p>
-        </div>
-        
-      </div>
-      <p class="small-note">These founders mention Weffex Studios, unmuted's name before the rebrand.</p>
-      <div class="texts">
-        <div class="text-shot"><img src="https://www.unmutedstudio.com/Testimonial%208.png" alt="Message screenshot: Nate Curtiss: bangers, can u add to notion. Super premium, great lighting, very very clean." loading="lazy"></div><div class="text-shot"><img src="https://www.unmutedstudio.com/Testimonial%202.png" alt="Message screenshot: Nour (Vendo S26): Final video looks great, thanks Abhinav!" loading="lazy"></div><div class="text-shot"><img src="https://www.unmutedstudio.com/Testimonial%209.png" alt="Message screenshot: Thank you Abhinav that looks SO GOOD! Unmuted is probably the easiest agency I&#39;ve worked with so far!" loading="lazy"></div><div class="text-shot"><img src="https://www.unmutedstudio.com/Testimonial%205.png" alt="Message screenshot: That looks fire dude, proud to put up this sort of stuff on my page." loading="lazy"></div><div class="text-shot"><img src="https://www.unmutedstudio.com/testimonial-chat-newsletter-lead.png" alt="Message screenshot: literally just closed a deal from a newsletter lead, legend." loading="lazy"></div><div class="text-shot"><img src="https://www.unmutedstudio.com/Testimonial%203.png" alt="Message screenshot: Abh, you&#39;re cooking with these, great going man!" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap center">
-      <span class="eyebrow mono-label">before you book</span>
-      <h2 class="display section-title">What founders ask us first.</h2>
-      <div class="faq">
+      <div class="faq pr-faq">
         <details><summary>How much of my time does this take?</summary><p>One hour a week on camera, reading scripts we write from what you already say, plus about 8 minutes to approve the week. Planning, editing, posting and replies are on us.</p></details><details><summary>I&#39;m not good on camera. Will it look awkward?</summary><p>Almost every founder feels that way before the first session. The scripts are written to sound like normal speech, and we cut around stumbles and retakes. What ships is the clean version.</p></details><details><summary>Will it sound like me, or like AI?</summary><p>Everything starts from your own words: your recording, your calls, your takes. No AI avatars, no fabricated stories. If a draft doesn&#39;t sound like you, we rewrite it free until it does.</p></details><details><summary>What does it cost?</summary><p>Plans start at $2,500 a month. Prices are fixed and public, with no setup fees or add-ons. The first 20 founders lock their price for life.</p></details><details><summary>Am I locked in?</summary><p>It&#39;s a quarterly commitment, because founder content compounds over about 90 days. Not annual. You own everything we make, even if you stop.</p></details><details><summary>What happens on the call?</summary><p>We look at what you post today, turn this plan into a real first month for your business, and you decide. No pitch deck, no pressure, and no follow-up sequence if it&#39;s a no.</p></details>
       </div>
-    </div>
-  </section>
-
-  <section class="book ember-glow grain" id="book">
-    <div class="wrap">
-      <div class="book-grid">
-        <div class="book-copy">
-          <span class="eyebrow mono-label">your move</span>
-          <h2 class="display section-title">Pick a time, <span class="glow-word">Rad.</span></h2>
-          <p class="status-note">20 minutes. Here's what happens on the call:</p>
-          <ol class="oncall">
-            <li>We look at what you're posting today, if anything.</li>
-            <li>We turn this plan into your first month: topics, formats, channels.</li>
-            <li>You decide. No follow-up sequence if it's a no.</li>
-          </ol>
-          <p class="founding"><span class="dot"></span>The first 20 founders lock their price for life.</p>
-          <p class="small-note">Calendar not loading? <a href="https://unmutedstudio.com/start">Book on our site</a>.</p>
-        </div>
-        <div class="cal-box card" id="cal-inline"><div class="cal-loading mono-label">loading calendar…</div></div>
-      </div>
-      <p class="fine center">Made for Rad only. This page isn't public or indexed.</p>
+      <p class="fine pr-fine">Made for Rad only. This page isn't public or indexed. <a href="#book">Book a call</a></p>
     </div>
   </section>
   <a class="sticky-cta btn btn-signal" href="#book" id="sticky-cta">Book a 20-min call →</a>
