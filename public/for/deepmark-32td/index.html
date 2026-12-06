@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Content Proposal for Slavko Kovačević · unmuted.</title>
+<meta name="description" content="">
+<meta property="og:title" content="Content Proposal for Slavko Kovačević · unmuted.">
+<meta property="og:description" content="">
+<meta property="og:site_name" content="unmuted.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #101113; --deep: #0b0c0d; --surface: #17181b;
+    --text-hi: #f4f4f2; --text-mid: #b9bcc1; --text-low: #7d828a; --text-quiet: #7a7f87;
+    --signal: #e85d11; --signal-hot: #f06a1d; --positive: #43a56c;
+    --surface-grad: linear-gradient(180deg, #1c1d21 0%, #141518 100%);
+    --surface-grad-2: linear-gradient(180deg, #202127 0%, #17181b 100%);
+    --card-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.5);
+    --card-shadow-hover: inset 0 1px 0 rgba(255,255,255,.09), 0 32px 80px rgba(0,0,0,.6), 0 0 48px rgba(232,93,17,.1);
+    --ease: cubic-bezier(0.21, 0.6, 0.35, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--ground); }
+  body { margin: 0; background: var(--ground); color: var(--text-mid); font: 400 17px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+  .narrow { max-width: 820px; margin: 0 auto; }
+  .mono-label { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; color: var(--text-low); }
+  .display { font-family: Inter, system-ui, sans-serif; letter-spacing: -0.03em; line-height: 1.02; font-weight: 600; color: var(--text-hi); text-wrap: balance; margin: 0; }
+  .glow-word { color: var(--signal); text-shadow: 0 0 60px rgba(232,93,17,.4); }
+  .card { background: var(--surface-grad); box-shadow: var(--card-shadow); border-radius: 22px; }
+  .card-hover { transition: transform .35s var(--ease), box-shadow .35s ease; }
+  .card-hover:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+
+  /* atmosphere */
+  .grain { position: relative; isolation: isolate; }
+  .grain::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .045; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 240px 240px; }
+  .ember-top { background: radial-gradient(110% 65% at 50% -52%, rgba(232,93,17,.16) 0%, rgba(196,74,10,.05) 40%, transparent 72%), var(--ground); }
+  .ember-glow { background: radial-gradient(110% 70% at 50% 160%, rgba(232,93,17,.18) 0%, rgba(196,74,10,.07) 38%, rgba(120,46,8,.03) 60%, transparent 78%), var(--ground); }
+
+  /* nav pill */
+  .nav { position: sticky; top: 14px; z-index: 50; display: flex; justify-content: center; padding-top: 14px; }
+  .pill { display: flex; align-items: center; justify-content: space-between; gap: 40px; width: min(560px, calc(100vw - 32px)); padding: 10px 10px 10px 26px; border-radius: 999px; background: rgba(20,21,24,.82);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.45); }
+  .wordmark { font-weight: 800; font-size: 19px; letter-spacing: -0.04em; color: var(--text-hi); text-decoration: none; }
+  .wordmark span { color: var(--signal); }
+  .pill .mono-label { font-size: .66rem; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .btn-signal { position: relative; overflow: hidden; background: linear-gradient(180deg, #f06a1d, #d95208); color: #0b0c0d;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(232,93,17,.35); transition: transform .2s ease, box-shadow .25s ease; }
+  .btn-signal:hover { transform: scale(1.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 40px rgba(232,93,17,.55); }
+  .btn-signal:active { transform: scale(.97); }
+  .btn-signal::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-100%); transition: transform .6s ease;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); }
+  .btn-signal:hover::after { transform: translateX(100%); }
+  .btn-sm { padding: 9px 20px; font-size: 14px; }
+  .btn-lg { padding: 18px 32px; font-size: 17px; }
+
+  /* hero */
+  .hero { padding: 88px 0 80px; text-align: center; }
+  .rec { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 12px var(--signal); animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .hero h1 { font-size: clamp(1.9rem, 4.6vw, 3.6rem); margin: 26px auto 0; max-width: 20ch; }
+  .hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.3rem); color: var(--text-mid); max-width: 44ch; margin: 26px auto 0; text-wrap: pretty; }
+  .meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin-top: 34px; }
+  .meta b { color: var(--text-hi); font-weight: 500; }
+
+  /* the read */
+  section { padding: 72px 0; }
+  .eyebrow { display: block; margin-bottom: 18px; }
+  .section-title { font-size: clamp(1.5rem, 3.2vw, 2.4rem); max-width: 22ch; }
+  .read { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .read .card { padding: 34px; }
+  .read p.big { margin: 14px 0 0; color: var(--text-hi); font-size: clamp(1.1rem, 1.9vw, 1.32rem); line-height: 1.5; letter-spacing: -0.01em; text-wrap: pretty; }
+  .read .card.hot { background: radial-gradient(120% 90% at 100% 0%, rgba(232,93,17,.16), transparent 60%), var(--surface-grad-2); }
+
+  /* month strip */
+  .month { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+  .week { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.025); box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  .week .slots { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .slot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-grad); box-shadow: var(--card-shadow); text-decoration: none;
+    font-size: 14px; color: var(--text-hi); transition: transform .3s var(--ease); }
+  .slot:hover { transform: translateX(3px); }
+  .slot .n { font: 500 12px "JetBrains Mono", monospace; color: var(--text-low); }
+  .slot.reel-slot { background: linear-gradient(180deg, #f06a1d, #c94c07); color: #0b0c0d; box-shadow: 0 8px 28px rgba(232,93,17,.3); }
+  .slot.reel-slot .n { color: rgba(11,12,13,.65); }
+
+  /* posts */
+  .posts { display: flex; flex-direction: column; gap: 22px; margin-top: 44px; }
+  .post { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0; overflow: hidden; scroll-margin-top: 96px; }
+  .mock { padding: 30px 32px; background: var(--surface-grad-2); }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #0b0c0d; font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+    background: linear-gradient(140deg, #f06a1d, #b8460a); box-shadow: 0 0 0 3px rgba(232,93,17,.15); }
+  .who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.2; }
+  .who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .who .plat { margin-left: auto; display: flex; gap: 6px; }
+  .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.06); color: var(--text-hi); }
+  .ico svg { width: 14px; height: 14px; fill: currentColor; }
+  .hook { margin: 22px 0 0; color: var(--text-hi); font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.42; letter-spacing: -0.015em; font-weight: 500; white-space: pre-line; text-wrap: pretty; }
+  .more { color: var(--text-low); font-size: 15px; margin-top: 10px; }
+  .eng { display: flex; gap: 22px; margin-top: 22px; padding-top: 16px; color: var(--text-quiet); font-size: 13px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .why { padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .why .num { position: absolute; top: 14px; right: 24px; font: 600 5.5rem/1 Inter, sans-serif; letter-spacing: -0.06em; color: rgba(255,255,255,.035); }
+  .why p { margin: 12px 0 0; font-size: 16px; text-wrap: pretty; }
+  .why .when { margin-top: 22px; color: var(--signal); }
+
+  /* reel */
+  .reel { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; margin-top: 44px; scroll-margin-top: 96px; }
+  .phone { position: relative; aspect-ratio: 9 / 16; border-radius: 36px; padding: 10px; background: linear-gradient(180deg, #26272c, #141518);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(232,93,17,.22); transform: rotate(-3deg); transition: transform .5s var(--ease); }
+  .phone:hover { transform: rotate(0deg) scale(1.02); }
+  .screen { position: relative; height: 100%; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(90% 60% at 30% 20%, rgba(240,106,29,.55), transparent 60%), radial-gradient(80% 60% at 80% 90%, rgba(120,46,8,.8), transparent 70%), #0b0c0d; }
+  .screen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.75)); }
+  .screen .top { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .screen .cap { position: absolute; left: 18px; right: 18px; bottom: 54px; color: #fff; font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .screen .bar { position: absolute; left: 18px; right: 18px; bottom: 28px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
+  .screen .bar i { display: block; height: 100%; width: 0; background: var(--signal-hot); animation: play 9s linear infinite; }
+  @keyframes play { to { width: 100%; } }
+  .reel h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: 16px 0 0; }
+  .reel p.concept { margin: 20px 0 0; font-size: 18px; white-space: pre-line; text-wrap: pretty; max-width: 56ch; }
+
+  /* cta */
+  .cta { text-align: center; padding: 120px 0 110px; }
+  .cta h2 { font-size: clamp(1.8rem, 4.4vw, 3.2rem); max-width: 18ch; margin: 0 auto; }
+  .cta p { max-width: 46ch; margin: 22px auto 34px; font-size: 18px; text-wrap: pretty; }
+  .cta .fine { font-size: 14px; color: var(--text-low); margin: 18px auto 0; }
+  footer { padding: 28px 0 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; background: var(--deep); }
+  footer .mono-label { color: var(--text-quiet); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .phone { transform: none; }
+  }
+  @media (max-width: 860px) {
+    .read, .post { grid-template-columns: 1fr; }
+    .month { grid-template-columns: 1fr 1fr; }
+    .reel { grid-template-columns: 1fr; gap: 36px; justify-items: center; }
+    .reel > div:last-child { justify-self: stretch; }
+    .phone { width: min(260px, 70vw); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 56px 0 48px; }
+    section { padding: 48px 0; }
+    .read .card, .mock, .why { padding: 24px 22px; }
+    .month { grid-template-columns: 1fr; }
+    .pill .mono-label { display: none; }
+    .cta { padding: 80px 0 72px; }
+    .btn-lg { padding: 16px 26px; }
+  }
+  /* platform plan */
+  .jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .jump a { text-decoration: none; color: var(--text-hi); font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); transition: background .25s ease; }
+  .jump a:hover { background: rgba(232,93,17,.16); }
+  .platform { scroll-margin-top: 80px; }
+  .plat-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .plat-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-grad-2); box-shadow: var(--card-shadow); color: var(--text-hi); font-weight: 700; }
+  .plat-ico svg { width: 18px; height: 18px; fill: currentColor; }
+  .status { padding: 6px 12px; border-radius: 999px; font-size: .64rem; }
+  .s-active { color: #43a56c; background: rgba(67,165,108,.12); }
+  .s-dormant { color: #d99a2b; background: rgba(217,154,43,.12); }
+  .s-cold-start { color: #5b8bd0; background: rgba(91,139,208,.12); }
+  .status-note { margin: 14px 0 0; max-width: 62ch; font-size: 17px; text-wrap: pretty; }
+  .ctype { margin-top: 44px; }
+  .ctype-head h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+  .ctype-head p { margin: 8px 0 0; max-width: 62ch; text-wrap: pretty; }
+  .examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 20px; }
+  .example { padding: 24px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .ex-n { position: absolute; top: 22px; right: 22px; color: var(--text-quiet); }
+  .example h4 { margin: 0; padding-right: 36px; color: var(--text-hi); font-size: 17px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .ex-body { background: rgba(255,255,255,.03); border-radius: 14px; padding: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); flex: 1; }
+  .ex-body p { margin: 0; color: var(--text-hi); font-size: 15px; line-height: 1.55; white-space: pre-line; text-wrap: pretty; }
+  .mini-who { margin-bottom: 12px; }
+  .mini-who .avatar { width: 30px; height: 30px; font-size: 11px; box-shadow: none; }
+  .mini-who .name { font-size: 13px; }
+  .confirm { padding: 30px 32px; background: radial-gradient(120% 90% at 0% 0%, rgba(217,154,43,.1), transparent 60%), var(--surface-grad); }
+  .confirm ul { margin: 16px 0 0; padding-left: 20px; color: var(--text-hi); }
+  .confirm li { margin-bottom: 10px; text-wrap: pretty; }
+  .small-note { margin: 14px 0 0; font-size: 14px; color: var(--text-low); }
+  @media (max-width: 640px) { .examples { grid-template-columns: 1fr; } .example { padding: 20px; } .confirm { padding: 24px 22px; } }
+  .full-post { margin: 22px 0 0; color: var(--text-hi); font-size: 16px; line-height: 1.6; white-space: pre-line; text-wrap: pretty; }
+  .post-title { margin: 12px 0 0; color: var(--text-hi); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+  .copy-btn { margin-left: auto; border: 0; cursor: pointer; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal); transition: background .25s ease; }
+  .copy-btn:hover { background: rgba(232,93,17,.26); }
+  .post .why { justify-content: flex-start; }
+  .about .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+  .step { padding: 26px; }
+  .step .mono-label { color: var(--signal); }
+  .step h3 { margin: 12px 0 0; color: var(--text-hi); font-size: 1.2rem; letter-spacing: -0.015em; }
+  .step p { margin: 8px 0 0; font-size: 15px; text-wrap: pretty; }
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+  .pillar { padding: 28px; position: relative; display: flex; flex-direction: column; }
+  .pillar-n { font: 600 3rem/1 Inter, sans-serif; letter-spacing: -0.05em; color: rgba(232,93,17,.35); }
+  .pillar h3 { margin: 18px 0 0; color: var(--text-hi); font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+  .pillar p { margin: 10px 0 0; font-size: 15px; text-wrap: pretty; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .chips span { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.05); color: var(--text-hi); }
+  @media (max-width: 860px) { .about .steps, .pillars { grid-template-columns: 1fr; } }
+  .script-tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.12); color: var(--signal); }
+  .script-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal-hot); }
+  .post.script .full-post { font-size: 18px; line-height: 1.7; margin-top: 16px; }
+  .center { text-align: center; }
+  .center .section-title { margin-left: auto; margin-right: auto; max-width: 22ch; }
+  .center-note { margin-left: auto; margin-right: auto; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(11,12,13,.55); backdrop-filter: blur(4px); transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+  .play svg { width: 20px; height: 20px; margin-left: 3px; fill: #f4f4f2; transition: fill .3s var(--ease); }
+  button:hover .play { background: var(--signal); box-shadow: 0 0 40px rgba(232,93,17,.7); }
+  button:hover .play svg { fill: #0b0c0d; }
+  .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 52px; padding-bottom: 40px; }
+  .reel-tile, .vt-tile { position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: pointer; overflow: hidden; background: #0b0c0d;
+    box-shadow: var(--card-shadow); transition: transform .35s var(--ease); }
+  .reel-tile { aspect-ratio: 9 / 16; border-radius: 16px; }
+  .reel-tile.drop { transform: translateY(40px); }
+  .reel-tile:hover { transform: translateY(-8px); }
+  .reel-tile.drop:hover { transform: translateY(32px); }
+  .reel-tile img, .vt-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .story { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; max-width: 820px; margin: 56px auto 0; text-align: left; }
+  .story video { width: 100%; aspect-ratio: 478 / 850; border-radius: 28px; background: #000; object-fit: cover; box-shadow: var(--card-shadow); }
+  .story-name { margin: 0; color: var(--text-hi); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
+  .story-who p:last-child { margin: 8px 0 0; font-size: 18px; }
+  .vt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .vt-tile { aspect-ratio: 4 / 3; border-radius: 28px; }
+  .vt-tile:hover img { transform: scale(1.03); }
+  .vt-tile img { transition: transform .5s var(--ease); }
+  .vt-name { margin: 18px 0 0; color: var(--text-hi); font-size: 1.1rem; font-weight: 600; }
+  .vt-sub { margin-top: 4px; color: var(--text-quiet); }
+  .texts { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 40px; align-items: center; max-width: 1000px; margin: 72px auto 0; }
+  .text-shot { overflow: hidden; border-radius: 16px; box-shadow: var(--card-shadow); }
+  .text-shot img { display: block; width: 100%; }
+  .lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(5,5,6,.86); backdrop-filter: blur(6px); }
+  .lightbox[hidden] { display: none; }
+  .lb-close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; font-size: 26px; line-height: 1; color: #f4f4f2; background: rgba(255,255,255,.08); }
+  .lb-frame iframe { border: 0; border-radius: 16px; background: #0b0c0d; display: block; }
+  .lb-video { width: min(92vw, 960px); aspect-ratio: 16 / 9; }
+  .lb-reel { width: min(92vw, 400px); height: min(76vh, 720px); }
+  @media (max-width: 860px) {
+    .reels { grid-template-columns: 1fr 1fr; gap: 14px; padding-bottom: 0; }
+    .reel-tile.drop { transform: none; } .reel-tile.drop:hover { transform: translateY(-8px); }
+    .story { grid-template-columns: 1fr; gap: 28px; justify-items: center; text-align: center; }
+    .story video { max-width: 320px; }
+    .vt-grid { grid-template-columns: 1fr; gap: 36px; }
+    .texts { grid-template-columns: 1fr; gap: 24px; }
+  }
+  /* conversion: hero CTA, proof strip, mid CTA, guarantees, FAQ, on-page booking, phone sticky button */
+  html { scroll-behavior: smooth; }
+  .hero-cta { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px 28px; margin-top: 40px; }
+  .text-link { color: var(--text-hi); font-weight: 500; text-decoration: none; padding-bottom: 2px; box-shadow: inset 0 -1px 0 rgba(255,255,255,.25); transition: box-shadow .25s ease; }
+  .text-link:hover { box-shadow: inset 0 -1px 0 var(--signal); }
+  .trusted { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 14px; margin-top: 36px; }
+  .faces { display: flex; }
+  .faces img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; margin-left: -10px; box-shadow: 0 0 0 3px var(--ground); }
+  .faces img:first-child { margin-left: 0; }
+  .trusted p { margin: 0; font-size: 14px; color: var(--text-low); }
+  .trusted b { color: var(--text-hi); font-weight: 500; }
+  .midcta { padding-top: 8px; }
+  .midcta-card { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 40px 44px;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(232,93,17,.2), transparent 60%), var(--surface-grad-2); }
+  .midcta h3 { margin: 0; color: var(--text-hi); font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+  .midcta p { margin: 10px 0 0; max-width: 52ch; text-wrap: pretty; }
+  .guarantees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .guarantee { padding: 20px 22px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); font-size: 15px; text-wrap: pretty; }
+  .guarantee b { display: block; margin-bottom: 4px; color: var(--text-hi); font-weight: 600; }
+  .faq { max-width: 820px; margin: 40px auto 0; text-align: left; }
+  .faq details { margin-bottom: 10px; border-radius: 16px; background: var(--surface-grad); box-shadow: var(--card-shadow); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; cursor: pointer; list-style: none; color: var(--text-hi); font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex-shrink: 0; color: var(--signal); font-size: 22px; font-weight: 400; line-height: 1; transition: transform .25s var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0; padding: 0 24px 22px; text-wrap: pretty; }
+  .book { padding: 100px 0 72px; scroll-margin-top: 10px; }
+  .book-grid { display: flex; flex-direction: column; align-items: center; gap: 40px; }
+  .book-copy { max-width: 620px; text-align: center; }
+  .book-copy .section-title, .book-copy .status-note { margin-left: auto; margin-right: auto; }
+  .oncall { display: inline-block; text-align: left; }
+  .founding { justify-content: center; }
+  .oncall { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: c; }
+  .oncall li { counter-increment: c; display: flex; gap: 14px; margin-bottom: 12px; color: var(--text-hi); text-wrap: pretty; }
+  .oncall li::before { content: counter(c); padding-top: 3px; color: var(--signal); font: 500 13px "JetBrains Mono", monospace; }
+  .founding { display: flex; align-items: center; gap: 12px; margin: 28px 0 0; color: var(--text-hi); font-weight: 500; }
+  .cal-box { position: relative; width: 100%; max-width: 1040px; height: 680px; overflow-y: auto; overflow-x: hidden; }
+  .cal-loading { position: absolute; inset: 0; display: grid; place-items: center; }
+  .book .fine { margin-top: 40px; font-size: 14px; color: var(--text-low); }
+  .sticky-cta { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; display: none; justify-content: center; padding: 16px; font-size: 16px;
+    transform: translateY(160%); transition: transform .35s var(--ease); }
+  .sticky-cta.show { transform: none; }
+  @media (max-width: 860px) {
+    .sticky-cta { display: flex; }
+    .midcta-card { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .guarantees { grid-template-columns: 1fr; }
+    .book-grid { gap: 28px; }
+    .cal-box { height: 640px; }
+  }
+
+  /* proposal layout: reads like a document, booking near the top */
+  .pr-head { text-align: left; padding: 72px 0 56px; }
+  .pr-head h1 { font-size: clamp(2rem, 4.4vw, 3.2rem); margin: 18px 0 0; max-width: none; }
+  .pr-lede { font-size: clamp(1.05rem, 2vw, 1.22rem); color: var(--text-mid); max-width: 60ch; margin: 22px 0 0; text-wrap: pretty; }
+  .pr-book { display: flex; align-items: center; justify-content: space-between; gap: 20px 28px; flex-wrap: wrap; margin-top: 34px; padding: 24px 26px; }
+  .pr-book-copy { display: flex; flex-direction: column; gap: 4px; max-width: 46ch; }
+  .pr-book-copy b { color: var(--text-hi); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
+  .pr-book-copy span { font-size: 15px; color: var(--text-mid); line-height: 1.55; }
+  .pr-toc { list-style: none; padding: 0; margin: 30px 0 0; display: flex; flex-direction: column; gap: 4px; }
+  .pr-toc a { display: flex; align-items: baseline; gap: 14px; padding: 8px 0; text-decoration: none; color: var(--text-mid); font-size: 16px; transition: color .25s var(--ease); }
+  .pr-toc a:hover { color: var(--text-hi); }
+  .pr-toc .mono-label { color: var(--signal); }
+  .pr-sec { padding: 64px 0; scroll-margin-top: 80px; }
+  .pr-h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; margin: 0; }
+  .pr-note { font-size: 17px; color: var(--text-mid); max-width: 62ch; margin: 14px 0 0; }
+  .pr-pillars { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .pr-pillars li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 22px 24px; border-radius: 20px; background: var(--surface-grad); box-shadow: var(--card-shadow); }
+  .pr-n { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(232,93,17,.14); color: var(--signal); font-weight: 600; font-size: 15px; }
+  .pr-pillars h3 { margin: 3px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-hi); }
+  .pr-pillars p { margin: 8px 0 10px; font-size: 16px; }
+  .pr-posts { display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .pr-post { padding: 26px 28px; }
+  .pr-post-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pr-post h3 { margin: 14px 0 0; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--text-hi); }
+  .pr-post .full-post { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-hi); font-size: 16px; line-height: 1.65; }
+  .pr-why { margin: 18px 0 0; font-size: 15px; color: var(--text-low); }
+  .pr-why b { color: var(--text-mid); font-weight: 600; }
+  .pr-story { margin-top: 32px; }
+  .pr-faq { margin-top: 40px; }
+  .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
+  @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+  
+</style>
+</head>
+<body>
+  <div class="nav"><div class="pill">
+    <a class="wordmark" href="https://www.unmutedstudio.com">unmuted<span>.</span></a>
+    <span class="mono-label">for Slavko</span>
+    <a class="btn btn-signal btn-sm" href="#book">Book a call</a>
+  </div></div>
+
+  
+  
+  <header class="hero pr-head ember-top grain">
+    <div class="wrap narrow">
+      <span class="mono-label">DeepMark · prepared by unmuted.</span>
+      <h1 class="display">Content Proposal for <span class="glow-word">Slavko Kovačević</span></h1>
+      <p class="pr-lede">This plan is built on what DeepMark can prove: an ID that lives inside live AI speech, survives phone networks, and is checked inside the customer&#39;s own perimeter. It speaks to voice AI providers, banks and healthcare buyers, and shows the research behind it.</p>
+      <div class="pr-book card">
+        <div class="pr-book-copy">
+          <b>Want to go through it together?</b>
+          <span>20 minutes. We turn this into your first month. No pitch, and no follow-ups if it's a no.</span>
+        </div>
+        <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
+      </div>
+      <ol class="pr-toc">
+        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
+        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for DeepMark</a></li>
+        <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
+      </ol>
+    </div>
+  </header>
+
+  <section class="pr-sec" id="known">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">01 · the strategy</span>
+      <h2 class="display pr-h2">What Slavko would be known for</h2>
+      <p class="pr-note">3 topics you can own, picked from what DeepMark is building and what you already say in public.</p>
+      <ol class="pr-pillars">
+        
+        <li>
+          <span class="pr-n">1</span>
+          <div>
+            <h3>Proof in the audio</h3>
+            <p>How the watermark works and survives real phone networks. For engineers and voice AI providers deciding whether to trust it.</p>
+            
+          </div>
+        </li>
+        
+        <li>
+          <span class="pr-n">2</span>
+          <div>
+            <h3>Buyer&#39;s playbook</h3>
+            <p>Practical guidance for banks, contact centers and compliance leads on verifying voices and meeting Article 50.</p>
+            
+          </div>
+        </li>
+        
+        <li>
+          <span class="pr-n">3</span>
+          <div>
+            <h3>Lab to company</h3>
+            <p>The researcher&#39;s path from a university lab in Montenegro to YC, for investors, hires and peers.</p>
+            
+          </div>
+        </li>
+        
+      </ol>
+    </div>
+  </section>
+
+  
+  <section class="pr-sec" id="posts">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">02 · ready to post</span>
+      <h2 class="display pr-h2">5 posts written for DeepMark</h2>
+      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
+      <div class="pr-posts">
+        
+        <article class="card pr-post" id="post-1">
+          <div class="pr-post-top">
+            <span class="mono-label">1 · LinkedIn · Proof in the audio</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
+          <h3>What the mark carries and where it lives</h3>
+          <p class="full-post" id="post-text-1">The agent&#39;s identity is inside the audio itself. It never sits in a header or a metadata field.
+
+Metadata is the first thing to go when a call crosses a codec, gets transcoded or is recorded on a second device. An ID stored beside the sound is gone before the receiver can check it.
+
+This is how DeepMark works:
+
+&gt; The ID is embedded as the agent speaks, at generation time, and the output sounds the same.
+&gt; The payload is up to 128 bits, enough for an agent or session identity, a model or provider ID, or a pointer to a signed certificate.
+&gt; It is built and tested to survive VoIP, transcoding, codecs, compression, cellular networks and re-recording.
+&gt; Streaming mode adds no latency.
+&gt; On an L40S GPU we process about 30,000 seconds of audio for every second of GPU time.
+&gt; Detection returns pass or fail from as little as a few seconds of audio.
+
+No watermark is impossible to remove. The aim is to make removal difficult while staying below what a person can hear, and we evaluate perceptual quality for exactly that reason.
+
+If you build voice agents, send us a sample of your own audio and we will show you the mark on it.</p>
+          <p class="pr-why"><b>Why this one:</b> It turns your product facts on payload, latency and survival into one checkable post for the engineers who will integrate it.</p>
+        </article>
+        
+        <article class="card pr-post" id="post-2">
+          <div class="pr-post-top">
+            <span class="mono-label">2 · LinkedIn · Buyer&#39;s playbook</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
+          <h3>Three checks for a bank voice line</h3>
+          <p class="full-post" id="post-text-2">AI voice can be cloned from a few seconds of audio, and the same technology banks use to answer customers can be used to impersonate those banks.
+
+If you run a contact center or fraud team, three things are worth checking this week:
+
+1. Ask what your caller check actually proves. A detector that says audio looks real tells you nothing about whether this particular agent was allowed to call this customer.
+
+2. Ask where the identity lives. If it sits in metadata, it disappears when the call is compressed or passes through a telecom hop. Identity that has to survive a bad phone line has to be in the audio.
+
+3. Ask where verification runs. Customer audio should be checked inside your own perimeter, not sent to a third party to be judged.
+
+These are the questions we built DeepMark around. The mark carries an authorized-agent identity, a receiver reads it during the live call, and with on-prem or VPC deployment, marking and verification happen inside your perimeter and nothing is sent to us.
+
+For fraud alerts and account servicing, that is the difference between a voice that sounds right and a voice you can verify.</p>
+          <p class="pr-why"><b>Why this one:</b> It gives banks and contact centers checks they can use now, built from your buyer pain and deployment facts.</p>
+        </article>
+        
+        <article class="card pr-post" id="post-3">
+          <div class="pr-post-top">
+            <span class="mono-label">3 · LinkedIn · Buyer&#39;s playbook</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
+          <h3>Article 50 and who carries the obligation</h3>
+          <p class="full-post" id="post-text-3">EU AI Act Article 50 requires AI-generated media to be marked in a machine-readable way, and the obligation sits with the provider of the generative system.
+
+A provider cannot meet that with a policy page or a footer line. The mark has to be in the audio, image or video, readable by software, and it has to be there when the content is generated.
+
+This is where we sit. DeepMark provides the marking and detection layer, built to support Article 50 transparency. The legal obligation stays with the provider, and we do not pretend otherwise.
+
+What we can say about the layer is specific. It embeds at generation time across audio, image and video. The output looks and sounds the same. It ships as an SDK, a REST API, or an on-prem deployment, with reference docs, code samples and integrity checks from embedding through verification.
+
+If you are a generative AI provider working out what Article 50 means for your pipeline, the first question is where in the pipeline the mark gets written. Start there.</p>
+          <p class="pr-why"><b>Why this one:</b> It positions you as the honest compliance layer, using your Article 50 facts and developer-first delivery.</p>
+        </article>
+        
+        <article class="card pr-post" id="post-4">
+          <div class="pr-post-top">
+            <span class="mono-label">4 · video script · about 45 seconds · Lab to company</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
+          <h3>Told the field was saturated</h3>
+          <p class="full-post" id="post-text-4">Our mentor has a PhD in digital watermarking. He told us the field was saturated.
+
+We were too stubborn to listen.
+
+Kosta and I had been working together for six years by then, two researchers at the University of Montenegro. We were building watermarking with deep learning, and that approach turned out to be one of the first of its kind.
+
+The early work got cited by teams at Meta, Microsoft, Sony and Adobe. This year our robustness benchmark was published in IEEE Access.
+
+And I&#39;m still writing my PhD while I run DeepMark.
+
+So when someone tells you a field is done, ask what they&#39;re actually looking at.
+
+Sometimes it&#39;s the old way of doing it.</p>
+          <p class="pr-why"><b>Why this one:</b> It tells your research story, from the saturated-field advice to the citations, in your own stubborn voice.</p>
+        </article>
+        
+        <article class="card pr-post" id="post-5">
+          <div class="pr-post-top">
+            <span class="mono-label">5 · video script · about 49 seconds · Proof in the audio</span>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
+          <h3>Nothing leaves your perimeter</h3>
+          <p class="full-post" id="post-text-5">If you run a hospital system or an insurer, you can&#39;t send your call audio to a stranger.
+
+So we don&#39;t ask you to.
+
+DeepMark runs as an SDK, a REST API, in your cloud, or on-prem inside your VPC. The audio is marked and verified inside your perimeter. Nothing is sent to us.
+
+That matters in healthcare and insurance, where a call can be an authorization. With the mark in the audio, that authorization can be proven in the call itself, and there&#39;s a forensic payload you can keep for audit.
+
+The check takes a few seconds of audio and gives you pass or fail.
+
+It answers one question: who is authorized to speak.
+
+And your data never has to go anywhere to get that answer.</p>
+          <p class="pr-why"><b>Why this one:</b> It speaks to healthcare and insurance buyers with your perimeter-deployment and audit facts.</p>
+        </article>
+        
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
+      navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
+      b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
+    }));
+  </script>
+  
+
+  
+
+  <section class="book ember-glow grain" id="book">
+    <div class="wrap">
+      <div class="book-grid">
+        <div class="book-copy">
+          <span class="eyebrow mono-label">03 · next step</span>
+          <h2 class="display section-title">Pick a time, <span class="glow-word">Slavko.</span></h2>
+          <p class="status-note">20 minutes. We look at what you post today, turn this proposal into your first month, and you decide.</p>
+          <p class="founding"><span class="dot"></span>The first 20 founders lock their price for life.</p>
+          <p class="small-note">Calendar not loading? <a href="https://unmutedstudio.com/start">Book on our site</a>.</p>
+        </div>
+        <div class="cal-box card" id="cal-inline"><div class="cal-loading mono-label">loading calendar…</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-sec">
+    <div class="wrap narrow">
+      <span class="eyebrow mono-label">who we are</span>
+      <h2 class="display pr-h2">Unmuted gets founders known</h2>
+      <p class="pr-note">You talk for one hour a week. We turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice, and post it for you once you approve. Approving a week takes about 8 minutes.</p>
+      <div class="story pr-story">
+        <video controls playsinline preload="metadata" poster="https://www.unmutedstudio.com/yousef-helal-poster.jpg" aria-label="Yousef Helal, founder of Gradon (YC F26) and Vendo (YC S26), on working with Unmuted">
+          <source src="https://www.unmutedstudio.com/yousef-helal-testimonial.mp4" type="video/mp4">
+        </video>
+        <div class="story-who">
+          <p class="story-name">Yousef Helal</p>
+          <p>founder of Gradon (YC F26) and Vendo (YC S26)</p>
+        </div>
+      </div>
+      <div class="faq pr-faq">
+        <details><summary>How much of my time does this take?</summary><p>One hour a week on camera, reading scripts we write from what you already say, plus about 8 minutes to approve the week. Planning, editing, posting and replies are on us.</p></details><details><summary>I&#39;m not good on camera. Will it look awkward?</summary><p>Almost every founder feels that way before the first session. The scripts are written to sound like normal speech, and we cut around stumbles and retakes. What ships is the clean version.</p></details><details><summary>Will it sound like me, or like AI?</summary><p>Everything starts from your own words: your recording, your calls, your takes. No AI avatars, no fabricated stories. If a draft doesn&#39;t sound like you, we rewrite it free until it does.</p></details><details><summary>What does it cost?</summary><p>Plans start at $2,500 a month. Prices are fixed and public, with no setup fees or add-ons. The first 20 founders lock their price for life.</p></details><details><summary>Am I locked in?</summary><p>It&#39;s a quarterly commitment, because founder content compounds over about 90 days. Not annual. You own everything we make, even if you stop.</p></details><details><summary>What happens on the call?</summary><p>We look at what you post today, turn this plan into a real first month for your business, and you decide. No pitch deck, no pressure, and no follow-up sequence if it&#39;s a no.</p></details>
+      </div>
+      <p class="fine pr-fine">Made for Slavko only. This page isn't public or indexed. <a href="#book">Book a call</a></p>
+    </div>
+  </section>
+  <a class="sticky-cta btn btn-signal" href="#book" id="sticky-cta">Book a 20-min call →</a>
+  <script>
+    (function () {
+      // the calendar loads only when the founder gets near it, so the page stays fast
+      const box = document.getElementById('cal-inline');
+      let started = false;
+      function startCal() {
+        if (started) return; started = true;
+        (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+        Cal("init", "plan", { origin: "https://app.cal.com" });
+        Cal.ns.plan("inline", { elementOrSelector: "#cal-inline", calLink: "influensal/unmuted",
+          config: { layout: "month_view", theme: "dark", useSlotsViewOnSmallScreen: "true", name: "Slavko Kova\u010devi\u0107",
+                    notes: "Came from the content plan for DeepMark: unmutedstudio.com/for/deepmark-32td" } });
+        Cal.ns.plan("ui", { theme: "dark", styles: { branding: { brandColor: "#e85d11" } }, layout: "month_view" });
+        Cal.ns.plan("on", { action: "linkReady", callback: () => { const l = box.querySelector('.cal-loading'); if (l) l.remove(); } });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { startCal(); o.disconnect(); } }, { rootMargin: '1400px 0px' }).observe(box);
+      } else { startCal(); }
+      document.querySelectorAll('a[href="#book"]').forEach(a => a.addEventListener('click', startCal));
+      // phone: a booking button stays in reach once the hero is gone, and steps aside at the calendar
+      const sticky = document.getElementById('sticky-cta'), hero = document.querySelector('.hero'), book = document.getElementById('book');
+      let pastHero = false, atBook = false;
+      const set = () => sticky.classList.toggle('show', pastHero && !atBook);
+      new IntersectionObserver(es => { pastHero = !es[0].isIntersecting; set(); }).observe(hero);
+      new IntersectionObserver(es => { atBook = es[0].isIntersecting; set(); }, { threshold: 0.05 }).observe(book);
+    })();
+  </script>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close" aria-label="Close">&times;</button>
+    <div class="lb-frame"></div>
+  </div>
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox'), frame = lb.querySelector('.lb-frame');
+      const close = () => { lb.hidden = true; frame.innerHTML = ''; document.body.style.overflow = ''; };
+      document.querySelectorAll('[data-embed]').forEach(b => b.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = b.dataset.embed; f.allowFullscreen = true;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.className = b.dataset.kind === 'reel' ? 'lb-reel' : 'lb-video';
+        frame.innerHTML = ''; frame.appendChild(f);
+        lb.hidden = false; document.body.style.overflow = 'hidden';
+      }));
+      lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-close')) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+    })();
+  </script>
+
+  
+  
+
+  
+
+  <footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%">
+    <span class="mono-label">made for Slavko by unmuted.</span>
+    <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
+  </div></footer>
+</body>
+</html>
