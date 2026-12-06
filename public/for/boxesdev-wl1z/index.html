@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Boxes.dev</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Boxes.dev</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Nick would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Boxes.dev is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Inside the box</h3>
-            <p>How a devbox is set up, secured and billed, for developers deciding whether to trust it with their codebase.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Agents at team scale</h3>
-            <p>What changes when a whole engineering org runs cloud agents: controls, factories and swarms, for engineering leads.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The operator behind it</h3>
-            <p>Nick&#39;s record building and leading engineering orgs, for founders, hires and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Boxes.dev</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Inside the box</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">NB</div>
+            <div class="fd-id"><div class="name">Nick Bushak</div><div class="sub">Founder · Boxes.dev</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>What happens to your setup on the way up</h3>
-          <p class="full-post" id="post-text-1">When you move a dev environment to a cloud box, your setup files leave your machine encrypted and are only decrypted inside your own Template box.
+          
+          <h3 class="fd-title">What happens to your setup on the way up</h3>
+          <div class="fd-body" id="post-text-1">When you move a dev environment to a cloud box, your setup files leave your machine encrypted and are only decrypted inside your own Template box.
 
 Without that, moving a real environment means shipping env files and config to someone else&#39;s server in the clear, which is the reason a lot of teams never try it.
 
@@ -436,17 +451,30 @@ That last step matters. A box that boots is not the same as an app that works, s
 
 Every new devbox is then created from the Template box snapshot. Each one is a real Linux box with its own filesystem, processes, ports and database state, with port forwarding back to localhost.
 
-You can see the plan before it runs, and you can see the app running after.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your setup flow into a concrete trust story, built from how encryption and the remote check actually work.</p>
+You can see the plan before it runs, and you can see the app running after.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/boxesdev-wl1z/post-1.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-1.png" download="boxesdev-wl1z-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your setup flow into a concrete trust story, built from how encryption and the remote check actually work.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Agents at team scale</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">NB</div>
+            <div class="fd-id"><div class="name">Nick Bushak</div><div class="sub">Founder · Boxes.dev</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three things to settle before agents go team-wide</h3>
-          <p class="full-post" id="post-text-2">If you are rolling out coding agents across an engineering team, three things decide whether it holds up.
+          
+          <h3 class="fd-title">Three things to settle before agents go team-wide</h3>
+          <div class="fd-body" id="post-text-2">If you are rolling out coding agents across an engineering team, three things decide whether it holds up.
 
 1. Who can see what the agents are doing.
 If each agent lives on one person&#39;s laptop, nobody else can read its thread. Central thread history and live session sharing mean a reviewer can open the transcript instead of asking for a summary.
@@ -459,17 +487,30 @@ Spend limits, audit logs and RBAC give finance and security something to point a
 
 Also worth checking: whether your environment tool sells you tokens or dictates which harness you use. Ours doesn&#39;t. Bring your own Claude Code or Codex subscription or key, and the harness runs unmodified.
 
-All of this is in the Teams plan at Boxes.dev.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives engineering leads a checklist they can use this week, built from the Teams plan and your stance on tokens and harnesses.</p>
+All of this is in the Teams plan at Boxes.dev.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/boxesdev-wl1z/post-2.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-2.png" download="boxesdev-wl1z-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives engineering leads a checklist they can use this week, built from the Teams plan and your stance on tokens and harnesses.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Agents at team scale</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">NB</div>
+            <div class="fd-id"><div class="name">Nick Bushak</div><div class="sub">Founder · Boxes.dev</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>One customer ran over 200 agents</h3>
-          <p class="full-post" id="post-text-3">One of our customers ran a swarm of over 200 agents across more than 100 machines to build complex software from scratch.
+          
+          <h3 class="fd-title">One customer ran over 200 agents</h3>
+          <div class="fd-body" id="post-text-3">One of our customers ran a swarm of over 200 agents across more than 100 machines to build complex software from scratch.
 
 A swarm like that only works if nothing about one agent&#39;s machine can interfere with another&#39;s. Each agent has its own Linux computer, so none of them fight over memory, ports or a database.
 
@@ -477,17 +518,29 @@ Many other customers run something smaller and more steady: software factories. 
 
 Agents can be started from a Slack mention, a Linear issue, a cron schedule or a single API call, and they report back in the same thread or issue.
 
-So a factory has a person at each end. Someone sets the task off, and someone reviews the tested PR that comes out. Everything between runs on boxes, each with its own filesystem, processes, ports and database state.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the wide end of what customers do with Boxes.dev, using the swarm and software factory facts.</p>
+So a factory has a person at each end. Someone sets the task off, and someone reviews the tested PR that comes out. Everything between runs on boxes, each with its own filesystem, processes, ports and database state.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/boxesdev-wl1z/post-3.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-3.png" download="boxesdev-wl1z-post-3.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the wide end of what customers do with Boxes.dev, using the swarm and software factory facts.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 53 seconds · Inside the box</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 53 sec</span>
           </div>
-          <h3>Sleeping boxes cost nothing</h3>
-          <p class="full-post" id="post-text-4">Quick thing about how you get billed for agents.
+          
+          <h3 class="fd-title">Sleeping boxes cost nothing</h3>
+          <div class="fd-body" id="post-text-4">Quick thing about how you get billed for agents.
 
 A box that&#39;s asleep is free. Totally free.
 
@@ -501,17 +554,24 @@ And you bring your own Claude Code or Codex subscription. We don&#39;t resell to
 
 So if you&#39;ve got ten agents and eight of them are waiting on you, those eight are asleep and free.
 
-You pay for the hours your agents are awake.</p>
-          <p class="pr-why"><b>Why this one:</b> It explains the billing model that solo developers care about, from your pricing and sleep behavior.</p>
+You pay for the hours your agents are awake.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains the billing model that solo developers care about, from your pricing and sleep behavior.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 42 seconds · The operator behind it</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 42 sec</span>
           </div>
-          <h3>Second company, same co-founder</h3>
-          <p class="full-post" id="post-text-5">I&#39;ve built an engineering org before.
+          
+          <h3 class="fd-title">Second company, same co-founder</h3>
+          <div class="fd-body" id="post-text-5">I&#39;ve built an engineering org before.
 
 I graduated from MIT in 2010, and that same year I started at Facebook as an engineering manager. I stayed until January 2017.
 
@@ -523,20 +583,47 @@ This year Drew and I started Boxes.dev.
 
 For about the last year we&#39;ve coded almost entirely with Claude Code and Codex. And we hit the localhost wall, hard.
 
-So we built the thing we needed. Every agent gets its own computer.</p>
-          <p class="pr-why"><b>Why this one:</b> It lays out your record at Facebook and Gem and your history with Drew in plain order, for founders, hires and investors.</p>
+So we built the thing we needed. Every agent gets its own computer.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It lays out your record at Facebook and Gem and your history with Drew in plain order, for founders, hires and investors.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Inside the box</h3><p>How a devbox is set up, secured and billed, for developers deciding whether to trust it with their codebase.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Agents at team scale</h3><p>What changes when a whole engineering org runs cloud agents: controls, factories and swarms, for engineering leads.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The operator behind it</h3><p>Nick&#39;s record building and leading engineering orgs, for founders, hires and investors.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

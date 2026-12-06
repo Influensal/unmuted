@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for FlashDrive</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for FlashDrive</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Dale would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what FlashDrive is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Under the hood</h3>
-            <p>How FlashDrive handles access, huge files and search, for developers who need to trust it with agent work.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Running agents together</h3>
-            <p>Practical lessons on getting several agents to work on one project, for teams using Claude Code, Codex and Cursor.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The people behind the drive</h3>
-            <p>Who builds FlashDrive and what they built before, for customers and investors deciding who to back.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for FlashDrive</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">DN</div>
+            <div class="fd-id"><div class="name">Dale Ng</div><div class="sub">Founder · FlashDrive</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Sandbox tokens</h3>
-          <p class="full-post" id="post-text-1">A cloud job can get access to one drive or one folder for as little as 5 minutes, and you can revoke it at any time.
+          
+          <h3 class="fd-title">Sandbox tokens</h3>
+          <div class="fd-body" id="post-text-1">A cloud job can get access to one drive or one folder for as little as 5 minutes, and you can revoke it at any time.
 
 Without that, the usual way to let a sandbox touch your files is to hand it a long-lived credential and hope nobody forgets it exists.
 
@@ -433,17 +448,25 @@ This is how FlashDrive does it:
 
 An agent spun up to clean one folder gets that folder for the length of the task. When the task is done, the access is gone with it.
 
-If you run agents in cloud sandboxes, check what your current setup does when a job hangs for six hours. Ours stops at 12.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the guardrails behind your drive, which your launch posts never explained, and gives security-minded buyers a concrete reason to trust it.</p>
+If you run agents in cloud sandboxes, check what your current setup does when a job hangs for six hours. Ours stops at 12.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the guardrails behind your drive, which your launch posts never explained, and gives security-minded buyers a concrete reason to trust it.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Running agents together</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">DN</div>
+            <div class="fd-id"><div class="name">Dale Ng</div><div class="sub">Founder · FlashDrive</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three things for multi-agent projects</h3>
-          <p class="full-post" id="post-text-2">3 things to settle before you put several agents on one project:
+          
+          <h3 class="fd-title">Three things for multi-agent projects</h3>
+          <div class="fd-body" id="post-text-2">3 things to settle before you put several agents on one project:
 
 1. Decide how work passes between them.
 The simplest handoff is a file. One agent writes it, the next reads it and continues. If you can open the file and read it, you can see where the work stands.
@@ -454,17 +477,30 @@ In Google Drive or Dropbox you get a conflicted copy and someone has to sort out
 3. Decide how agents get big files.
 If a dataset is 100 GB, an agent should not have to download all of it to read a slice. With FlashDrive the file stays in the cloud and only the bytes a program reads come down.
 
-Most multi-agent trouble shows up in these three places, and all three are about files. FlashDrive is a shared drive for teams and their agents.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns the product&#39;s handoff, merge and large-file behavior into a checklist your buyers can use this week, without repeating your launch bullets.</p>
+Most multi-agent trouble shows up in these three places, and all three are about files. FlashDrive is a shared drive for teams and their agents.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/flashdrive-ev1t/post-2.png" alt="Post graphic for FlashDrive" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-2.png" download="flashdrive-ev1t-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns the product&#39;s handoff, merge and large-file behavior into a checklist your buyers can use this week, without repeating your launch bullets.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Running agents together</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">DN</div>
+            <div class="fd-id"><div class="name">Dale Ng</div><div class="sub">Founder · FlashDrive</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Internal tools are just files</h3>
-          <p class="full-post" id="post-text-3">A CRM, a wiki and a weekly report can each be a set of files plus a skill.
+          
+          <h3 class="fd-title">Internal tools are just files</h3>
+          <div class="fd-body" id="post-text-3">A CRM, a wiki and a weekly report can each be a set of files plus a skill.
 
 That is how teams build shared internal tools on FlashDrive. The files hold the data. The skill tells an agent how to work with them. Everyone on the team, and every agent they run, opens the same thing.
 
@@ -472,17 +508,29 @@ The tool lives in the drive next to everything else the team already keeps there
 
 It also means the tool inherits what the drive already does. Edits merge when two people or two agents change it at once. Agents can search across it with code. Mounted as a folder on macOS or Linux, it looks like any other directory.
 
-A lot of the software teams pay for is a table, a few rules and a place to put them. For many teams, a shared folder that agents can read and write is enough to start.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows a use of the drive beyond storage, built from your point that teams make a CRM, wiki or report from files plus a skill.</p>
+A lot of the software teams pay for is a table, a few rules and a place to put them. For many teams, a shared folder that agents can read and write is enough to start.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/flashdrive-ev1t/post-3.png" alt="Post graphic for FlashDrive" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-3.png" download="flashdrive-ev1t-post-3.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows a use of the drive beyond storage, built from your point that teams make a CRM, wiki or report from files plus a skill.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 50 seconds · The people behind the drive</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 50 sec</span>
           </div>
-          <h3>We rebuilt Postgres in Rust first</h3>
-          <p class="full-post" id="post-text-4">Before FlashDrive, we built something called Polygres.
+          
+          <h3 class="fd-title">We rebuilt Postgres in Rust first</h3>
+          <div class="fd-body" id="post-text-4">Before FlashDrive, we built something called Polygres.
 
 It was a serverless graph and vector layer, and we rebuilt Postgres in Rust to make it.
 
@@ -498,17 +546,24 @@ Now the two of us are building FlashDrive.
 
 If your team is running agents on shared work and the files keep colliding, that&#39;s the problem we&#39;re working on every day.
 
-We&#39;re a small team with a long history of building infrastructure.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives investors and customers a reason to trust two founders, using the Polygres history and both of your backgrounds that your launch posts left out.</p>
+We&#39;re a small team with a long history of building infrastructure.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives investors and customers a reason to trust two founders, using the Polygres history and both of your backgrounds that your launch posts left out.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 45 seconds · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 45 sec</span>
           </div>
-          <h3>Search without downloading</h3>
-          <p class="full-post" id="post-text-5">Your agent needs one line from a folder of cloud files.
+          
+          <h3 class="fd-title">Search without downloading</h3>
+          <div class="fd-body" id="post-text-5">Your agent needs one line from a folder of cloud files.
 
 So it downloads all of it first. Then it searches.
 
@@ -524,20 +579,47 @@ So the agent finds what it needs and moves on.
 
 It mounts like a normal folder on a Mac or on Linux, so the tools you already use just work.
 
-Search should start where the files are.</p>
-          <p class="pr-why"><b>Why this one:</b> It explains one concrete way the drive saves agents time, drawn from your custom index and byte-level reads.</p>
+Search should start where the files are.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains one concrete way the drive saves agents time, drawn from your custom index and byte-level reads.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Under the hood</h3><p>How FlashDrive handles access, huge files and search, for developers who need to trust it with agent work.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Running agents together</h3><p>Practical lessons on getting several agents to work on one project, for teams using Claude Code, Codex and Cursor.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The people behind the drive</h3><p>Who builds FlashDrive and what they built before, for customers and investors deciding who to back.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Luminary</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Luminary</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Nikhil would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Luminary is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Missions for an AI CEO</h3>
-            <p>What an AI CEO does when handed a part of the business, for enterprise buyers tired of agents that wait for instructions.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Guardrails for an AI in charge</h3>
-            <p>How Luminary keeps decisions correct and human-led, for buyers who need to trust an agent with outcomes.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Built by a security operator</h3>
-            <p>Nikhil&#39;s background in insider threats and agent swarms, and the bet behind Luminary, for buyers and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Luminary</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Missions for an AI CEO</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">NS</div>
+            <div class="fd-id"><div class="name">Nikhil Sharma</div><div class="sub">Founder · Luminary</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>The deal that was going quiet</h3>
-          <p class="full-post" id="post-text-1">Most AI agents sit idle until someone tells them what to do next.
+          
+          <h3 class="fd-title">The deal that was going quiet</h3>
+          <div class="fd-body" id="post-text-1">Most AI agents sit idle until someone tells them what to do next.
 
 A deal going quiet is a good test of that. Nobody files a ticket for it. The momentum just drains, and by the time a person notices, the quarter is half gone.
 
@@ -433,17 +448,30 @@ The same shape covers two other missions we run:
 
 In all three, nobody asks for a feature. A customer hands Luminary a part of the business to grow, and it goes looking for the opportunity itself.
 
-That is the difference between automating a task and owning an outcome. The agents are the same kind of workers. What changes is that something is leading them.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows your product doing three different jobs through one concrete example, which is the clearest way to explain an AI CEO to a buyer.</p>
+That is the difference between automating a task and owning an outcome. The agents are the same kind of workers. What changes is that something is leading them.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/luminary-aoch/post-1.png" alt="Post graphic for Luminary" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/luminary-aoch/post-1.png" download="luminary-aoch-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows your product doing three different jobs through one concrete example, which is the clearest way to explain an AI CEO to a buyer.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Guardrails for an AI in charge</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">NS</div>
+            <div class="fd-id"><div class="name">Nikhil Sharma</div><div class="sub">Founder · Luminary</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three questions before an AI owns an outcome</h3>
-          <p class="full-post" id="post-text-2">3 questions to ask before you let any AI own part of your business:
+          
+          <h3 class="fd-title">Three questions before an AI owns an outcome</h3>
+          <div class="fd-body" id="post-text-2">3 questions to ask before you let any AI own part of your business:
 
 1. Who owns each stage?
 If the answer is &#34;the system,&#34; nobody does. In Luminary every stage of a mission is owned by a named person or an agent, so a stalled step has an owner you can find.
@@ -456,17 +484,30 @@ Self-review by the same model that wrote the deliverable catches little. Luminar
 
 There is a fourth thing worth asking about, which is whether the company gets better afterward. Business outcomes feed a taste memory and a learning loop, so each mission leaves the company sharper than the last.
 
-An AI that leads work has to be easier to audit than the people it leads. These are the questions that make it so.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives enterprise buyers a checklist they can use this week and shows your safeguards without a sales pitch.</p>
+An AI that leads work has to be easier to audit than the people it leads. These are the questions that make it so.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/luminary-aoch/post-2.png" alt="Post graphic for Luminary" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/luminary-aoch/post-2.png" download="luminary-aoch-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives enterprise buyers a checklist they can use this week and shows your safeguards without a sales pitch.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Built by a security operator</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">NS</div>
+            <div class="fd-id"><div class="name">Nikhil Sharma</div><div class="sub">Founder · Luminary</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>From insider threats to an AI in charge</h3>
-          <p class="full-post" id="post-text-3">At a cyber startup, I ran engineering, product and sales, and we grew to over 100,000 users across Fortune 500 companies.
+          
+          <h3 class="fd-title">From insider threats to an AI in charge</h3>
+          <div class="fd-body" id="post-text-3">At a cyber startup, I ran engineering, product and sales, and we grew to over 100,000 users across Fortune 500 companies.
 
 The product line I launched there was built to stop insider threats and agentic swarms.
 
@@ -476,17 +517,24 @@ It follows a leadership constitution that shapes every decision. It builds a liv
 
 Our position is that every moonshot should have a leader, so a company can run more bets in parallel than its founders could lead alone. We call it Work 2.0.
 
-We are in YC&#39;s Winter 2027 batch, building this in San Francisco.</p>
-          <p class="pr-why"><b>Why this one:</b> Your security background is credibility few AI CEO companies can claim, and it gives investors and buyers a reason to trust your approach to agents.</p>
+We are in YC&#39;s Winter 2027 batch, building this in San Francisco.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your security background is credibility few AI CEO companies can claim, and it gives investors and buyers a reason to trust your approach to agents.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 43 seconds · Missions for an AI CEO</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 43 sec</span>
           </div>
-          <h3>It learns the business first</h3>
-          <p class="full-post" id="post-text-4">Before our AI CEO plans anything, it builds a model of your company.
+          
+          <h3 class="fd-title">It learns the business first</h3>
+          <div class="fd-body" id="post-text-4">Before our AI CEO plans anything, it builds a model of your company.
 
 That&#39;s the part people skip when they talk about agents.
 
@@ -500,17 +548,24 @@ And a leadership constitution shapes every decision it makes from there.
 
 Most agents start with a prompt. Ours starts with your whole company.
 
-I&#39;m Nikhil, CEO of Luminary. We&#39;re in YC&#39;s Winter 2027 batch, and that&#39;s where every mission begins.</p>
-          <p class="pr-why"><b>Why this one:</b> It explains the world model and connectors in plain spoken language, which is the part buyers most need to understand.</p>
+I&#39;m Nikhil, CEO of Luminary. We&#39;re in YC&#39;s Winter 2027 batch, and that&#39;s where every mission begins.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains the world model and connectors in plain spoken language, which is the part buyers most need to understand.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 45 seconds · Guardrails for an AI in charge</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 45 sec</span>
           </div>
-          <h3>More bets than founders can lead</h3>
-          <p class="full-post" id="post-text-5">A founder can only lead so many bets at once.
+          
+          <h3 class="fd-title">More bets than founders can lead</h3>
+          <div class="fd-body" id="post-text-5">A founder can only lead so many bets at once.
 
 That&#39;s the real limit on most companies. Ideas are cheap. Leadership runs out.
 
@@ -522,20 +577,47 @@ With Luminary, each bet gets its own team of people and agents, and the work run
 
 And the agents don&#39;t wander. Each stage has an owner, and when a call takes judgment, it asks the right person.
 
-I&#39;m Nikhil, and that&#39;s what we&#39;re building at Luminary.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your Work 2.0 positioning into a founder-level problem every buyer recognizes.</p>
+I&#39;m Nikhil, and that&#39;s what we&#39;re building at Luminary.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your Work 2.0 positioning into a founder-level problem every buyer recognizes.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Missions for an AI CEO</h3><p>What an AI CEO does when handed a part of the business, for enterprise buyers tired of agents that wait for instructions.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Guardrails for an AI in charge</h3><p>How Luminary keeps decisions correct and human-led, for buyers who need to trust an agent with outcomes.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Built by a security operator</h3><p>Nikhil&#39;s background in insider threats and agent swarms, and the bet behind Luminary, for buyers and investors.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
   <section class="pr-sec" style="padding-top:0">

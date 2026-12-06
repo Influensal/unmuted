@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Spacesheep</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Spacesheep</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Michael would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Spacesheep is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Own your output</h3>
-            <p>Proof that spaces, versions and backups stay with the team, for buyers who worry about lock-in and trust.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Reading at agent speed</h3>
-            <p>Practical ways teams review and discuss what agents produce, for people drowning in AI text.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>From Anthropic to Spacesheep</h3>
-            <p>The founder&#39;s real path from internal tooling to a workspace for any agent, for investors and early teams.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Spacesheep</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Own your output</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">MM</div>
+            <div class="fd-id"><div class="name">Michael Makarov</div><div class="sub">Founder · Spacesheep</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Every version, in your own Drive</h3>
-          <p class="full-post" id="post-text-1">Every space on Spacesheep, and every version of it, backs up to your own Google Drive.
+          
+          <h3 class="fd-title">Every version, in your own Drive</h3>
+          <div class="fd-body" id="post-text-1">Every space on Spacesheep, and every version of it, backs up to your own Google Drive.
 
 Without that, the work your agents produce lives only inside a vendor&#39;s product, and the day you leave you leave it behind.
 
@@ -433,17 +448,30 @@ This is what happens to a space:
 
 Agents write faster than anyone can read. That makes the archive matter more, because the thing you need in March was probably written by an agent in October and read once.
 
-The copy that matters sits in storage you already control, and you can check it in your Drive today.</p>
-          <p class="pr-why"><b>Why this one:</b> Your backup, version history and search facts give cautious buyers a concrete reason to trust a new workspace.</p>
+The copy that matters sits in storage you already control, and you can check it in your Drive today.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/spacesheep-eyav/post-1.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-1.png" download="spacesheep-eyav-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your backup, version history and search facts give cautious buyers a concrete reason to trust a new workspace.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Reading at agent speed</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">MM</div>
+            <div class="fd-id"><div class="name">Michael Makarov</div><div class="sub">Founder · Spacesheep</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>3 ways teams lose agent output</h3>
-          <p class="full-post" id="post-text-2">3 ways a team loses what its agents wrote, and what to do about each.
+          
+          <h3 class="fd-title">3 ways teams lose agent output</h3>
+          <div class="fd-body" id="post-text-2">3 ways a team loses what its agents wrote, and what to do about each.
 
 1. The output lands in one person&#39;s chat. Claude Code, Codex, Cursor and ChatGPT all produce long sessions, and only the person who ran it has read them. Give the result a shareable address so a second person can open it without a copy and paste.
 
@@ -453,17 +481,30 @@ The copy that matters sits in storage you already control, and you can check it 
 
 On Spacesheep you comment on the exact line and write @spacesheep to have the AI edit the space while the team watches. Every version is kept.
 
-The habit works with any tool. Start with the first one this week.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives your buyers three things they can change in their own workflow now, built from your comment and @spacesheep collaboration features.</p>
+The habit works with any tool. Start with the first one this week.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/spacesheep-eyav/post-2.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-2.png" download="spacesheep-eyav-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives your buyers three things they can change in their own workflow now, built from your comment and @spacesheep collaboration features.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Reading at agent speed</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">MM</div>
+            <div class="fd-id"><div class="name">Michael Makarov</div><div class="sub">Founder · Spacesheep</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>The CRM with no servers</h3>
-          <p class="full-post" id="post-text-3">A small team&#39;s CRM is usually a spreadsheet with ambitions, or a paid seat per person for features nobody opens.
+          
+          <h3 class="fd-title">The CRM with no servers</h3>
+          <div class="fd-body" id="post-text-3">A small team&#39;s CRM is usually a spreadsheet with ambitions, or a paid seat per person for features nobody opens.
 
 An agent can now build the thing the team actually needs, a CRM, a form, an internal app, in one session. The part that used to stop that was running it: a server, a login, a place to host it.
 
@@ -471,17 +512,29 @@ On Spacesheep those apps live as spaces. Everyone edits the same records, and th
 
 I built the internal app deployment framework at Anthropic, so getting small tools in front of people is work I know well. The tool that fits a five-person team is a better CRM for that team than anything generic.
 
-If you have a process living in a spreadsheet and a Slack thread, that is a candidate.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the internal apps side of Spacesheep and ties it to your deployment framework history, a different buyer from the dashboard crowd.</p>
+If you have a process living in a spreadsheet and a Slack thread, that is a candidate.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/spacesheep-eyav/post-3.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-3.png" download="spacesheep-eyav-post-3.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the internal apps side of Spacesheep and ties it to your deployment framework history, a different buyer from the dashboard crowd.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 45 seconds · Reading at agent speed</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 45 sec</span>
           </div>
-          <h3>Search by meaning</h3>
-          <p class="full-post" id="post-text-4">You&#39;ve made a hundred things with agents this month. Quick, where&#39;s the one about pricing?
+          
+          <h3 class="fd-title">Search by meaning</h3>
+          <div class="fd-body" id="post-text-4">You&#39;ve made a hundred things with agents this month. Quick, where&#39;s the one about pricing?
 
 You don&#39;t remember what you called it. Maybe you never named it. It&#39;s in some chat, from some Tuesday.
 
@@ -493,17 +546,24 @@ Agents write faster than anyone can read, so a lot of what they write gets read 
 
 Every space, every version, still there, and you find it in your own words.
 
-Your work shouldn&#39;t disappear because you forgot a filename.</p>
-          <p class="pr-why"><b>Why this one:</b> Search by meaning plus your Pinecone background is a distinct promise that none of your posts have touched.</p>
+Your work shouldn&#39;t disappear because you forgot a filename.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Search by meaning plus your Pinecone background is a distinct promise that none of your posts have touched.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 46 seconds · From Anthropic to Spacesheep</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 46 sec</span>
           </div>
-          <h3>From the internal framework to Spacesheep</h3>
-          <p class="full-post" id="post-text-5">At Anthropic I built the internal app deployment framework.
+          
+          <h3 class="fd-title">From the internal framework to Spacesheep</h3>
+          <div class="fd-body" id="post-text-5">At Anthropic I built the internal app deployment framework.
 
 People used it to share what their sessions produced, visually. That framework evolved into Claude Code artifacts, and I built the first version of those too.
 
@@ -515,20 +575,47 @@ Now I&#39;m building Spacesheep, and it works with every agent. Claude Code, Cod
 
 It&#39;s two of us, in San Francisco, in YC this fall.
 
-Agents keep writing more. The reading has to get easier.</p>
-          <p class="pr-why"><b>Why this one:</b> It tells your real path from the Anthropic framework to Spacesheep in your own words, which investors and early teams can follow.</p>
+Agents keep writing more. The reading has to get easier.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It tells your real path from the Anthropic framework to Spacesheep in your own words, which investors and early teams can follow.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Own your output</h3><p>Proof that spaces, versions and backups stay with the team, for buyers who worry about lock-in and trust.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Reading at agent speed</h3><p>Practical ways teams review and discuss what agents produce, for people drowning in AI text.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>From Anthropic to Spacesheep</h3><p>The founder&#39;s real path from internal tooling to a workspace for any agent, for investors and early teams.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

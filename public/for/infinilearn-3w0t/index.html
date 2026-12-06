@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Infinilearn</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Infinilearn</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Adrian would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Infinilearn is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Safe by Design</h3>
-            <p>The guardrails inside the game, for parents and teachers deciding whether a kid can play.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Inside the Classroom</h3>
-            <p>What the dashboards and the game loop give teachers and parents, in their own vocabulary.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The Builder</h3>
-            <p>Adrian&#39;s own path from Minecraft mods to a math RPG, for people who back or join young founders.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Infinilearn</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Safe by Design</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">AM</div>
+            <div class="fd-id"><div class="name">Adrian Martinez</div><div class="sub">Founder · Infinilearn</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>No open chat, ever</h3>
-          <p class="full-post" id="post-text-1">Multiplayer in our math RPG has no chat box. Kids talk to each other through preset quick-chat lines, and that is the only way they can talk.
+          
+          <h3 class="fd-title">No open chat, ever</h3>
+          <div class="fd-body" id="post-text-1">Multiplayer in our math RPG has no chat box. Kids talk to each other through preset quick-chat lines, and that is the only way they can talk.
 
 Without that, any game with co-op and PvP turns into a moderation problem for the teacher who put it on a classroom Chromebook.
 
@@ -434,17 +449,30 @@ What the multiplayer actually does:
 
 A parent or teacher can check every line of that by logging in and playing for ten minutes. We would rather you verify it than take our word for it.
 
-The kids still get what makes multiplayer worth it: someone next to them on the same quest.</p>
-          <p class="pr-why"><b>Why this one:</b> Parents and teachers need to trust the game before they care about the math, and your quick-chat rule is a concrete, checkable answer.</p>
+The kids still get what makes multiplayer worth it: someone next to them on the same quest.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/infinilearn-3w0t/post-1.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-1.png" download="infinilearn-3w0t-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Parents and teachers need to trust the game before they care about the math, and your quick-chat rule is a concrete, checkable answer.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Inside the Classroom</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">AM</div>
+            <div class="fd-id"><div class="name">Adrian Martinez</div><div class="sub">Founder · Infinilearn</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>3 things to check in any math game</h3>
-          <p class="full-post" id="post-text-2">If you are a teacher choosing a math game for your class, check these three things before you assign it.
+          
+          <h3 class="fd-title">3 things to check in any math game</h3>
+          <div class="fd-body" id="post-text-2">If you are a teacher choosing a math game for your class, check these three things before you assign it.
 
 1. Is the math the mechanic, or a popup? In a lot of games the kid answers a question, then goes back to the real game. If the math is a toll booth, students learn to click through it. The math should be how they attack, craft and open the next area.
 
@@ -454,17 +482,30 @@ The kids still get what makes multiplayer worth it: someone next to them on the 
 
 We built Infinilearn around all three. Every enemy is a math problem, the teacher dashboard shows real-time progress and mastery, and it runs in the browser.
 
-The dashboard is free.</p>
-          <p class="pr-why"><b>Why this one:</b> A checklist teachers can use on any tool earns attention first, and your dashboard and Chromebook support fit it without a hard sell.</p>
+The dashboard is free.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/infinilearn-3w0t/post-2.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-2.png" download="infinilearn-3w0t-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> A checklist teachers can use on any tool earns attention first, and your dashboard and Chromebook support fit it without a hard sell.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Inside the Classroom</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">AM</div>
+            <div class="fd-id"><div class="name">Adrian Martinez</div><div class="sub">Founder · Infinilearn</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>The math is the sword</h3>
-          <p class="full-post" id="post-text-3">Kids know when a learning game is fake.
+          
+          <h3 class="fd-title">The math is the sword</h3>
+          <div class="fd-body" id="post-text-3">Kids know when a learning game is fake.
 
 You can spot it in the first minute. The game is a game, and the math lives in a box that interrupts it.
 
@@ -472,17 +513,29 @@ In Infinilearn, every enemy is a math problem. Solving grade-level math is how y
 
 There is no version of progress that skips the math, because the math is the progress.
 
-A kid who wants to reach the next zone has to solve real grade-level problems to get there.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your belief that kids detect fake learning games into a specific design rule anyone can see in the game loop.</p>
+A kid who wants to reach the next zone has to solve real grade-level problems to get there.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/infinilearn-3w0t/post-3.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-3.png" download="infinilearn-3w0t-post-3.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your belief that kids detect fake learning games into a specific design rule anyone can see in the game loop.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 54 seconds · Inside the Classroom</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 54 sec</span>
           </div>
-          <h3>What parents get in the report</h3>
-          <p class="full-post" id="post-text-4">If your kid plays a math game, you should be able to see what&#39;s happening in it.
+          
+          <h3 class="fd-title">What parents get in the report</h3>
+          <div class="fd-body" id="post-text-4">If your kid plays a math game, you should be able to see what&#39;s happening in it.
 
 The parent dashboard covers all your children in one place.
 
@@ -496,17 +549,24 @@ There&#39;s an optional Premium plan for families. It&#39;s nine ninety-nine a m
 
 But the report with accuracy, weak topics and streaks is there on the free dashboard.
 
-Your kid plays. You get to see what&#39;s happening.</p>
-          <p class="pr-why"><b>Why this one:</b> Parents are a buyer, and a printable report with named metrics gives them something concrete to picture.</p>
+Your kid plays. You get to see what&#39;s happening.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Parents are a buyer, and a printable report with named metrics gives them something concrete to picture.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 39 seconds · The Builder</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 39 sec</span>
           </div>
-          <h3>It started with Minecraft mods</h3>
-          <p class="full-post" id="post-text-5">I started learning web development when I was ten.
+          
+          <h3 class="fd-title">It started with Minecraft mods</h3>
+          <div class="fd-body" id="post-text-5">I started learning web development when I was ten.
 
 It came through Minecraft mods and servers.
 
@@ -520,20 +580,47 @@ It&#39;s built with Phaser, React and TypeScript.
 
 Every enemy in it is a math problem, and solving it is how you move the story forward.
 
-I started with Minecraft mods. Now I&#39;m making a math RPG.</p>
-          <p class="pr-why"><b>Why this one:</b> Your Minecraft path is a clear origin that sits right next to the game you are building now.</p>
+I started with Minecraft mods. Now I&#39;m making a math RPG.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your Minecraft path is a clear origin that sits right next to the game you are building now.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Safe by Design</h3><p>The guardrails inside the game, for parents and teachers deciding whether a kid can play.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Inside the Classroom</h3><p>What the dashboards and the game loop give teachers and parents, in their own vocabulary.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The Builder</h3><p>Adrian&#39;s own path from Minecraft mods to a math RPG, for people who back or join young founders.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
   <section class="pr-sec" style="padding-top:0">

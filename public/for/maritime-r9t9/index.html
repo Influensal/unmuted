@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Maritime</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Maritime</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Maria would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Maritime is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Under the hood</h3>
-            <p>How a Maritime agent runs: isolation, persistent disk, sleep and wake. For engineers deciding whether to trust it.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Selling agents by the month</h3>
-            <p>Unit economics and per-customer setup for founders who sell an agent to every customer.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Agents that use computers</h3>
-            <p>Desktops, phones and workflows with no API, for teams automating real software in regulated and messy industries.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Maritime</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Selling agents by the month</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">MG</div>
+            <div class="fd-id"><div class="name">Maria Gorskikh</div><div class="sub">Founder · Maritime</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three things to settle before every customer gets an agent</h3>
-          <p class="full-post" id="post-text-1">If you sell an agent to every customer, three decisions will cost you money later. Settle them before customer number fifty.
+          
+          <h3 class="fd-title">Three things to settle before every customer gets an agent</h3>
+          <div class="fd-body" id="post-text-1">If you sell an agent to every customer, three decisions will cost you money later. Settle them before customer number fifty.
 
 1. Who is the agent, in your database? Key it to the customer&#39;s user ID from day one. In Maritime&#39;s SDK you create one agent per customer by their own user ID.
 
@@ -430,17 +445,30 @@
 
 The bill matters too. Hosting starts at $1 per agent per month, and that holds whether the agent is awake or asleep. A customer who messages you twice a week costs the same as one who messages you all day, which makes a monthly price easy to set against it.
 
-Most agent teams find all three out in the same week, after the first customer does something unexpected.</p>
-          <p class="pr-why"><b>Why this one:</b> Gives your buyers a checklist they can use this week, built from the per-customer agents, spend caps and key setup in your product.</p>
+Most agent teams find all three out in the same week, after the first customer does something unexpected.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/maritime-r9t9/post-1.png" alt="Post graphic for Maritime" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-1.png" download="maritime-r9t9-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Gives your buyers a checklist they can use this week, built from the per-customer agents, spend caps and key setup in your product.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">MG</div>
+            <div class="fd-id"><div class="name">Maria Gorskikh</div><div class="sub">Founder · Maritime</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>What happens when an idle agent goes to sleep</h3>
-          <p class="full-post" id="post-text-2">Every agent on Maritime runs in its own Firecracker micro-VM with its own kernel.
+          
+          <h3 class="fd-title">What happens when an idle agent goes to sleep</h3>
+          <div class="fd-body" id="post-text-2">Every agent on Maritime runs in its own Firecracker micro-VM with its own kernel.
 
 Without that, one customer&#39;s agent shares a kernel with another&#39;s, and a restart or redeploy can quietly wipe whatever the agent was working on.
 
@@ -454,17 +482,25 @@ This is what we run instead:
 
 An agent that gets a message on Tuesday and nothing until Friday spends most of the week asleep. When Friday&#39;s message arrives it wakes with its files where it left them.
 
-On 4 September 2026 we counted one server, an AMD EPYC 7502P with 64 threads and 503 GB of memory, hosting 1,107 agents, with 29 awake at that moment.</p>
-          <p class="pr-why"><b>Why this one:</b> Turns your isolation, persistent disk and sleep and wake into a checkable list, ending on a real server count.</p>
+On 4 September 2026 we counted one server, an AMD EPYC 7502P with 64 threads and 503 GB of memory, hosting 1,107 agents, with 29 awake at that moment.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Turns your isolation, persistent disk and sleep and wake into a checkable list, ending on a real server count.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Agents that use computers</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">MG</div>
+            <div class="fd-id"><div class="name">Maria Gorskikh</div><div class="sub">Founder · Maritime</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Where the API ends and the work starts</h3>
-          <p class="full-post" id="post-text-3">A lot of the most valuable work in a company happens in software that has no API.
+          
+          <h3 class="fd-title">Where the API ends and the work starts</h3>
+          <div class="fd-body" id="post-text-3">A lot of the most valuable work in a company happens in software that has no API.
 
 A few places where an agent can do that work:
 
@@ -480,17 +516,29 @@ On Maritime, agents on Linux and Windows desktops can see and click the screen, 
 
 For teams in healthcare, the isolated VMs come with HIPAA and a BAA on request.
 
-If your team&#39;s work lives in a portal nobody has built an API for, that is where an agent with its own computer starts.</p>
-          <p class="pr-why"><b>Why this one:</b> Covers the no-API workflows and regulated buyers in your product facts, a different audience from the infra engineers.</p>
+If your team&#39;s work lives in a portal nobody has built an API for, that is where an agent with its own computer starts.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/maritime-r9t9/post-3.png" alt="Post graphic for Maritime" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-3.png" download="maritime-r9t9-post-3.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Covers the no-API workflows and regulated buyers in your product facts, a different audience from the infra engineers.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 54 seconds · Agents that use computers</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 54 sec</span>
           </div>
-          <h3>A person can take over</h3>
-          <p class="full-post" id="post-text-4">Picture an agent halfway through a form in a payer portal. It gets stuck on one screen.
+          
+          <h3 class="fd-title">A person can take over</h3>
+          <div class="fd-body" id="post-text-4">Picture an agent halfway through a form in a payer portal. It gets stuck on one screen.
 
 In most setups, that&#39;s a dead end. Somebody restarts the whole thing and hopes.
 
@@ -504,17 +552,24 @@ It works on phones too. An Android phone with an app installed as an APK, and an
 
 Agents need a whole computer to do real work, and that&#39;s what we give them.
 
-Give the agent a screen, and you can always step in.</p>
-          <p class="pr-why"><b>Why this one:</b> Shows the screen and human takeover feature in plain spoken language, a product area none of the posts carry.</p>
+Give the agent a screen, and you can always step in.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Shows the screen and human takeover feature in plain spoken language, a product area none of the posts carry.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 45 seconds · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 45 sec</span>
           </div>
-          <h3>A paper about waking up</h3>
-          <p class="full-post" id="post-text-5">In September, Aryaman, Brandon and I published a paper. It&#39;s about one narrow thing: how you schedule persistent micro-VMs for agents using snapshot and restore.
+          
+          <h3 class="fd-title">A paper about waking up</h3>
+          <div class="fd-body" id="post-text-5">In September, Aryaman, Brandon and I published a paper. It&#39;s about one narrow thing: how you schedule persistent micro-VMs for agents using snapshot and restore.
 
 That sounds niche, and it is.
 
@@ -526,20 +581,47 @@ Before Maritime, our team hosted hundreds of agents during research at MIT.
 
 Today, an idle agent on Maritime sleeps, and the next message wakes it in about a second.
 
-The paper is out, and the product is live. Try it.</p>
-          <p class="pr-why"><b>Why this one:</b> Uses your September paper and the MIT hosting experience to explain sleep and wake in a founder-to-camera voice.</p>
+The paper is out, and the product is live. Try it.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Uses your September paper and the MIT hosting experience to explain sleep and wake in a founder-to-camera voice.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Under the hood</h3><p>How a Maritime agent runs: isolation, persistent disk, sleep and wake. For engineers deciding whether to trust it.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Selling agents by the month</h3><p>Unit economics and per-customer setup for founders who sell an agent to every customer.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Agents that use computers</h3><p>Desktops, phones and workflows with no API, for teams automating real software in regulated and messy industries.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 

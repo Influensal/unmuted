@@ -336,6 +336,56 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +411,31 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Jinko</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Jinko</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Kevin would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Jinko is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Under the hood</h3>
-            <p>How Jinko handles booking, changes and refunds, for agent builders who need travel to work after the sale.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Builder&#39;s travel notes</h3>
-            <p>Practical travel knowledge for people putting flights and hotels inside an agent, and what it can earn them.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>Four travel companies</h3>
-            <p>Kevin&#39;s history in travel distribution and what it means for the infrastructure Jinko builds.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Jinko</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">KG</div>
+            <div class="fd-id"><div class="name">Kevin Gauthier</div><div class="sub">Founder · Jinko</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Agents that read fare rules before touching a booking</h3>
-          <p class="full-post" id="post-text-1">A booking agent that can only buy a ticket is half a product. The first time a traveller needs a change, it has nothing to do.
+          
+          <h3 class="fd-title">Agents that read fare rules before touching a booking</h3>
+          <div class="fd-body" id="post-text-1">A booking agent that can only buy a ticket is half a product. The first time a traveller needs a change, it has nothing to do.
 
 We built the manage side of Jinko so the agent can handle what happens after the purchase.
 
@@ -435,17 +450,30 @@ The mechanism:
 
 The quote comes first, so the traveller sees the price of the decision before it is made.
 
-If you are building an agent that sells travel, ask what it does on the day someone&#39;s plans change. That is the day they decide whether to trust it again.</p>
-          <p class="pr-why"><b>Why this one:</b> It shows the part of your product that goes beyond search and booking, using what your manage flow does.</p>
+If you are building an agent that sells travel, ask what it does on the day someone&#39;s plans change. That is the day they decide whether to trust it again.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/jinko-nwzk/post-1.png" alt="Post graphic for Jinko" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-1.png" download="jinko-nwzk-post-1.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It shows the part of your product that goes beyond search and booking, using what your manage flow does.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Builder&#39;s travel notes</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">KG</div>
+            <div class="fd-id"><div class="name">Kevin Gauthier</div><div class="sub">Founder · Jinko</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three travel problems agent builders hit</h3>
-          <p class="full-post" id="post-text-2">If you are adding travel to an AI agent, three things will cost you time this month.
+          
+          <h3 class="fd-title">Three travel problems agent builders hit</h3>
+          <div class="fd-body" id="post-text-2">If you are adding travel to an AI agent, three things will cost you time this month.
 
 1. Getting blocked. Airlines do not like automated browsing. Agents that drive a browser on airline sites can get blocked, including on carriers like United and American Airlines. A direct integration avoids that class of problem.
 
@@ -455,17 +483,30 @@ If you are building an agent that sells travel, ask what it does on the day some
 
 None of this is glamorous. It is where travel inside an agent works or quietly fails.
 
-We work on exactly these at Jinko, with one integration for flights, hotels and car rentals. If you are building an agent and want travel in it, message me.</p>
-          <p class="pr-why"><b>Why this one:</b> It gives agent builders concrete failure modes from your buyer&#39;s pain: blocking, unreadable fares and fragmented booking.</p>
+We work on exactly these at Jinko, with one integration for flights, hotels and car rentals. If you are building an agent and want travel in it, message me.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <figure class="fd-img">
+            <img src="/for/jinko-nwzk/post-2.png" alt="Post graphic for Jinko" width="1080" height="1350" loading="lazy">
+            <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-2.png" download="jinko-nwzk-post-2.png">download image ↓</a>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It gives agent builders concrete failure modes from your buyer&#39;s pain: blocking, unreadable fares and fragmented booking.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · Builder&#39;s travel notes</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">KG</div>
+            <div class="fd-id"><div class="name">Kevin Gauthier</div><div class="sub">Founder · Jinko</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Travel as a revenue line for your agent</h3>
-          <p class="full-post" id="post-text-3">Most agent builders think of travel as a feature. It can also be a line on the revenue sheet.
+          
+          <h3 class="fd-title">Travel as a revenue line for your agent</h3>
+          <div class="fd-body" id="post-text-3">Most agent builders think of travel as a feature. It can also be a line on the revenue sheet.
 
 With Jinko, an agent that books flights, hotels or car rentals earns commissions on those bookings. There is a self-serve commission option too, and pay-as-you-go pricing with no deposit, so adding travel does not start with a cheque.
 
@@ -475,17 +516,24 @@ The demand is there. The Launch YC post for Jinko says 50% of transaction volume
 
 The integration is one piece of work. We support MCP, MCP Apps, APIs and CLI, so it fits how your agent is already built.
 
-If you are shipping an agent and travel is on the list, it is worth pricing it as revenue from day one.</p>
-          <p class="pr-why"><b>Why this one:</b> It speaks to the builder&#39;s commercial question using your commission model, pricing and protocol support.</p>
+If you are shipping an agent and travel is on the list, it is worth pricing it as revenue from day one.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It speaks to the builder&#39;s commercial question using your commission model, pricing and protocol support.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 47 seconds · Four travel companies</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 47 sec</span>
           </div>
-          <h3>Zero to $70M at Hopper Europe</h3>
-          <p class="full-post" id="post-text-4">I&#39;ve built in travel four times now.
+          
+          <h3 class="fd-title">Zero to $70M at Hopper Europe</h3>
+          <div class="fd-body" id="post-text-4">I&#39;ve built in travel four times now.
 
 The first one that really took off was Mowgli. A Gen Z flight app. It got to 450,000 users in six months, with zero marketing spend.
 
@@ -495,17 +543,24 @@ So I&#39;ve sold flights to consumers, and I&#39;ve opened a market from scratch
 
 That&#39;s the background I bring to Jinko. One integration, and an agent can search, book and manage flights, hotels and car rentals.
 
-I&#39;ve spent my career close to how travel gets sold. Now I get to build the layer agents sell it through.</p>
-          <p class="pr-why"><b>Why this one:</b> It turns your Mowgli and Hopper history into the reason you understand travel distribution, which a fresh AI team cannot claim.</p>
+I&#39;ve spent my career close to how travel gets sold. Now I get to build the layer agents sell it through.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It turns your Mowgli and Hopper history into the reason you understand travel distribution, which a fresh AI team cannot claim.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 50 seconds · Under the hood</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 50 sec</span>
           </div>
-          <h3>One checkout, one booking reference</h3>
-          <p class="full-post" id="post-text-5">Picture an agent booking a trip for two people.
+          
+          <h3 class="fd-title">One checkout, one booking reference</h3>
+          <div class="fd-body" id="post-text-5">Picture an agent booking a trip for two people.
 
 It needs both travellers&#39; details. It needs seats. It needs payment.
 
@@ -519,20 +574,47 @@ That sounds small. But it means the agent can tell the traveller exactly what th
 
 And the same integration covers flights, hotels and car rentals, so the agent isn&#39;t learning a new way to buy for each one.
 
-That&#39;s the boring part of travel. It&#39;s also the part that has to be right.</p>
-          <p class="pr-why"><b>Why this one:</b> It explains your checkout in plain terms for a builder who wants to know what comes back after a booking.</p>
+That&#39;s the boring part of travel. It&#39;s also the part that has to be right.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> It explains your checkout in plain terms for a builder who wants to know what comes back after a booking.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Under the hood</h3><p>How Jinko handles booking, changes and refunds, for agent builders who need travel to work after the sale.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Builder&#39;s travel notes</h3><p>Practical travel knowledge for people putting flights and hotels inside an agent, and what it can earn them.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>Four travel companies</h3><p>Kevin&#39;s history in travel distribution and what it means for the infrastructure Jinko builds.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 
