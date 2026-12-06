@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #151517; --ph-fg: #ffffff; --ph-accent: #03d3d7; --ph-font: "Space Grotesk", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/deepmark-32td/deepmark-32td-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">What the mark carries and where it lives</h3>
+          
           <div class="fd-body" id="post-text-1">The agent&#39;s identity is inside the audio itself. It never sits in a header or a metadata field.
 
 Metadata is the first thing to go when a call crosses a codec, gets transcoded or is recorded on a second device. An ID stored beside the sound is gone before the receiver can check it.
@@ -453,9 +474,13 @@ No watermark is impossible to remove. The aim is to make removal difficult while
 If you build voice agents, send us a sample of your own audio and we will show you the mark on it.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/deepmark-32td/post-1.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-1.png" download="deepmark-32td-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/deepmark-32td/post-1.pdf" download="deepmark-32td-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -473,6 +498,7 @@ If you build voice agents, send us a sample of your own audio and we will show y
           </div>
           
           <h3 class="fd-title">Three checks for a bank voice line</h3>
+          
           <div class="fd-body" id="post-text-2">AI voice can be cloned from a few seconds of audio, and the same technology banks use to answer customers can be used to impersonate those banks.
 
 If you run a contact center or fraud team, three things are worth checking this week:
@@ -488,9 +514,13 @@ These are the questions we built DeepMark around. The mark carries an authorized
 For fraud alerts and account servicing, that is the difference between a voice that sounds right and a voice you can verify.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/deepmark-32td/post-2.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-2.png" download="deepmark-32td-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/deepmark-32td/post-2.pdf" download="deepmark-32td-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -508,6 +538,7 @@ For fraud alerts and account servicing, that is the difference between a voice t
           </div>
           
           <h3 class="fd-title">Article 50 and who carries the obligation</h3>
+          
           <div class="fd-body" id="post-text-3">EU AI Act Article 50 requires AI-generated media to be marked in a machine-readable way, and the obligation sits with the provider of the generative system.
 
 A provider cannot meet that with a policy page or a footer line. The mark has to be in the audio, image or video, readable by software, and it has to be there when the content is generated.
@@ -519,9 +550,13 @@ What we can say about the layer is specific. It embeds at generation time across
 If you are a generative AI provider working out what Article 50 means for your pipeline, the first question is where in the pipeline the mark gets written. Start there.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/deepmark-32td/post-3.png" alt="Post graphic for DeepMark" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/deepmark-32td/post-3.png" download="deepmark-32td-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/deepmark-32td/post-3.pdf" download="deepmark-32td-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -538,7 +573,10 @@ If you are a generative AI provider working out what Article 50 means for your p
           </div>
           
           <h3 class="fd-title">Told the field was saturated</h3>
-          <div class="fd-body" id="post-text-4">Our mentor has a PhD in digital watermarking. He told us the field was saturated.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>DeepMark</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Our mentor has a PhD in digital watermarking. He told us the field was saturated.
 
 We were too stubborn to listen.
 
@@ -551,7 +589,9 @@ And I&#39;m still writing my PhD while I run DeepMark.
 So when someone tells you a field is done, ask what they&#39;re actually looking at.
 
 Sometimes it&#39;s the old way of doing it.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It tells your research story, from the saturated-field advice to the citations, in your own stubborn voice.</p>
@@ -567,7 +607,10 @@ Sometimes it&#39;s the old way of doing it.</div>
           </div>
           
           <h3 class="fd-title">Nothing leaves your perimeter</h3>
-          <div class="fd-body" id="post-text-5">If you run a hospital system or an insurer, you can&#39;t send your call audio to a stranger.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>DeepMark</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">If you run a hospital system or an insurer, you can&#39;t send your call audio to a stranger.
 
 So we don&#39;t ask you to.
 
@@ -580,7 +623,9 @@ The check takes a few seconds of audio and gives you pass or fail.
 It answers one question: who is authorized to speak.
 
 And your data never has to go anywhere to get that answer.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It speaks to healthcare and insurance buyers with your perimeter-deployment and audit facts.</p>
@@ -595,6 +640,7 @@ And your data never has to go anywhere to get that answer.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -717,5 +763,6 @@ And your data never has to go anywhere to get that answer.</div>
     <span class="mono-label">made for Slavko by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

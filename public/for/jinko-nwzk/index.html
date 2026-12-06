@@ -17,6 +17,7 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +377,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +442,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/jinko-nwzk/jinko-nwzk-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +454,7 @@
           </div>
           
           <h3 class="fd-title">Agents that read fare rules before touching a booking</h3>
+          
           <div class="fd-body" id="post-text-1">A booking agent that can only buy a ticket is half a product. The first time a traveller needs a change, it has nothing to do.
 
 We built the manage side of Jinko so the agent can handle what happens after the purchase.
@@ -453,9 +473,13 @@ The quote comes first, so the traveller sees the price of the decision before it
 If you are building an agent that sells travel, ask what it does on the day someone&#39;s plans change. That is the day they decide whether to trust it again.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/jinko-nwzk/post-1.png" alt="Post graphic for Jinko" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-1.png" download="jinko-nwzk-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-1.pdf" download="jinko-nwzk-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -473,6 +497,7 @@ If you are building an agent that sells travel, ask what it does on the day some
           </div>
           
           <h3 class="fd-title">Three travel problems agent builders hit</h3>
+          
           <div class="fd-body" id="post-text-2">If you are adding travel to an AI agent, three things will cost you time this month.
 
 1. Getting blocked. Airlines do not like automated browsing. Agents that drive a browser on airline sites can get blocked, including on carriers like United and American Airlines. A direct integration avoids that class of problem.
@@ -486,9 +511,13 @@ None of this is glamorous. It is where travel inside an agent works or quietly f
 We work on exactly these at Jinko, with one integration for flights, hotels and car rentals. If you are building an agent and want travel in it, message me.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/jinko-nwzk/post-2.png" alt="Post graphic for Jinko" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-2.png" download="jinko-nwzk-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/jinko-nwzk/post-2.pdf" download="jinko-nwzk-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -506,6 +535,7 @@ We work on exactly these at Jinko, with one integration for flights, hotels and 
           </div>
           
           <h3 class="fd-title">Travel as a revenue line for your agent</h3>
+          
           <div class="fd-body" id="post-text-3">Most agent builders think of travel as a feature. It can also be a line on the revenue sheet.
 
 With Jinko, an agent that books flights, hotels or car rentals earns commissions on those bookings. There is a self-serve commission option too, and pay-as-you-go pricing with no deposit, so adding travel does not start with a cheque.
@@ -518,6 +548,7 @@ The integration is one piece of work. We support MCP, MCP Apps, APIs and CLI, so
 
 If you are shipping an agent and travel is on the list, it is worth pricing it as revenue from day one.</div>
           <button type="button" class="fd-more">…see more</button>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It speaks to the builder&#39;s commercial question using your commission model, pricing and protocol support.</p>
@@ -533,6 +564,7 @@ If you are shipping an agent and travel is on the list, it is worth pricing it a
           </div>
           
           <h3 class="fd-title">Zero to $70M at Hopper Europe</h3>
+          
           <div class="fd-body" id="post-text-4">I&#39;ve built in travel four times now.
 
 The first one that really took off was Mowgli. A Gen Z flight app. It got to 450,000 users in six months, with zero marketing spend.
@@ -545,6 +577,7 @@ That&#39;s the background I bring to Jinko. One integration, and an agent can se
 
 I&#39;ve spent my career close to how travel gets sold. Now I get to build the layer agents sell it through.</div>
           <button type="button" class="fd-more">…see more</button>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns your Mowgli and Hopper history into the reason you understand travel distribution, which a fresh AI team cannot claim.</p>
@@ -560,6 +593,7 @@ I&#39;ve spent my career close to how travel gets sold. Now I get to build the l
           </div>
           
           <h3 class="fd-title">One checkout, one booking reference</h3>
+          
           <div class="fd-body" id="post-text-5">Picture an agent booking a trip for two people.
 
 It needs both travellers&#39; details. It needs seats. It needs payment.
@@ -577,6 +611,7 @@ And the same integration covers flights, hotels and car rentals, so the agent is
 That&#39;s the boring part of travel. It&#39;s also the part that has to be right.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It explains your checkout in plain terms for a builder who wants to know what comes back after a booking.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
@@ -590,6 +625,7 @@ That&#39;s the boring part of travel. It&#39;s also the part that has to be righ
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -712,5 +748,6 @@ That&#39;s the boring part of travel. It&#39;s also the part that has to be righ
     <span class="mono-label">made for Kevin by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

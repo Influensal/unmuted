@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fdfdfd; --ph-fg: #0c0d10; --ph-accent: #0e6fcc; --ph-font: "Inter Tight", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/rote-gmly/rote-gmly-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Nothing goes out until you tap approve</h3>
+          
           <div class="fd-body" id="post-text-1">Rote drafts the rebuttal. The shop sends it.
 
 An agent that writes to insurers under your name without you seeing it is a liability. A wrong line in a supplement is still your shop&#39;s line.
@@ -454,9 +475,13 @@ The arguments rest on three things only: the carrier&#39;s own estimating guide,
 If you run a collision shop, you can see every word before the insurer does.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/rote-gmly/post-1.png" alt="Post graphic for Rote" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/rote-gmly/post-1.png" download="rote-gmly-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/rote-gmly/post-1.pdf" download="rote-gmly-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -474,6 +499,7 @@ If you run a collision shop, you can see every word before the insurer does.</di
           </div>
           
           <h3 class="fd-title">3 things to check on every estimate response</h3>
+          
           <div class="fd-body" id="post-text-2">Three things to check the next time a carrier sends back your estimate.
 
 1. Which lines were cut, and what reason was given. A line marked &#34;Included in refinish&#34; and a line marked &#34;Not warranted&#34; are different arguments. Treat them separately.
@@ -487,9 +513,13 @@ Most shops know the cut is wrong. What costs them is the time it takes to prove 
 That gap between knowing and documenting is what we built Rote to close.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/rote-gmly/post-2.png" alt="Post graphic for Rote" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/rote-gmly/post-2.png" download="rote-gmly-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/rote-gmly/post-2.pdf" download="rote-gmly-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -507,6 +537,7 @@ That gap between knowing and documenting is what we built Rote to close.</div>
           </div>
           
           <h3 class="fd-title">The $540 you never chase</h3>
+          
           <div class="fd-body" id="post-text-3">A $540 cut on one repair order is easy to let go.
 
 A disputed claim costs a shop about two hours of skilled labor. A tech on a dispute is a tech not on a car. So the shop does the sensible thing and absorbs it.
@@ -524,6 +555,7 @@ YC puts it as shops losing millions a year because they lack the resources to ne
 The two hours are what Rote takes off the shop.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns the economics from your own ROI example into a case an owner can run against their own repair orders.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
@@ -538,7 +570,10 @@ The two hours are what Rote takes off the shop.</div>
           </div>
           
           <h3 class="fd-title">Thirty seconds to start</h3>
-          <div class="fd-body" id="post-text-4">If you run a body shop, you already have the hard part sitting in your inbox.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Rote</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">If you run a body shop, you already have the hard part sitting in your inbox.
 
 It&#39;s the carrier&#39;s estimate response. The PDF. The one with the cuts.
 
@@ -553,7 +588,9 @@ You read it. You tap approve. It goes out under your shop&#39;s name.
 After that, the supplement gets reconciled against your repair order, and you get a one-line summary.
 
 So the work you used to skip because you didn&#39;t have two hours, you don&#39;t have to do anymore.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows how little a shop has to do to start, using the intake and reconciliation steps of your product.</p>
@@ -569,7 +606,10 @@ So the work you used to skip because you didn&#39;t have two hours, you don&#39;
           </div>
           
           <h3 class="fd-title">When the carrier won&#39;t move</h3>
-          <div class="fd-body" id="post-text-5">Sometimes the insurer just doesn&#39;t budge.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Rote</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Sometimes the insurer just doesn&#39;t budge.
 
 You send the rebuttal. They come back with the same number. Then you&#39;re wondering whether anyone&#39;s even reading it.
 
@@ -584,7 +624,9 @@ If the carrier still won&#39;t move, you&#39;ve got something to hand your appra
 We&#39;re not public adjusters, and we&#39;re not your lawyer. We&#39;re software.
 
 But the file is yours, and it shows the shop did the work.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It covers the escalation path and record keeping in your product, which no one else in the category is likely to talk about.</p>
@@ -599,6 +641,7 @@ But the file is yours, and it shows the shop did the work.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -721,5 +764,6 @@ But the file is yours, and it shows the shop did the work.</div>
     <span class="mono-label">made for Aditya by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fbf7f2; --ph-fg: #073f2f; --ph-accent: #b85a32; --ph-font: "Bree Serif", Georgia, "Times New Roman", serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/infinilearn-3w0t/infinilearn-3w0t-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">No open chat, ever</h3>
+          
           <div class="fd-body" id="post-text-1">Multiplayer in our math RPG has no chat box. Kids talk to each other through preset quick-chat lines, and that is the only way they can talk.
 
 Without that, any game with co-op and PvP turns into a moderation problem for the teacher who put it on a classroom Chromebook.
@@ -452,9 +473,13 @@ A parent or teacher can check every line of that by logging in and playing for t
 The kids still get what makes multiplayer worth it: someone next to them on the same quest.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/infinilearn-3w0t/post-1.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-1.png" download="infinilearn-3w0t-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-1.pdf" download="infinilearn-3w0t-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -472,6 +497,7 @@ The kids still get what makes multiplayer worth it: someone next to them on the 
           </div>
           
           <h3 class="fd-title">3 things to check in any math game</h3>
+          
           <div class="fd-body" id="post-text-2">If you are a teacher choosing a math game for your class, check these three things before you assign it.
 
 1. Is the math the mechanic, or a popup? In a lot of games the kid answers a question, then goes back to the real game. If the math is a toll booth, students learn to click through it. The math should be how they attack, craft and open the next area.
@@ -485,9 +511,13 @@ We built Infinilearn around all three. Every enemy is a math problem, the teache
 The dashboard is free.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/infinilearn-3w0t/post-2.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-2.png" download="infinilearn-3w0t-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-2.pdf" download="infinilearn-3w0t-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -505,6 +535,7 @@ The dashboard is free.</div>
           </div>
           
           <h3 class="fd-title">The math is the sword</h3>
+          
           <div class="fd-body" id="post-text-3">Kids know when a learning game is fake.
 
 You can spot it in the first minute. The game is a game, and the math lives in a box that interrupts it.
@@ -516,9 +547,13 @@ There is no version of progress that skips the math, because the math is the pro
 A kid who wants to reach the next zone has to solve real grade-level problems to get there.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/infinilearn-3w0t/post-3.png" alt="Post graphic for Infinilearn" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-3.png" download="infinilearn-3w0t-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/infinilearn-3w0t/post-3.pdf" download="infinilearn-3w0t-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -535,7 +570,10 @@ A kid who wants to reach the next zone has to solve real grade-level problems to
           </div>
           
           <h3 class="fd-title">What parents get in the report</h3>
-          <div class="fd-body" id="post-text-4">If your kid plays a math game, you should be able to see what&#39;s happening in it.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Infinilearn</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">If your kid plays a math game, you should be able to see what&#39;s happening in it.
 
 The parent dashboard covers all your children in one place.
 
@@ -550,7 +588,9 @@ There&#39;s an optional Premium plan for families. It&#39;s nine ninety-nine a m
 But the report with accuracy, weak topics and streaks is there on the free dashboard.
 
 Your kid plays. You get to see what&#39;s happening.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Parents are a buyer, and a printable report with named metrics gives them something concrete to picture.</p>
@@ -566,7 +606,10 @@ Your kid plays. You get to see what&#39;s happening.</div>
           </div>
           
           <h3 class="fd-title">It started with Minecraft mods</h3>
-          <div class="fd-body" id="post-text-5">I started learning web development when I was ten.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Infinilearn</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I started learning web development when I was ten.
 
 It came through Minecraft mods and servers.
 
@@ -581,7 +624,9 @@ It&#39;s built with Phaser, React and TypeScript.
 Every enemy in it is a math problem, and solving it is how you move the story forward.
 
 I started with Minecraft mods. Now I&#39;m making a math RPG.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Your Minecraft path is a clear origin that sits right next to the game you are building now.</p>
@@ -596,6 +641,7 @@ I started with Minecraft mods. Now I&#39;m making a math RPG.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -728,5 +774,6 @@ I started with Minecraft mods. Now I&#39;m making a math RPG.</div>
     <span class="mono-label">made for Adrian by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

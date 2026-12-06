@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #0b0b0b; --ph-fg: #f1f0ed; --ph-accent: #f1f0ed; --ph-font: "JetBrains Mono", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/nuum-robotics-8sfn/nuum-robotics-8sfn-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">One segment at a time</h3>
+          
           <div class="fd-body" id="post-text-1">Our robot is driven one segment at a time.
 
 You pick a segment, hold a bend arrow, and that segment curves. Segment 1 is the base. Then you move to the next one and steer again.
@@ -453,9 +474,13 @@ The result is a robot shaped step by step to follow the path through the machine
 If you maintain turbomachinery and want to see it move, write to founders@nuumrobotics.com.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/nuum-robotics-8sfn/post-1.png" alt="Post graphic for Nuum Robotics" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/nuum-robotics-8sfn/post-1.png" download="nuum-robotics-8sfn-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/nuum-robotics-8sfn/post-1.pdf" download="nuum-robotics-8sfn-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -473,6 +498,7 @@ If you maintain turbomachinery and want to see it move, write to founders@nuumro
           </div>
           
           <h3 class="fd-title">Three questions for any inspection tool</h3>
+          
           <div class="fd-body" id="post-text-2">If part of your machine can only be checked by taking it apart, ask these three things of any inspection tool.
 
 1. Can it get there at all?
@@ -489,9 +515,13 @@ Our robots bend segment by segment under operator control so they can be driven 
 Whichever tool you pick, ask all three before you buy.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/nuum-robotics-8sfn/post-2.png" alt="Post graphic for Nuum Robotics" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/nuum-robotics-8sfn/post-2.png" download="nuum-robotics-8sfn-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/nuum-robotics-8sfn/post-2.pdf" download="nuum-robotics-8sfn-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -509,6 +539,7 @@ Whichever tool you pick, ask all three before you buy.</div>
           </div>
           
           <h3 class="fd-title">Physics, ML, investing, then hardware</h3>
+          
           <div class="fd-body" id="post-text-3">I finished my degree at Dalhousie in 2026, in theoretical and mathematical physics.
 
 The order after that was short.
@@ -524,6 +555,7 @@ There are two of us. We&#39;re building snake-like robots for places humans and 
 If you work on turbomachinery, I&#39;d like to hear what you can&#39;t reach today: founders@nuumrobotics.com.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It tells your real sequence of roles in order, which gives investors and hires a clear picture of who is building this.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
@@ -538,7 +570,10 @@ If you work on turbomachinery, I&#39;d like to hear what you can&#39;t reach tod
           </div>
           
           <h3 class="fd-title">Why rigid doesn&#39;t work in there</h3>
-          <div class="fd-body" id="post-text-4">A rigid robot arm has a problem inside a machine.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Nuum Robotics</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">A rigid robot arm has a problem inside a machine.
 
 It goes straight. That&#39;s what rigid means.
 
@@ -553,7 +588,9 @@ The operator is in control the whole way, with a person deciding every bend.
 We&#39;re building it first for turbomachinery inspection, because that&#39;s where a lot of the hard-to-reach space is.
 
 I&#39;m Isaac, and this is Nuum. We build robots for the parts of the machine nobody can get to.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the contrast between rigid arms and a flexible body in a way anyone can picture, which is the core of your pitch.</p>
@@ -569,7 +606,10 @@ I&#39;m Isaac, and this is Nuum. We build robots for the parts of the machine no
           </div>
           
           <h3 class="fd-title">Two founders, one hard problem</h3>
-          <div class="fd-body" id="post-text-5">There are two of us at Nuum.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Nuum Robotics</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">There are two of us at Nuum.
 
 Mark and me. That&#39;s the whole company right now.
 
@@ -584,7 +624,9 @@ What we&#39;re building is a snake-like robot that bends segment by segment and 
 Two people, one hard problem.
 
 If you work on machines with places you can&#39;t reach, send us a note. founders at nuumrobotics dot com.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It introduces the two-person team and how Mark&#39;s research connects to the product, which gives viewers a reason to trust the pairing.</p>
@@ -599,6 +641,7 @@ If you work on machines with places you can&#39;t reach, send us a note. founder
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -721,5 +764,6 @@ If you work on machines with places you can&#39;t reach, send us a note. founder
     <span class="mono-label">made for Isaac by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

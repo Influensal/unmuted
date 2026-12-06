@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=archivo:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fdf6e1; --ph-fg: #191916; --ph-accent: #f5c84b; --ph-font: "archivo", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/kiwi-7qjr/kiwi-7qjr-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">The run that stops</h3>
+          
           <div class="fd-body" id="post-text-1">When a data source is out of date, a Kiwi run stops.
 
 It tells you the source hasn&#39;t synced recently enough.
@@ -462,9 +483,13 @@ So when an agent gets something wrong, you can see why.
 An agent that can&#39;t show its SQL is a trust problem.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kiwi-7qjr/post-1.png" alt="Post graphic for Kiwi" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-1.png" download="kiwi-7qjr-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-1.pdf" download="kiwi-7qjr-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -482,6 +507,7 @@ An agent that can&#39;t show its SQL is a trust problem.</div>
           </div>
           
           <h3 class="fd-title">3 checks before you trust an agent&#39;s output</h3>
+          
           <div class="fd-body" id="post-text-2">If you lead post-sales and use agents, run these 3 checks this week.
 
 1. Ask where the data came from.
@@ -505,9 +531,13 @@ So check the inputs first.
 You&#39;ll spend far fewer hours fixing the outputs.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kiwi-7qjr/post-2.png" alt="Post graphic for Kiwi" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-2.png" download="kiwi-7qjr-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-2.pdf" download="kiwi-7qjr-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -525,6 +555,7 @@ You&#39;ll spend far fewer hours fixing the outputs.</div>
           </div>
           
           <h3 class="fd-title">The 20-hour week</h3>
+          
           <div class="fd-body" id="post-text-3">I led a post-sales team at a startup.
 
 One week, I spent 20 hours reviewing and fixing the work our GTM agents had done.
@@ -548,9 +579,13 @@ And they lack the data infrastructure underneath.
 So my co-founder Bill and I are building the platform we wish we had, and could not find on the market.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kiwi-7qjr/post-3.png" alt="Post graphic for Kiwi" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-3.png" download="kiwi-7qjr-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kiwi-7qjr/post-3.pdf" download="kiwi-7qjr-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -567,7 +602,10 @@ So my co-founder Bill and I are building the platform we wish we had, and could 
           </div>
           
           <h3 class="fd-title">Describe it, then review it</h3>
-          <div class="fd-body" id="post-text-4">Most teams never build agents because they&#39;d need a data engineer first.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Kiwi</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Most teams never build agents because they&#39;d need a data engineer first.
 
 So we skipped that step.
 
@@ -590,7 +628,9 @@ And every data step shows the SQL it ran and a snapshot of the data.
 So you can check the work.
 
 You describe the job, you review the draft, and you ship it.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It makes the plain-language builder concrete with the Granola-to-Linear workflow.</p>
@@ -606,7 +646,10 @@ You describe the job, you review the draft, and you ship it.</div>
           </div>
           
           <h3 class="fd-title">Every decline makes it better</h3>
-          <div class="fd-body" id="post-text-5">When an agent asks a person to approve something, that answer matters.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Kiwi</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">When an agent asks a person to approve something, that answer matters.
 
 In Kiwi, the approval can go to a teammate in Slack.
 
@@ -627,7 +670,9 @@ We run it against data from past runs.
 You see what would have happened before anyone is affected.
 
 That&#39;s how you stop spending your week fixing agent output.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows how human review becomes a loop that improves agents, which matches the 20-hour problem you started from.</p>
@@ -642,6 +687,7 @@ That&#39;s how you stop spending your week fixing agent output.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -764,5 +810,6 @@ That&#39;s how you stop spending your week fixing agent output.</div>
     <span class="mono-label">made for Melanie by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

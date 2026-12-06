@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arial:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #000000; --ph-fg: #f4f4f2; --ph-accent: #f4f4f2; --ph-font: "Arial", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/ratlog-akql/ratlog-akql-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">An engine that spins to build pressure</h3>
+          
           <div class="fd-body" id="post-text-1">Our engine builds pressure by rotating the whole engine. There is no turbopump.
 
 A turbopump is complex, hard to scale and a leading cause of rocket failures. Remove it and you remove a large share of what can go wrong, and a large share of what has to be made.
@@ -452,6 +473,7 @@ Fewer parts means faster production, and faster production is what gets a heavy-
 We are aiming for a first launch in 2030.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives engineers and investors the one mechanism that separates your engine from every rival, using your own points on turbopumps and bearings.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
@@ -467,6 +489,7 @@ We are aiming for a first launch in 2030.</div>
           </div>
           
           <h3 class="fd-title">Three questions before you accept a launch slot</h3>
+          
           <div class="fd-body" id="post-text-2">If you operate satellites, a launch contract sets your calendar for years. Three questions are worth asking before you sign one.
 
 1. What does the launch force you to build around?
@@ -481,9 +504,13 @@ At up to $15,000 per kilogram, every kilogram you shave off the spacecraft shows
 We sell launch capacity on shared reusable heavy-lift rockets, by the kilogram, shaped around each customer&#39;s mission. If you are building a constellation, a transfer vehicle or a station, send me your payload mass and orbit.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/ratlog-akql/post-2.png" alt="Post graphic for RATLOG" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/ratlog-akql/post-2.png" download="ratlog-akql-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/ratlog-akql/post-2.pdf" download="ratlog-akql-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -501,6 +528,7 @@ We sell launch capacity on shared reusable heavy-lift rockets, by the kilogram, 
           </div>
           
           <h3 class="fd-title">A bus to space</h3>
+          
           <div class="fd-body" id="post-text-3">Orbital data centers, space stations and transfer vehicles have something in common: they are heavy, and they are not built once.
 
 A project like that needs a lot of mass in orbit over time, which means many rides. Buying a whole rocket for each batch is out of reach for most teams, and waiting for a slot that fits is its own cost.
@@ -514,9 +542,13 @@ Long waits and rising prices end many space businesses before they ever fly. A s
 The rocket targets Falcon 9 specifications, with a first launch aimed at 2030.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/ratlog-akql/post-3.png" alt="Post graphic for RATLOG" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/ratlog-akql/post-3.png" download="ratlog-akql-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/ratlog-akql/post-3.pdf" download="ratlog-akql-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -533,7 +565,10 @@ The rocket targets Falcon 9 specifications, with a first launch aimed at 2030.</
           </div>
           
           <h3 class="fd-title">How the team met</h3>
-          <div class="fd-body" id="post-text-4">Paul and I got to know each other through a shared interest in rotating detonation engines. For cruise missiles, actually.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>RATLOG</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Paul and I got to know each other through a shared interest in rotating detonation engines. For cruise missiles, actually.
 
 So we started a club.
 
@@ -550,7 +585,9 @@ That&#39;s RATLOG. Four people from Dresden building a reusable heavy-lift rocke
 Our first engine came out of an eight square meter basement. Four months from zero to hot fire, on about thirty thousand dollars.
 
 Always try to build something awesome. Right now it is rockets.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It tells the origin as it happened, from the club to the basement, and ends on your own line about building something awesome.</p>
@@ -566,7 +603,10 @@ Always try to build something awesome. Right now it is rockets.</div>
           </div>
           
           <h3 class="fd-title">You can&#39;t catch SpaceX on time</h3>
-          <div class="fd-body" id="post-text-5">Every launch company wants to catch SpaceX.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>RATLOG</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Every launch company wants to catch SpaceX.
 
 They have about twenty years of head start.
 
@@ -581,7 +621,9 @@ Our engine doesn&#39;t have one. It spins to build its pressure, and we develope
 It&#39;s a heavy-lift rocket, reusable, built for up to twenty tonnes.
 
 We are the only company who really does something completely different.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns your SpaceX-head-start line into a short argument for why a different engine is the only route that makes sense.</p>
@@ -596,6 +638,7 @@ We are the only company who really does something completely different.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -718,5 +761,6 @@ We are the only company who really does something completely different.</div>
     <span class="mono-label">made for Charlie by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

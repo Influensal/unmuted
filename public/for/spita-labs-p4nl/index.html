@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=-apple-system:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #08090a; --ph-fg: #f5f5f7; --ph-accent: #f5f5f7; --ph-font: "-apple-system", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/spita-labs-p4nl/spita-labs-p4nl-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">A pin is a setting</h3>
+          
           <div class="fd-body" id="post-text-1">On SPARC, whether a pin carries power or data is a software setting.
 
 On a normal build that decision is made in copper. Change your mind and you wait for a new board.
@@ -453,9 +474,13 @@ The prototype loop stops being a board order. The production board happens once,
 SPARC is available starting January 1, 2027. Join the waitlist and we&#39;ll send pricing and next steps.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spita-labs-p4nl/post-1.png" alt="Post graphic for SPITA Labs" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-1.png" download="spita-labs-p4nl-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-1.pdf" download="spita-labs-p4nl-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -473,6 +498,7 @@ SPARC is available starting January 1, 2027. Join the waitlist and we&#39;ll sen
           </div>
           
           <h3 class="fd-title">Three questions before the next board spin</h3>
+          
           <div class="fd-body" id="post-text-2">Robots are wired together by hand, with cables and custom PCBs. So every design change turns into a wait for a new board.
 
 Three things to check before you order the next revision:
@@ -488,9 +514,13 @@ This is the loop we are building SPARC to shorten: prototype on the backplane, e
 Hardware should adapt as ideas evolve.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spita-labs-p4nl/post-2.png" alt="Post graphic for SPITA Labs" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-2.png" download="spita-labs-p4nl-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-2.pdf" download="spita-labs-p4nl-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -508,6 +538,7 @@ Hardware should adapt as ideas evolve.</div>
           </div>
           
           <h3 class="fd-title">Why robotics first</h3>
+          
           <div class="fd-body" id="post-text-3">A server rack is full of cables. A robot is too.
 
 SPARC starts with robotics teams because they can test a new design without spinning a board. The end goal is the data center, where the same approach would replace cable-heavy backplanes.
@@ -521,9 +552,13 @@ I spent time designing hardware at Etched AI on AI inference infrastructure, at 
 SPARC is available starting January 1, 2027, through a waitlist.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spita-labs-p4nl/post-3.png" alt="Post graphic for SPITA Labs" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-3.png" download="spita-labs-p4nl-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spita-labs-p4nl/post-3.pdf" download="spita-labs-p4nl-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -540,7 +575,10 @@ SPARC is available starting January 1, 2027, through a waitlist.</div>
           </div>
           
           <h3 class="fd-title">What H1 routes</h3>
-          <div class="fd-body" id="post-text-4">Let me tell you what&#39;s on the first routing module.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>SPITA Labs</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Let me tell you what&#39;s on the first routing module.
 
 It&#39;s called H1. It&#39;s an FPGA routing module, and it ships with SPARC on January 1.
 
@@ -555,7 +593,9 @@ H3 is a routing ASIC, and it&#39;s in development.
 So the pins on your backplane stop being a decision you make once in copper.
 
 They&#39;re something you can change in software.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives hardware people the exact H1 numbers and the H2 and H3 roadmap, with the bench-testing caveat stated honestly.</p>
@@ -571,7 +611,10 @@ They&#39;re something you can change in software.</div>
           </div>
           
           <h3 class="fd-title">Bring a chip we don&#39;t carry</h3>
-          <div class="fd-body" id="post-text-5">What if the chip you need isn&#39;t on the backplane yet?
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>SPITA Labs</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">What if the chip you need isn&#39;t on the backplane yet?
 
 Four cards are in stock right now, and they ship with the first systems. An MCU card. A Teensy card. An IMU card. And a BME environmental sensor card.
 
@@ -584,7 +627,9 @@ Or you can build your own. The cards are compatible, so you&#39;re not locked in
 Then you drop it in, set the pins in software, and you&#39;re testing. No new board to wait for.
 
 SPARC is available starting January 1. Join the waitlist and we&#39;ll send you pricing and next steps.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the card ecosystem and the offer to design cards for chips you don&#39;t carry yet, which answers the first question a robotics team will ask.</p>
@@ -599,6 +644,7 @@ SPARC is available starting January 1. Join the waitlist and we&#39;ll send you 
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -721,5 +767,6 @@ SPARC is available starting January 1. Join the waitlist and we&#39;ll send you 
     <span class="mono-label">made for Robin by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

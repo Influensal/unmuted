@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fcfbf8; --ph-fg: #222222; --ph-accent: #b08d42; --ph-font: "Inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/gatherhq-66jq/gatherhq-66jq-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Every simulated answer carries a confidence level</h3>
+          
           <div class="fd-body" id="post-text-1">Every answer from a Gather simulation comes with its supporting evidence and a confidence level.
 
 Without that, a simulated buyer is a confident voice with nothing behind it, and a team ends up testing pricing against a guess.
@@ -453,9 +474,13 @@ Messaging, pricing and market shifts can all be tested this way. The simulation 
 The examples of simulated ads, launch messages and pricing that we publish are labeled illustrative. They are not real customer quotes or reviews, and we don&#39;t present them as either.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/gatherhq-66jq/post-1.png" alt="Post graphic for GatherHQ" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-1.png" download="gatherhq-66jq-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-1.pdf" download="gatherhq-66jq-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -473,6 +498,7 @@ The examples of simulated ads, launch messages and pricing that we publish are l
           </div>
           
           <h3 class="fd-title">Three things a survey-based report needs</h3>
+          
           <div class="fd-body" id="post-text-2">We have run studies of 1,392 consumers, 451 marketing leaders, 1,076 business leaders and 302 IT decision-makers. These are three things worth borrowing for your next report.
 
 1. A finding that splits an audience. For Cover Genius, we surveyed 1,392 consumers in seven countries. 64% of boomers said they didn&#39;t fully understand their coverage, versus 37% of millennials. The gap between the two numbers is the story.
@@ -484,9 +510,13 @@ The examples of simulated ads, launch messages and pricing that we publish are l
 If your next report doesn&#39;t have all three, it&#39;s probably still a draft.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/gatherhq-66jq/post-2.png" alt="Post graphic for GatherHQ" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-2.png" download="gatherhq-66jq-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-2.pdf" download="gatherhq-66jq-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -504,6 +534,7 @@ If your next report doesn&#39;t have all three, it&#39;s probably still a draft.
           </div>
           
           <h3 class="fd-title">Every headline gets checked against the study</h3>
+          
           <div class="fd-body" id="post-text-3">Research content goes wrong at the last step, when someone writes a headline that is bolder than the data under it.
 
 At Gather, content experts check every headline and figure against the study before anything publishes.
@@ -517,9 +548,13 @@ The same rule shows up in our voice of customer work. It pulls together sales ca
 More than 65 enterprise marketing teams, including Envoy, Fortinet and CoStar, use Gather for thought leadership, reports, ebooks and campaign content. That only works if a reader can trace a claim back to what real people said.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/gatherhq-66jq/post-3.png" alt="Post graphic for GatherHQ" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-3.png" download="gatherhq-66jq-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/gatherhq-66jq/post-3.pdf" download="gatherhq-66jq-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -536,7 +571,10 @@ More than 65 enterprise marketing teams, including Envoy, Fortinet and CoStar, u
           </div>
           
           <h3 class="fd-title">Agents have to ask first</h3>
-          <div class="fd-body" id="post-text-4">Say you give an AI agent access to your buyer research. What stops it from running up a bill?
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>GatherHQ</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Say you give an AI agent access to your buyer research. What stops it from running up a bill?
 
 At Gather, the agent has to propose a research plan before any study or paid work starts.
 
@@ -547,7 +585,9 @@ But asking for fresh interviews means writing down what you want to learn first.
 And when the answer isn&#39;t already there, we go and interview real people. You get results in days.
 
 So the agent can move fast, and it still has to say why before it spends your money.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It covers the Resonance API guardrail that speaks to teams worried about agents spending on their own, with no overlap with your earlier launch post.</p>
@@ -563,7 +603,10 @@ So the agent can move fast, and it still has to say why before it spends your mo
           </div>
           
           <h3 class="fd-title">From under $200k to $4.5M</h3>
-          <div class="fd-body" id="post-text-5">I&#39;ve spent my career in sales and go-to-market.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>GatherHQ</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I&#39;ve spent my career in sales and go-to-market.
 
 At Pulse Q&amp;A, I was Sales Director. We went from under two hundred thousand dollars in ARR to four and a half million in eighteen months.
 
@@ -576,7 +619,9 @@ I spend most of my day talking to buyers.
 And the hardest part of selling has always been knowing what they&#39;re actually thinking.
 
 That&#39;s the problem Gather works on.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives your sales record at Pulse and the team&#39;s earlier exits as a short, plain intro to who is building Gather.</p>
@@ -591,6 +636,7 @@ That&#39;s the problem Gather works on.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -713,5 +759,6 @@ That&#39;s the problem Gather works on.</div>
     <span class="mono-label">made for Jay by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

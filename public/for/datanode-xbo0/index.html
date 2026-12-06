@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Pixel:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #15161a; --ph-fg: #f3f3ef; --ph-accent: #f3f3ef; --ph-font: "Geist Pixel", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/datanode-xbo0/datanode-xbo0-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Exposure to event to number</h3>
+          
           <div class="fd-body" id="post-text-1">For every exposure a client gives us, the engine does three things in order.
 
 It links the exposure to the events that can move it. It attaches a live probability to each of those events. It estimates the impact on the position.
@@ -454,9 +475,13 @@ Prediction markets give you the probability. Traditional derivatives give you th
 The output for any exposure is an event, a probability and an impact, all in one place.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/datanode-xbo0/post-1.png" alt="Post graphic for DataNode" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-1.png" download="datanode-xbo0-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-1.pdf" download="datanode-xbo0-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -474,6 +499,7 @@ The output for any exposure is an event, a probability and an impact, all in one
           </div>
           
           <h3 class="fd-title">3 checks for an exposure with no market</h3>
+          
           <div class="fd-body" id="post-text-2">3 questions worth asking about any event exposure before your next risk review.
 
 1. Can you name the event? Many exposures are described as a mood: regulatory uncertainty, political risk, supply shocks. A hedge needs a specific event with a specific outcome, and writing it down is where most teams find they have never done it.
@@ -487,9 +513,13 @@ The third one is the problem DataNode works on. Our engine builds a priced, tail
 If you can answer the first two for your book, the third is the next conversation.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/datanode-xbo0/post-2.png" alt="Post graphic for DataNode" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-2.png" download="datanode-xbo0-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-2.pdf" download="datanode-xbo0-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -507,6 +537,7 @@ If you can answer the first two for your book, the third is the next conversatio
           </div>
           
           <h3 class="fd-title">Event risk belongs in your own systems</h3>
+          
           <div class="fd-body" id="post-text-3">Event risk usually lives in a slide deck. It should live where your other risk numbers live.
 
 A probability that someone looked up on Tuesday is stale by Thursday. An exposure score in a PDF cannot trigger anything.
@@ -520,9 +551,13 @@ Prediction markets produce probabilities all day. Most firms never connect them 
 Linking those probabilities to what a fund or company actually holds is how the engine gets from an event to an impact estimate.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/datanode-xbo0/post-3.png" alt="Post graphic for DataNode" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-3.png" download="datanode-xbo0-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/datanode-xbo0/post-3.pdf" download="datanode-xbo0-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -539,7 +574,10 @@ Linking those probabilities to what a fund or company actually holds is how the 
           </div>
           
           <h3 class="fd-title">Tested on history first</h3>
-          <div class="fd-body" id="post-text-4">A model that looks smart on today&#39;s news is easy to build.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>DataNode</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">A model that looks smart on today&#39;s news is easy to build.
 
 A model that held up on history is harder.
 
@@ -552,7 +590,9 @@ Why does that matter? Because our job is to say how likely an event is, and what
 So we look backward before we look forward.
 
 Probabilities are only useful once they&#39;ve been checked against what already happened.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the rigor behind your numbers, drawn from how models are tested and the data platform you are building.</p>
@@ -568,7 +608,10 @@ Probabilities are only useful once they&#39;ve been checked against what already
           </div>
           
           <h3 class="fd-title">From stat arb to event risk</h3>
-          <div class="fd-body" id="post-text-5">I used to work on statistical arbitrage.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>DataNode</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I used to work on statistical arbitrage.
 
 I co-founded AlfaSeekers in November 2024, and we stayed on that until November 2025.
 
@@ -583,7 +626,9 @@ And we&#39;re growing. We&#39;re hiring paid, six-month quant researcher and qua
 If you like probabilities, data and hard modeling problems, that&#39;s the door.
 
 Come build it with us.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It connects your move from stat arb to DataNode with the team and the open intern roles, all from your profile and company facts.</p>
@@ -598,6 +643,7 @@ Come build it with us.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -720,5 +766,6 @@ Come build it with us.</div>
     <span class="mono-label">made for Vincent by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

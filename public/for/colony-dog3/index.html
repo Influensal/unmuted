@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #000000; --ph-fg: #ffffff; --ph-accent: #0000ee; --ph-font: "Martian Mono", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/colony-dog3/colony-dog3-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">One team owns the whole chain</h3>
+          
           <div class="fd-body" id="post-text-1">Colony controls the vehicle design, the sensor integration, the flight software, the ground control and the data processing.
 
 That is five layers, and one team is responsible for the outcome of all of them.
@@ -452,9 +473,13 @@ This is what sits under one roof at Colony:
 If a dataset has a problem, the same team that processed it also designed the aircraft that flew it and wrote the software that flew it. Nobody downstream has to guess which layer is at fault, because every layer belongs to the team that answers for the result.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/colony-dog3/post-1.png" alt="Post graphic for Colony" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/colony-dog3/post-1.png" download="colony-dog3-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/colony-dog3/post-1.pdf" download="colony-dog3-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -472,6 +497,7 @@ If a dataset has a problem, the same team that processed it also designed the ai
           </div>
           
           <h3 class="fd-title">3 things to ask before a remote survey</h3>
+          
           <div class="fd-body" id="post-text-2">If you run infrastructure or a site in remote terrain, three questions will save you a bad survey this year.
 
 1. What sensor does the job, and is it only one?
@@ -486,9 +512,13 @@ Many remote sites have nowhere to launch a fixed-wing. A VTOL takes off vertical
 A survey is the first step of a construction project. If the first step is slow, everything after it waits.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/colony-dog3/post-2.png" alt="Post graphic for Colony" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/colony-dog3/post-2.png" download="colony-dog3-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/colony-dog3/post-2.pdf" download="colony-dog3-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -506,6 +536,7 @@ A survey is the first step of a construction project. If the first step is slow,
           </div>
           
           <h3 class="fd-title">Why the airframe is a VTOL</h3>
+          
           <div class="fd-body" id="post-text-3">We build aircraft that take off vertically like a helicopter and fly forward like a plane. No runway.
 
 A helicopter is easy to launch from anywhere and inefficient once it is moving. A fixed-wing is efficient in the air and needs ground you may not have. The sites Colony serves are remote corridors, perimeters and construction ground where a runway is not on the list of things that exist.
@@ -518,6 +549,7 @@ Trinity, our VTOL, has completed its first test flight, a take-off and short man
 
 Long-range, autonomous and runway-free is the shape of the aircraft because it is the shape of the problem.</div>
           <button type="button" class="fd-more">…see more</button>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It argues the VTOL design choice from your product facts and ties the aircraft to the places your buyers actually work.</p>
@@ -533,7 +565,10 @@ Long-range, autonomous and runway-free is the shape of the aircraft because it i
           </div>
           
           <h3 class="fd-title">Verifying as-built without a crew</h3>
-          <div class="fd-body" id="post-text-4">Checking progress on a construction site usually means someone walking it.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Colony</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Checking progress on a construction site usually means someone walking it.
 
 Our ground and aerial platforms do that job instead.
 
@@ -546,7 +581,9 @@ It&#39;s one team behind it, too. We handle the vehicle, the sensors, the flight
 And we&#39;re not stopping at the survey. Next up for us is an autonomous excavator.
 
 Stay tuned for that one.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows buyers in construction exactly what Colony replaces on site, and it carries the excavator you&#39;ve already teased as the next step.</p>
@@ -562,7 +599,10 @@ Stay tuned for that one.</div>
           </div>
           
           <h3 class="fd-title">Particle physicist, infantryman, drone builder</h3>
-          <div class="fd-body" id="post-text-5">I spent three years as an infantryman in the Canadian Armed Forces.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Colony</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I spent three years as an infantryman in the Canadian Armed Forces.
 
 I also did research as a particle physicist at SLAC, on dark matter and neutrino experiments.
 
@@ -573,7 +613,9 @@ We build autonomous aircraft for the places nobody wants to send a person. Remot
 The monitoring there is persistent and autonomous. It keeps watching those places, so people don&#39;t have to stand out in them.
 
 That&#39;s the job we built it for.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Your physics and infantry history is a combination no competitor can copy, and it connects directly to the perimeter monitoring product.</p>
@@ -588,6 +630,7 @@ That&#39;s the job we built it for.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -710,5 +753,6 @@ That&#39;s the job we built it for.</div>
     <span class="mono-label">made for Rad by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Georgia:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fdfefd; --ph-fg: #17191e; --ph-accent: #183e34; --ph-font: "Georgia", Georgia, "Times New Roman", serif; } .fd-prompt { font-style: italic; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/kairos-health-ksvt/kairos-health-ksvt-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">3 things sitting idle in your practice</h3>
+          
           <div class="fd-body" id="post-text-1">Most dental practices have money sitting idle, and nobody sees it.
 
 Here are 3 places to look this week.
@@ -462,9 +483,13 @@ Then AI calls and texts book them into the schedule.
 The patients were always there. Someone just has to call.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kairos-health-ksvt/post-1.png" alt="Post graphic for Kairos Health" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-1.png" download="kairos-health-ksvt-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-1.pdf" download="kairos-health-ksvt-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -482,6 +507,7 @@ The patients were always there. Someone just has to call.</div>
           </div>
           
           <h3 class="fd-title">Insurance check before the booking</h3>
+          
           <div class="fd-body" id="post-text-2">Kairos checks a patient&#39;s insurance benefits within seconds.
 
 Without that, the front desk finds out at check-in that coverage is wrong.
@@ -504,9 +530,13 @@ And it follows the rules your team already set.
 The front desk keeps its schedule. It just stops chasing the paperwork.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kairos-health-ksvt/post-2.png" alt="Post graphic for Kairos Health" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-2.png" download="kairos-health-ksvt-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-2.pdf" download="kairos-health-ksvt-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -524,6 +554,7 @@ The front desk keeps its schedule. It just stops chasing the paperwork.</div>
           </div>
           
           <h3 class="fd-title">What a missed call costs</h3>
+          
           <div class="fd-body" id="post-text-3">Customers tell us Kairos answers 179 missed calls a month on average.
 
 They also report 46 booked appointments.
@@ -549,9 +580,13 @@ Pecan Dental reports more than 1,200 calls handled a month.
 That&#39;s a lot of patients who would have gone to voicemail.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/kairos-health-ksvt/post-3.png" alt="Post graphic for Kairos Health" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-3.png" download="kairos-health-ksvt-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/kairos-health-ksvt/post-3.pdf" download="kairos-health-ksvt-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -568,7 +603,10 @@ That&#39;s a lot of patients who would have gone to voicemail.</div>
           </div>
           
           <h3 class="fd-title">When a person should take over</h3>
-          <div class="fd-body" id="post-text-4">A patient calls your office. They speak Spanish.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Kairos Health</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">A patient calls your office. They speak Spanish.
 
 Most front desks can&#39;t always cover that.
 
@@ -593,7 +631,9 @@ That&#39;s the point of an AI front desk.
 It takes the repeat work.
 
 And your people get the calls where a human matters.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the handoff, which is the part front desk staff worry about most, using Spanish support and routing from your product.</p>
@@ -609,7 +649,10 @@ And your people get the calls where a human matters.</div>
           </div>
           
           <h3 class="fd-title">From GuardDuty to dental calls</h3>
-          <div class="fd-body" id="post-text-5">I&#39;m a computer science student at Georgia Tech.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Kairos Health</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I&#39;m a computer science student at Georgia Tech.
 
 I&#39;m also building voice AI for dental practices.
 
@@ -632,7 +675,9 @@ Call routing is the thing I worked on before.
 Dental front desks have a lot of calls to route.
 
 So that&#39;s what we build.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It lays your real path, call routing then security infrastructure then dental voice AI, in order and in your own plain words.</p>
@@ -647,6 +692,7 @@ So that&#39;s what we build.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -769,5 +815,6 @@ So that&#39;s what we build.</div>
     <span class="mono-label">made for Tanush by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

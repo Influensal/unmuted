@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #ffffff; --ph-fg: #111111; --ph-accent: #111111; --ph-font: "Space Grotesk", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/keres-4qn1/keres-4qn1-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">One sortie, then another</h3>
+          
           <div class="fd-body" id="post-text-1">The Garmur finishes a sortie and then flies another one.
 
 Most interceptors do one job once. When they work, they are gone. When a raid has more drones than you have interceptors, the arithmetic stops favoring the defender.
@@ -456,9 +477,13 @@ Keres builds reusable unmanned jet interceptors for air defense.
 If you run air defense and want to talk through a sortie cycle, write to parker@keresaero.com.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/keres-4qn1/post-1.png" alt="Post graphic for Keres" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/keres-4qn1/post-1.png" download="keres-4qn1-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/keres-4qn1/post-1.pdf" download="keres-4qn1-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -476,6 +501,7 @@ If you run air defense and want to talk through a sortie cycle, write to parker@
           </div>
           
           <h3 class="fd-title">Three questions about your interceptor stock</h3>
+          
           <div class="fd-body" id="post-text-2">Three questions worth asking about your air defense inventory this week.
 
 1. What does one engagement cost you, and what is the target worth?
@@ -492,9 +518,13 @@ The Garmur is a reusable unmanned jet interceptor that identifies and kills dron
 The cost of each engagement decides how long you can hold.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/keres-4qn1/post-2.png" alt="Post graphic for Keres" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/keres-4qn1/post-2.png" download="keres-4qn1-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/keres-4qn1/post-2.pdf" download="keres-4qn1-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -512,6 +542,7 @@ The cost of each engagement decides how long you can hold.</div>
           </div>
           
           <h3 class="fd-title">A jet in under 60 days</h3>
+          
           <div class="fd-body" id="post-text-3">Keres went from concept to building its first jet aircraft in less than 60 days.
 
 Patty LeBow said it publicly in November. We are a three-person team in Denver, founded in 2026.
@@ -529,9 +560,13 @@ We have a government contract vehicle for prototyping and government support for
 The next milestone is the range.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/keres-4qn1/post-3.png" alt="Post graphic for Keres" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/keres-4qn1/post-3.png" download="keres-4qn1-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/keres-4qn1/post-3.pdf" download="keres-4qn1-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -548,7 +583,10 @@ The next milestone is the range.</div>
           </div>
           
           <h3 class="fd-title">From the F-16 to the Garmur</h3>
-          <div class="fd-body" id="post-text-4">I flew for the Air Force for eleven years.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Keres</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">I flew for the Air Force for eleven years.
 
 F-16s, and the U-28A, where I was an evaluator pilot. That means I was the one checking other pilots.
 
@@ -565,7 +603,9 @@ Most interceptors get used once and they&#39;re gone.
 We&#39;re a small team of military operators building reusable tactical airpower for the United States.
 
 So the person asking whether a jet can come back is somebody who has flown jets for a living.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It puts your flying record in front of defense buyers and ties it to the reuse idea in your own spoken voice.</p>
@@ -581,7 +621,10 @@ So the person asking whether a jet can come back is somebody who has flown jets 
           </div>
           
           <h3 class="fd-title">Won the accelerator, flying in March</h3>
-          <div class="fd-body" id="post-text-5">Keres won the SO/LIC Accelerator with the Garmur.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Keres</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Keres won the SO/LIC Accelerator with the Garmur.
 
 That&#39;s our reusable unmanned jet interceptor.
 
@@ -600,7 +643,9 @@ A range test is where that idea meets the real world.
 We&#39;re a three-person team in Denver, and we&#39;re about to put a jet on a range.
 
 March is the date.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives defense partners and investors the next concrete milestone, built from your accelerator win and the planned range test.</p>
@@ -615,6 +660,7 @@ March is the date.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -737,5 +783,6 @@ March is the date.</div>
     <span class="mono-label">made for Parker by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

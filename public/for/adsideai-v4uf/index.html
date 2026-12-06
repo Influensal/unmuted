@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sharp+Grotesk+DB+25:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #0144f5; --ph-fg: #ffffff; --ph-accent: #d34a2b; --ph-font: "Sharp Grotesk DB 25", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -336,6 +338,73 @@
   .pr-faq { margin-top: 40px; }
   .pr-fine { margin-top: 36px; font-size: 14px; color: var(--text-low); }
   @media (max-width: 640px) { .pr-head { padding: 48px 0 40px; } .pr-sec { padding: 44px 0; } .pr-book .btn { width: 100%; justify-content: center; } .pr-post, .pr-pillars li { padding: 20px; } }
+
+  /* feed layout: the posts look like posts, readable on a phone */
+  .fd-narrow { max-width: 640px; margin: 0 auto; }
+  .fd-hero { text-align: left; padding: 76px 0 56px; }
+  .fd-for { color: var(--signal); }
+  .fd-h1 { font-size: clamp(2.3rem, 8.4vw, 3.6rem); line-height: 1.02; margin: 16px 0 0; max-width: 16ch; text-wrap: balance; }
+  .fd-lede { margin: 20px 0 0; font-size: clamp(1.1rem, 4.2vw, 1.3rem); line-height: 1.45; color: var(--text-hi); max-width: 34ch; }
+  .fd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fd-chips span { padding: 8px 14px; border-radius: 999px; font-size: 14px; color: var(--text-mid); background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-chips b { color: var(--text-hi); font-weight: 600; }
+  .fd-read { margin-top: 28px; }
+  .fd-sec { padding: 56px 0; }
+  .fd-feed { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+  .fd-post { position: relative; padding: 20px 20px 16px; scroll-margin-top: 90px; }
+  .fd-who { display: flex; align-items: center; gap: 12px; }
+  .fd-who .avatar { width: 44px; height: 44px; font-size: 15px; }
+  .fd-id { min-width: 0; }
+  .fd-who .name { color: var(--text-hi); font-weight: 600; font-size: 15px; line-height: 1.25; }
+  .fd-who .sub { color: var(--text-low); font-size: 13px; line-height: 1.3; }
+  .fd-who .ico { margin-left: auto; flex-shrink: 0; }
+  .fd-title { display: none; }
+  .fd-body { margin-top: 16px; color: var(--text-hi); font-size: 16px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  .fd-more { display: none; margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer; color: var(--text-low); font: 500 15px Inter, sans-serif; }
+  .js .fd-post:not(.open) .fd-body { max-height: 16.5em; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+  .js .fd-post:not(.open) .fd-more { display: block; }
+  .fd-foot { display: flex; align-items: flex-start; gap: 14px; margin-top: 14px; padding-top: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-why { margin: 0; flex: 1; font-size: 14px; line-height: 1.5; color: var(--text-low); }
+  .fd-why b { color: var(--text-mid); font-weight: 600; }
+  .fd-foot .copy-btn { margin-left: 0; flex-shrink: 0; }
+  .fd-script { background: radial-gradient(120% 70% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad-2); }
+  .fd-script-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fd-rec { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(232,93,17,.14); color: var(--signal);
+    font: 500 .7rem "JetBrains Mono", monospace; letter-spacing: .16em; text-transform: uppercase; }
+  .fd-rec .dot { width: 7px; height: 7px; }
+  .fd-script .fd-body { font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: -0.01em; }
+  .fd-img { margin: 16px 0 0; position: relative; }
+  .fd-img img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.35); }
+  .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
+    background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+  .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
+  .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
+  .fd-pillars p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 640px) {
+    .fd-hero { padding: 52px 0 40px; }
+    .fd-read { width: 100%; justify-content: center; }
+    .fd-sec { padding: 40px 0; }
+    .fd-post { padding: 18px 16px 14px; border-radius: 18px; }
+  }
   
 </style>
 </head>
@@ -361,66 +430,33 @@
         <a class="btn btn-signal btn-lg" href="#book">Book a 20-min call →</a>
       </div>
       <ol class="pr-toc">
-        <li><a href="#known"><span class="mono-label">01</span>What you'd be known for</a></li>
-        <li><a href="#posts"><span class="mono-label">02</span>5 posts written for Adside.ai</a></li>
+        <li><a href="#posts"><span class="mono-label">01</span>5 posts written for Adside.ai</a></li>
+        <li><a href="#known"><span class="mono-label">02</span>What you'd be known for</a></li>
         <li><a href="#book"><span class="mono-label">03</span>Pick a time to talk</a></li>
       </ol>
     </div>
   </header>
 
-  <section class="pr-sec" id="known">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">01 · the strategy</span>
-      <h2 class="display pr-h2">What Robin would be known for</h2>
-      <p class="pr-note">3 topics you can own, picked from what Adside.ai is building and what you already say in public.</p>
-      <ol class="pr-pillars">
-        
-        <li>
-          <span class="pr-n">1</span>
-          <div>
-            <h3>Inside the ad account</h3>
-            <p>How the agents touch Meta, Google and LinkedIn safely, for marketers who fear handing over an account.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">2</span>
-          <div>
-            <h3>Built for agencies</h3>
-            <p>Practical ad operations for agencies, freelancers and brands that run paid channels every day.</p>
-            
-          </div>
-        </li>
-        
-        <li>
-          <span class="pr-n">3</span>
-          <div>
-            <h3>The operator&#39;s view</h3>
-            <p>Robin&#39;s path from Botdog to Adside and why the agency model gets rebuilt, for founders and investors.</p>
-            
-          </div>
-        </li>
-        
-      </ol>
-    </div>
-  </section>
-
   
-  <section class="pr-sec" id="posts">
-    <div class="wrap narrow">
-      <span class="eyebrow mono-label">02 · ready to post</span>
-      <h2 class="display pr-h2">5 posts written for Adside.ai</h2>
-      <p class="pr-note">They're yours either way. Copy them, post them, change them. Everything in them comes from what you've built and said in public.</p>
-      <div class="pr-posts">
+  <section class="pr-sec fd-sec" id="posts">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">01 · ready to post</span>
+      <h2 class="display pr-h2">Your posts</h2>
+      <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/adsideai-v4uf/adsideai-v4uf-kit.zip" download>Download everything (.zip) ↓</a>
+      <div class="fd-feed">
         
-        <article class="card pr-post" id="post-1">
-          <div class="pr-post-top">
-            <span class="mono-label">1 · LinkedIn · Inside the ad account</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+        <article class="card fd-post" id="post-1">
+          
+          <div class="fd-who">
+            <div class="avatar">RC</div>
+            <div class="fd-id"><div class="name">Robin Choy</div><div class="sub">Founder · Adside.ai</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Nothing touches the account unchecked</h3>
-          <p class="full-post" id="post-text-1">Every write Adside makes to a Meta account is validated against Meta&#39;s campaign rules before it touches the account.
+          
+          <h3 class="fd-title">Nothing touches the account unchecked</h3>
+          
+          <div class="fd-body" id="post-text-1">Every write Adside makes to a Meta account is validated against Meta&#39;s campaign rules before it touches the account.
 
 Without that, an agent that launches campaigns is one bad call away from a rejected ad set, a broken structure or a mess someone has to clean up on a Friday.
 
@@ -432,17 +468,35 @@ The guardrails work like this:
 
 The agents do the operational work. You still see what changes before it goes live on tracking, which is the part of an ad account that quietly breaks everything downstream when it is wrong.
 
-Adside manages Google, Meta, LinkedIn, Reddit and X through specialized agents, and on Meta and LinkedIn the check comes before the write.</p>
-          <p class="pr-why"><b>Why this one:</b> Your Meta, LinkedIn and Tag Manager safeguards answer the first worry any marketer has about agents in their accounts.</p>
+Adside manages Google, Meta, LinkedIn, Reddit and X through specialized agents, and on Meta and LinkedIn the check comes before the write.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          
+          <figure class="fd-img">
+            <img src="/for/adsideai-v4uf/post-1.png" alt="Post graphic for Adside.ai" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-1.png" download="adsideai-v4uf-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-1.pdf" download="adsideai-v4uf-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your Meta, LinkedIn and Tag Manager safeguards answer the first worry any marketer has about agents in their accounts.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-2">
-          <div class="pr-post-top">
-            <span class="mono-label">2 · LinkedIn · Built for agencies</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+        <article class="card fd-post" id="post-2">
+          
+          <div class="fd-who">
+            <div class="avatar">RC</div>
+            <div class="fd-id"><div class="name">Robin Choy</div><div class="sub">Founder · Adside.ai</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Three things agencies lose time on</h3>
-          <p class="full-post" id="post-text-2">3 places an agency or freelancer loses hours on client ad accounts, and what to do about each this week.
+          
+          <h3 class="fd-title">Three things agencies lose time on</h3>
+          
+          <div class="fd-body" id="post-text-2">3 places an agency or freelancer loses hours on client ad accounts, and what to do about each this week.
 
 1. Getting access. Chasing a client for personal Facebook links to add your team is slow and awkward. Ask for access through a business-level share instead, so no one&#39;s personal profile is the key to the account.
 
@@ -452,17 +506,35 @@ Adside manages Google, Meta, LinkedIn, Reddit and X through specialized agents, 
 
 We built Adside around exactly these. Client Access Links get a whole team into a client&#39;s ad accounts with one link, no personal Facebook links needed. Pricing is per brand with no per-seat fees, and client roles are read-only.
 
-The account setup is dull work. It should take minutes.</p>
-          <p class="pr-why"><b>Why this one:</b> Your agency features (access links, per-brand pricing, read-only roles) turn into advice that agencies can use before they ever try the product.</p>
+The account setup is dull work. It should take minutes.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          
+          <figure class="fd-img">
+            <img src="/for/adsideai-v4uf/post-2.png" alt="Post graphic for Adside.ai" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-2.png" download="adsideai-v4uf-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-2.pdf" download="adsideai-v4uf-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your agency features (access links, per-brand pricing, read-only roles) turn into advice that agencies can use before they ever try the product.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-3">
-          <div class="pr-post-top">
-            <span class="mono-label">3 · LinkedIn · The operator&#39;s view</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+        <article class="card fd-post" id="post-3">
+          
+          <div class="fd-who">
+            <div class="avatar">RC</div>
+            <div class="fd-id"><div class="name">Robin Choy</div><div class="sub">Founder · Adside.ai</div></div>
+            <span class="ico" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></svg></span>
           </div>
-          <h3>Why the ad agency gets rebuilt</h3>
-          <p class="full-post" id="post-text-3">About $800B is spent on digital advertising every year. An extra $400B goes to the people who manage that spend.
+          
+          <h3 class="fd-title">Why the ad agency gets rebuilt</h3>
+          
+          <div class="fd-body" id="post-text-3">About $800B is spent on digital advertising every year. An extra $400B goes to the people who manage that spend.
 
 At Botdog, Guillaume and I ran our own paid ads and found that much of the work was mechanical.
 
@@ -472,17 +544,36 @@ In practice that means the agents run the whole creative loop: generating and ro
 
 If you want a human in the loop, a managed service puts an expert from our network in charge of the agents, at 10% of ad spend with a $2,500 monthly minimum.
 
-The work that is judgment stays with a person. The work that is repetition goes to agents.</p>
-          <p class="pr-why"><b>Why this one:</b> Your $800B and $400B framing and the Botdog ads experience give you a sharp opening and a clear reason Adside exists.</p>
+The work that is judgment stays with a person. The work that is repetition goes to agents.</div>
+          <button type="button" class="fd-more">…see more</button>
+          
+          
+          <figure class="fd-img">
+            <img src="/for/adsideai-v4uf/post-3.png" alt="Post graphic for Adside.ai" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-3.png" download="adsideai-v4uf-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/adsideai-v4uf/post-3.pdf" download="adsideai-v4uf-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
+          </figure>
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Your $800B and $400B framing and the Botdog ads experience give you a sharp opening and a clear reason Adside exists.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-4">
-          <div class="pr-post-top">
-            <span class="mono-label">4 · video script · about 54 seconds · Inside the ad account</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+        <article class="card fd-post fd-script" id="post-4">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 54 sec</span>
           </div>
-          <h3>Spy on competitors, then match your brand</h3>
-          <p class="full-post" id="post-text-4">Want to know the second a competitor launches a new ad?
+          
+          <h3 class="fd-title">Spy on competitors, then match your brand</h3>
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Adside.ai</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Want to know the second a competitor launches a new ad?
 
 In Adside you put any competitor&#39;s live ads on one board. When they launch something new, you get an alert.
 
@@ -494,17 +585,29 @@ And the ads for each brand come out differently, because they&#39;re personalize
 
 So you see what they&#39;re doing, and you answer in your own look, without opening a design tool.
 
-That&#39;s the whole loop, start to finish, and it doesn&#39;t need a big team to run it.</p>
-          <p class="pr-why"><b>Why this one:</b> Competitor boards, brand kits and creative generation show a brand buyer the visible side of Adside in one quick story.</p>
+That&#39;s the whole loop, start to finish, and it doesn&#39;t need a big team to run it.</div>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Competitor boards, brand kits and creative generation show a brand buyer the visible side of Adside in one quick story.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-4">copy</button>
+          </div>
         </article>
         
-        <article class="card pr-post" id="post-5">
-          <div class="pr-post-top">
-            <span class="mono-label">5 · video script · about 48 seconds · Built for agencies</span>
-            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+        <article class="card fd-post fd-script" id="post-5">
+          
+          <div class="fd-script-top">
+            <span class="fd-rec"><span class="dot"></span>video script</span>
+            <span class="mono-label">about 48 sec</span>
           </div>
-          <h3>Run your ads from Slack</h3>
-          <p class="full-post" id="post-text-5">Your ad account shouldn&#39;t be a place you have to go and sit in.
+          
+          <h3 class="fd-title">Run your ads from Slack</h3>
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Adside.ai</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Your ad account shouldn&#39;t be a place you have to go and sit in.
 
 With Adside, you can run your ads from Slack. Or from the terminal. Or from Claude.
 
@@ -516,20 +619,50 @@ The plan includes Slack access with unlimited users, so the whole team can be in
 
 If you manage ads for clients, that&#39;s the Monday morning you get back.
 
-One place to ask, one report that arrives on its own, and the ads keep running.</p>
-          <p class="pr-why"><b>Why this one:</b> Slack, Claude Code and the automatic Monday report show how Adside fits into a team&#39;s day, with pricing stated plainly.</p>
+One place to ask, one report that arrives on its own, and the ads keep running.</div>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
+          
+          <div class="fd-foot">
+            <p class="fd-why"><b>Why it works:</b> Slack, Claude Code and the automatic Monday report show how Adside fits into a team&#39;s day, with pricing stated plainly.</p>
+            <button type="button" class="copy-btn mono-label" data-copy="post-text-5">copy</button>
+          </div>
         </article>
         
       </div>
     </div>
   </section>
   <script>
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('.fd-post').forEach(card => {
+      const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
+      if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
+      more.addEventListener('click', () => card.classList.add('open'));
+    });
     document.querySelectorAll('.copy-btn').forEach(b => b.addEventListener('click', () => {
       navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent.trim());
       b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1600);
     }));
   </script>
   
+
+  <section class="pr-sec fd-sec" id="known">
+    <div class="wrap fd-narrow">
+      <span class="eyebrow mono-label">02 · the strategy</span>
+      <h2 class="display pr-h2">What you'd be known for</h2>
+      <ol class="fd-pillars">
+        
+        <li><span class="pr-n">1</span><div><h3>Inside the ad account</h3><p>How the agents touch Meta, Google and LinkedIn safely, for marketers who fear handing over an account.</p></div></li>
+        
+        <li><span class="pr-n">2</span><div><h3>Built for agencies</h3><p>Practical ad operations for agencies, freelancers and brands that run paid channels every day.</p></div></li>
+        
+        <li><span class="pr-n">3</span><div><h3>The operator&#39;s view</h3><p>Robin&#39;s path from Botdog to Adside and why the agency model gets rebuilt, for founders and investors.</p></div></li>
+        
+      </ol>
+    </div>
+  </section>
 
   
 
@@ -627,5 +760,6 @@ One place to ask, one report that arrives on its own, and the ads keep running.<
     <span class="mono-label">made for Robin by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

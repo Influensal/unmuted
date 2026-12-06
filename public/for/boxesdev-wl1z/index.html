@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #0a0a0b; --ph-fg: #c4c4c8; --ph-accent: #c4c4c8; --ph-font: "Inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/boxesdev-wl1z/boxesdev-wl1z-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">What happens to your setup on the way up</h3>
+          
           <div class="fd-body" id="post-text-1">When you move a dev environment to a cloud box, your setup files leave your machine encrypted and are only decrypted inside your own Template box.
 
 Without that, moving a real environment means shipping env files and config to someone else&#39;s server in the clear, which is the reason a lot of teams never try it.
@@ -454,9 +475,13 @@ Every new devbox is then created from the Template box snapshot. Each one is a r
 You can see the plan before it runs, and you can see the app running after.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/boxesdev-wl1z/post-1.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-1.png" download="boxesdev-wl1z-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-1.pdf" download="boxesdev-wl1z-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -474,6 +499,7 @@ You can see the plan before it runs, and you can see the app running after.</div
           </div>
           
           <h3 class="fd-title">Three things to settle before agents go team-wide</h3>
+          
           <div class="fd-body" id="post-text-2">If you are rolling out coding agents across an engineering team, three things decide whether it holds up.
 
 1. Who can see what the agents are doing.
@@ -490,9 +516,13 @@ Also worth checking: whether your environment tool sells you tokens or dictates 
 All of this is in the Teams plan at Boxes.dev.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/boxesdev-wl1z/post-2.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-2.png" download="boxesdev-wl1z-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-2.pdf" download="boxesdev-wl1z-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -510,6 +540,7 @@ All of this is in the Teams plan at Boxes.dev.</div>
           </div>
           
           <h3 class="fd-title">One customer ran over 200 agents</h3>
+          
           <div class="fd-body" id="post-text-3">One of our customers ran a swarm of over 200 agents across more than 100 machines to build complex software from scratch.
 
 A swarm like that only works if nothing about one agent&#39;s machine can interfere with another&#39;s. Each agent has its own Linux computer, so none of them fight over memory, ports or a database.
@@ -521,9 +552,13 @@ Agents can be started from a Slack mention, a Linear issue, a cron schedule or a
 So a factory has a person at each end. Someone sets the task off, and someone reviews the tested PR that comes out. Everything between runs on boxes, each with its own filesystem, processes, ports and database state.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/boxesdev-wl1z/post-3.png" alt="Post graphic for Boxes.dev" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-3.png" download="boxesdev-wl1z-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/boxesdev-wl1z/post-3.pdf" download="boxesdev-wl1z-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -540,7 +575,10 @@ So a factory has a person at each end. Someone sets the task off, and someone re
           </div>
           
           <h3 class="fd-title">Sleeping boxes cost nothing</h3>
-          <div class="fd-body" id="post-text-4">Quick thing about how you get billed for agents.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Boxes.dev</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Quick thing about how you get billed for agents.
 
 A box that&#39;s asleep is free. Totally free.
 
@@ -555,7 +593,9 @@ And you bring your own Claude Code or Codex subscription. We don&#39;t resell to
 So if you&#39;ve got ten agents and eight of them are waiting on you, those eight are asleep and free.
 
 You pay for the hours your agents are awake.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It explains the billing model that solo developers care about, from your pricing and sleep behavior.</p>
@@ -571,7 +611,10 @@ You pay for the hours your agents are awake.</div>
           </div>
           
           <h3 class="fd-title">Second company, same co-founder</h3>
-          <div class="fd-body" id="post-text-5">I&#39;ve built an engineering org before.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Boxes.dev</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I&#39;ve built an engineering org before.
 
 I graduated from MIT in 2010, and that same year I started at Facebook as an engineering manager. I stayed until January 2017.
 
@@ -584,7 +627,9 @@ This year Drew and I started Boxes.dev.
 For about the last year we&#39;ve coded almost entirely with Claude Code and Codex. And we hit the localhost wall, hard.
 
 So we built the thing we needed. Every agent gets its own computer.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It lays out your record at Facebook and Gem and your history with Drew in plain order, for founders, hires and investors.</p>
@@ -599,6 +644,7 @@ So we built the thing we needed. Every agent gets its own computer.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -721,5 +767,6 @@ So we built the thing we needed. Every agent gets its own computer.</div>
     <span class="mono-label">made for Nick by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

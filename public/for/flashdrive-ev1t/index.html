@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #0b0b0c; --ph-fg: #fafafa; --ph-accent: #bddcec; --ph-font: "Inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/flashdrive-ev1t/flashdrive-ev1t-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Sandbox tokens</h3>
+          
           <div class="fd-body" id="post-text-1">A cloud job can get access to one drive or one folder for as little as 5 minutes, and you can revoke it at any time.
 
 Without that, the usual way to let a sandbox touch your files is to hand it a long-lived credential and hope nobody forgets it exists.
@@ -451,6 +472,7 @@ An agent spun up to clean one folder gets that folder for the length of the task
 If you run agents in cloud sandboxes, check what your current setup does when a job hangs for six hours. Ours stops at 12.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the guardrails behind your drive, which your launch posts never explained, and gives security-minded buyers a concrete reason to trust it.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-1">copy</button>
@@ -466,6 +488,7 @@ If you run agents in cloud sandboxes, check what your current setup does when a 
           </div>
           
           <h3 class="fd-title">Three things for multi-agent projects</h3>
+          
           <div class="fd-body" id="post-text-2">3 things to settle before you put several agents on one project:
 
 1. Decide how work passes between them.
@@ -480,9 +503,13 @@ If a dataset is 100 GB, an agent should not have to download all of it to read a
 Most multi-agent trouble shows up in these three places, and all three are about files. FlashDrive is a shared drive for teams and their agents.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/flashdrive-ev1t/post-2.png" alt="Post graphic for FlashDrive" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-2.png" download="flashdrive-ev1t-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-2.pdf" download="flashdrive-ev1t-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -500,6 +527,7 @@ Most multi-agent trouble shows up in these three places, and all three are about
           </div>
           
           <h3 class="fd-title">Internal tools are just files</h3>
+          
           <div class="fd-body" id="post-text-3">A CRM, a wiki and a weekly report can each be a set of files plus a skill.
 
 That is how teams build shared internal tools on FlashDrive. The files hold the data. The skill tells an agent how to work with them. Everyone on the team, and every agent they run, opens the same thing.
@@ -511,9 +539,13 @@ It also means the tool inherits what the drive already does. Edits merge when tw
 A lot of the software teams pay for is a table, a few rules and a place to put them. For many teams, a shared folder that agents can read and write is enough to start.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/flashdrive-ev1t/post-3.png" alt="Post graphic for FlashDrive" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-3.png" download="flashdrive-ev1t-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/flashdrive-ev1t/post-3.pdf" download="flashdrive-ev1t-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -530,7 +562,10 @@ A lot of the software teams pay for is a table, a few rules and a place to put t
           </div>
           
           <h3 class="fd-title">We rebuilt Postgres in Rust first</h3>
-          <div class="fd-body" id="post-text-4">Before FlashDrive, we built something called Polygres.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>FlashDrive</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Before FlashDrive, we built something called Polygres.
 
 It was a serverless graph and vector layer, and we rebuilt Postgres in Rust to make it.
 
@@ -547,7 +582,9 @@ Now the two of us are building FlashDrive.
 If your team is running agents on shared work and the files keep colliding, that&#39;s the problem we&#39;re working on every day.
 
 We&#39;re a small team with a long history of building infrastructure.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives investors and customers a reason to trust two founders, using the Polygres history and both of your backgrounds that your launch posts left out.</p>
@@ -563,7 +600,10 @@ We&#39;re a small team with a long history of building infrastructure.</div>
           </div>
           
           <h3 class="fd-title">Search without downloading</h3>
-          <div class="fd-body" id="post-text-5">Your agent needs one line from a folder of cloud files.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>FlashDrive</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Your agent needs one line from a folder of cloud files.
 
 So it downloads all of it first. Then it searches.
 
@@ -580,7 +620,9 @@ So the agent finds what it needs and moves on.
 It mounts like a normal folder on a Mac or on Linux, so the tools you already use just work.
 
 Search should start where the files are.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It explains one concrete way the drive saves agents time, drawn from your custom index and byte-level reads.</p>
@@ -595,6 +637,7 @@ Search should start where the files are.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -717,5 +760,6 @@ Search should start where the files are.</div>
     <span class="mono-label">made for Dale by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

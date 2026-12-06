@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #fbfbfa; --ph-fg: #1d1d1f; --ph-accent: #7c5cd6; --ph-font: "Inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/opsis-7u7y/opsis-7u7y-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Every suggestion names its source</h3>
+          
           <div class="fd-body" id="post-text-1">Every suggestion Opsis writes shows where it came from.
 
 Without that, autocomplete that knows your work is a guess you have to go and check. You&#39;d end up opening the thread or the doc anyway, which is the app switching you were trying to avoid.
@@ -452,9 +473,13 @@ The connected tools are Gmail, Google Calendar, Drive, Slack, Notion, Linear, Gi
 The next time a suggestion fills in a decision or a figure from last week, look at the chip. It tells you where it found it.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/opsis-7u7y/post-1.png" alt="Post graphic for Opsis" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-1.png" download="opsis-7u7y-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-1.pdf" download="opsis-7u7y-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -472,6 +497,7 @@ The next time a suggestion fills in a decision or a figure from last week, look 
           </div>
           
           <h3 class="fd-title">3 ways to stop leaving the box you&#39;re typing in</h3>
+          
           <div class="fd-body" id="post-text-2">Three habits that cut the app switching out of a typing day.
 
 1. Keep the half of a sentence you like. When a suggestion is right for the first few words and wrong after, Shift+Tab takes one word at a time. Tab takes the next phrase. You don&#39;t have to accept the whole thing or retype it.
@@ -485,9 +511,13 @@ The failure mode in all three is the same. You stop mid-sentence to go and find 
 Opsis does all three on Mac and Windows, in Slack, Gmail, Docs and AI chats, and it&#39;s free to start with no card.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/opsis-7u7y/post-2.png" alt="Post graphic for Opsis" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-2.png" download="opsis-7u7y-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-2.pdf" download="opsis-7u7y-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -505,6 +535,7 @@ Opsis does all three on Mac and Windows, in Slack, Gmail, Docs and AI chats, and
           </div>
           
           <h3 class="fd-title">Opsis is our third version</h3>
+          
           <div class="fd-body" id="post-text-3">Opsis is on its third version.
 
 The first version got national press in November 2025. Then we killed it.
@@ -518,9 +549,13 @@ The product keeps named work sessions with a one-line summary you can search, an
 If you&#39;re a founder sitting on a version that got attention, press is a fact about that version. What happens to it next is up to you.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/opsis-7u7y/post-3.png" alt="Post graphic for Opsis" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-3.png" download="opsis-7u7y-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/opsis-7u7y/post-3.pdf" download="opsis-7u7y-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -537,7 +572,10 @@ If you&#39;re a founder sitting on a version that got attention, press is a fact
           </div>
           
           <h3 class="fd-title">What Opsis won&#39;t show</h3>
-          <div class="fd-body" id="post-text-4">Quick thing about autocomplete that reads your screen.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Opsis</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Quick thing about autocomplete that reads your screen.
 
 You should know what it won&#39;t do.
 
@@ -550,7 +588,9 @@ Your data is encrypted in transit and at rest. The AI providers we use are set t
 Those are the defaults, from the first day. Not settings you go and find later.
 
 It&#39;s free to start, no card. Try it on a real day of work and see what it picks up.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Privacy defaults are a real differentiator for a tool that reads the screen, and they&#39;re missing from your posts so far.</p>
@@ -566,7 +606,10 @@ It&#39;s free to start, no card. Try it on a real day of work and see what it pi
           </div>
           
           <h3 class="fd-title">Shipping since twelve</h3>
-          <div class="fd-body" id="post-text-5">I&#39;ve been building since I was twelve.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Opsis</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I&#39;ve been building since I was twelve.
 
 In 2020 I taught myself to code and shipped KidKoin, a family rewards app, on iOS and Android. It ended up on national news.
 
@@ -577,7 +620,9 @@ In 2025 I built Kentra, an AI fitness coach, with an influencer who has over 300
 Then Opsis. The first version got press and we killed it. The second tracked deep work. The third one is autocomplete, and a YC founder has already bought a yearly plan.
 
 It&#39;s live on Mac and Windows, and it&#39;s free to start.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Your shipping history from KidKoin to Kentra shows investors and hires that Opsis comes from someone who has shipped before.</p>
@@ -592,6 +637,7 @@ It&#39;s live on Mac and Windows, and it&#39;s free to start.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -714,5 +760,6 @@ It&#39;s live on Mac and Windows, and it&#39;s free to start.</div>
     <span class="mono-label">made for Siddak by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=geist:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #000000; --ph-fg: #ffffff; --ph-accent: #6b8ff0; --ph-font: "geist", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/maritime-r9t9/maritime-r9t9-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Three things to settle before every customer gets an agent</h3>
+          
           <div class="fd-body" id="post-text-1">If you sell an agent to every customer, three decisions will cost you money later. Settle them before customer number fifty.
 
 1. Who is the agent, in your database? Key it to the customer&#39;s user ID from day one. In Maritime&#39;s SDK you create one agent per customer by their own user ID.
@@ -448,9 +469,13 @@ The bill matters too. Hosting starts at $1 per agent per month, and that holds w
 Most agent teams find all three out in the same week, after the first customer does something unexpected.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/maritime-r9t9/post-1.png" alt="Post graphic for Maritime" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-1.png" download="maritime-r9t9-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-1.pdf" download="maritime-r9t9-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -468,6 +493,7 @@ Most agent teams find all three out in the same week, after the first customer d
           </div>
           
           <h3 class="fd-title">What happens when an idle agent goes to sleep</h3>
+          
           <div class="fd-body" id="post-text-2">Every agent on Maritime runs in its own Firecracker micro-VM with its own kernel.
 
 Without that, one customer&#39;s agent shares a kernel with another&#39;s, and a restart or redeploy can quietly wipe whatever the agent was working on.
@@ -485,6 +511,7 @@ An agent that gets a message on Tuesday and nothing until Friday spends most of 
 On 4 September 2026 we counted one server, an AMD EPYC 7502P with 64 threads and 503 GB of memory, hosting 1,107 agents, with 29 awake at that moment.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Turns your isolation, persistent disk and sleep and wake into a checkable list, ending on a real server count.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-2">copy</button>
@@ -500,6 +527,7 @@ On 4 September 2026 we counted one server, an AMD EPYC 7502P with 64 threads and
           </div>
           
           <h3 class="fd-title">Where the API ends and the work starts</h3>
+          
           <div class="fd-body" id="post-text-3">A lot of the most valuable work in a company happens in software that has no API.
 
 A few places where an agent can do that work:
@@ -519,9 +547,13 @@ For teams in healthcare, the isolated VMs come with HIPAA and a BAA on request.
 If your team&#39;s work lives in a portal nobody has built an API for, that is where an agent with its own computer starts.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/maritime-r9t9/post-3.png" alt="Post graphic for Maritime" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-3.png" download="maritime-r9t9-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/maritime-r9t9/post-3.pdf" download="maritime-r9t9-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -538,7 +570,10 @@ If your team&#39;s work lives in a portal nobody has built an API for, that is w
           </div>
           
           <h3 class="fd-title">A person can take over</h3>
-          <div class="fd-body" id="post-text-4">Picture an agent halfway through a form in a payer portal. It gets stuck on one screen.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Maritime</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Picture an agent halfway through a form in a payer portal. It gets stuck on one screen.
 
 In most setups, that&#39;s a dead end. Somebody restarts the whole thing and hopes.
 
@@ -553,7 +588,9 @@ It works on phones too. An Android phone with an app installed as an APK, and an
 Agents need a whole computer to do real work, and that&#39;s what we give them.
 
 Give the agent a screen, and you can always step in.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Shows the screen and human takeover feature in plain spoken language, a product area none of the posts carry.</p>
@@ -569,7 +606,10 @@ Give the agent a screen, and you can always step in.</div>
           </div>
           
           <h3 class="fd-title">A paper about waking up</h3>
-          <div class="fd-body" id="post-text-5">In September, Aryaman, Brandon and I published a paper. It&#39;s about one narrow thing: how you schedule persistent micro-VMs for agents using snapshot and restore.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Maritime</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">In September, Aryaman, Brandon and I published a paper. It&#39;s about one narrow thing: how you schedule persistent micro-VMs for agents using snapshot and restore.
 
 That sounds niche, and it is.
 
@@ -582,7 +622,9 @@ Before Maritime, our team hosted hundreds of agents during research at MIT.
 Today, an idle agent on Maritime sleeps, and the next message wakes it in about a second.
 
 The paper is out, and the product is live. Try it.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Uses your September paper and the MIT hosting experience to explain sleep and wake in a founder-to-camera voice.</p>
@@ -597,6 +639,7 @@ The paper is out, and the product is live. Try it.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -719,5 +762,6 @@ The paper is out, and the product is live. Try it.</div>
     <span class="mono-label">made for Maria by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

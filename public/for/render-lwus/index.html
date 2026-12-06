@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #ffffff; --ph-fg: #1c1c1a; --ph-accent: #1a7f37; --ph-font: "inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/render-lwus/render-lwus-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">What Autopilot does every morning</h3>
+          
           <div class="fd-body" id="post-text-1">Every morning, Render checks every ad it launched for a business owner.
 
 Without that check, an ad that isn&#39;t getting leads keeps spending until someone remembers to look. For an owner with no marketing team, that someone is usually nobody.
@@ -452,9 +473,13 @@ The owner picks a budget. The daily work of watching, cutting and remaking is wh
 If you run a business and have never touched an ads dashboard, that loop is the job you&#39;ve been missing someone for.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/render-lwus/post-1.png" alt="Post graphic for Render" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/render-lwus/post-1.png" download="render-lwus-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/render-lwus/post-1.pdf" download="render-lwus-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -472,6 +497,7 @@ If you run a business and have never touched an ads dashboard, that loop is the 
           </div>
           
           <h3 class="fd-title">Three things before you hire an agency</h3>
+          
           <div class="fd-body" id="post-text-2">Agencies charge thousands a month to run just one or two channels. If you own a business and have no marketing team, check three things before you sign.
 
 1. Who owns the ads when you leave.
@@ -486,9 +512,13 @@ Plans start with a 3-day free trial, then from $99 a month, with a 30-day money-
 Most of the owners we build for have never made an ad. The terms should be easy enough for them to check.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/render-lwus/post-2.png" alt="Post graphic for Render" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/render-lwus/post-2.png" download="render-lwus-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/render-lwus/post-2.pdf" download="render-lwus-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -506,6 +536,7 @@ Most of the owners we build for have never made an ad. The terms should be easy 
           </div>
           
           <h3 class="fd-title">A marketing team in one account</h3>
+          
           <div class="fd-body" id="post-text-3">A small business owner&#39;s marketing usually lives in five places: an ad account, a website, an email tool, a mail house and a handful of social logins.
 
 Render covers all of them in one account.
@@ -521,6 +552,7 @@ Changing an ad is simple. Chat with Render to change one shot and keep the rest,
 The owner we picture has no marketing team and has never made an ad. The work a team would split between five people sits in one account.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It shows the full range of what Render replaces, from direct mail to websites, which your earlier post never touched.</p>
             <button type="button" class="copy-btn mono-label" data-copy="post-text-3">copy</button>
@@ -535,7 +567,10 @@ The owner we picture has no marketing team and has never made an ad. The work a 
           </div>
           
           <h3 class="fd-title">You keep what Render makes</h3>
-          <div class="fd-body" id="post-text-4">If you cancel Render tomorrow, the ads are still yours.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Render</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">If you cancel Render tomorrow, the ads are still yours.
 
 That&#39;s how we set it up on purpose.
 
@@ -550,7 +585,9 @@ You can also upload your own videos. Render picks the best moments and cuts them
 So your footage, your ads, your call.
 
 Start with the trial, keep what you make.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It gives owners a simple ownership promise from your terms, plus the upload feature, in plain speech.</p>
@@ -566,7 +603,10 @@ Start with the trial, keep what you make.</div>
           </div>
           
           <h3 class="fd-title">From a keycard to an AI CMO</h3>
-          <div class="fd-body" id="post-text-5">I co-founded Bloom.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Render</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I co-founded Bloom.
 
 It&#39;s a stainless steel keycard that locks away distracting apps.
 
@@ -583,7 +623,9 @@ A physical product and a piece of software look like very different things.
 But both are built for people who have a lot going on and need something that just works.
 
 That&#39;s what we&#39;re building at Render.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It connects your Bloom and Shark Tank history to Render in your own words, for founders and investors.</p>
@@ -598,6 +640,7 @@ That&#39;s what we&#39;re building at Render.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -720,5 +763,6 @@ That&#39;s what we&#39;re building at Render.</div>
     <span class="mono-label">made for Danny by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

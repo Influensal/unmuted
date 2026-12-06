@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #1c2028; --ph-fg: #c6ccd8; --ph-accent: #6c3cf5; --ph-font: "DM Sans", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/spacesheep-eyav/spacesheep-eyav-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Every version, in your own Drive</h3>
+          
           <div class="fd-body" id="post-text-1">Every space on Spacesheep, and every version of it, backs up to your own Google Drive.
 
 Without that, the work your agents produce lives only inside a vendor&#39;s product, and the day you leave you leave it behind.
@@ -451,9 +472,13 @@ Agents write faster than anyone can read. That makes the archive matter more, be
 The copy that matters sits in storage you already control, and you can check it in your Drive today.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spacesheep-eyav/post-1.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-1.png" download="spacesheep-eyav-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-1.pdf" download="spacesheep-eyav-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -471,6 +496,7 @@ The copy that matters sits in storage you already control, and you can check it 
           </div>
           
           <h3 class="fd-title">3 ways teams lose agent output</h3>
+          
           <div class="fd-body" id="post-text-2">3 ways a team loses what its agents wrote, and what to do about each.
 
 1. The output lands in one person&#39;s chat. Claude Code, Codex, Cursor and ChatGPT all produce long sessions, and only the person who ran it has read them. Give the result a shareable address so a second person can open it without a copy and paste.
@@ -484,9 +510,13 @@ On Spacesheep you comment on the exact line and write @spacesheep to have the AI
 The habit works with any tool. Start with the first one this week.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spacesheep-eyav/post-2.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-2.png" download="spacesheep-eyav-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-2.pdf" download="spacesheep-eyav-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -504,6 +534,7 @@ The habit works with any tool. Start with the first one this week.</div>
           </div>
           
           <h3 class="fd-title">The CRM with no servers</h3>
+          
           <div class="fd-body" id="post-text-3">A small team&#39;s CRM is usually a spreadsheet with ambitions, or a paid seat per person for features nobody opens.
 
 An agent can now build the thing the team actually needs, a CRM, a form, an internal app, in one session. The part that used to stop that was running it: a server, a login, a place to host it.
@@ -515,9 +546,13 @@ I built the internal app deployment framework at Anthropic, so getting small too
 If you have a process living in a spreadsheet and a Slack thread, that is a candidate.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/spacesheep-eyav/post-3.png" alt="Post graphic for Spacesheep" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-3.png" download="spacesheep-eyav-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/spacesheep-eyav/post-3.pdf" download="spacesheep-eyav-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -534,7 +569,10 @@ If you have a process living in a spreadsheet and a Slack thread, that is a cand
           </div>
           
           <h3 class="fd-title">Search by meaning</h3>
-          <div class="fd-body" id="post-text-4">You&#39;ve made a hundred things with agents this month. Quick, where&#39;s the one about pricing?
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Spacesheep</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">You&#39;ve made a hundred things with agents this month. Quick, where&#39;s the one about pricing?
 
 You don&#39;t remember what you called it. Maybe you never named it. It&#39;s in some chat, from some Tuesday.
 
@@ -547,7 +585,9 @@ Agents write faster than anyone can read, so a lot of what they write gets read 
 Every space, every version, still there, and you find it in your own words.
 
 Your work shouldn&#39;t disappear because you forgot a filename.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Search by meaning plus your Pinecone background is a distinct promise that none of your posts have touched.</p>
@@ -563,7 +603,10 @@ Your work shouldn&#39;t disappear because you forgot a filename.</div>
           </div>
           
           <h3 class="fd-title">From the internal framework to Spacesheep</h3>
-          <div class="fd-body" id="post-text-5">At Anthropic I built the internal app deployment framework.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Spacesheep</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">At Anthropic I built the internal app deployment framework.
 
 People used it to share what their sessions produced, visually. That framework evolved into Claude Code artifacts, and I built the first version of those too.
 
@@ -576,7 +619,9 @@ Now I&#39;m building Spacesheep, and it works with every agent. Claude Code, Cod
 It&#39;s two of us, in San Francisco, in YC this fall.
 
 Agents keep writing more. The reading has to get easier.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It tells your real path from the Anthropic framework to Spacesheep in your own words, which investors and early teams can follow.</p>
@@ -591,6 +636,7 @@ Agents keep writing more. The reading has to get easier.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -713,5 +759,6 @@ Agents keep writing more. The reading has to get easier.</div>
     <span class="mono-label">made for Michael by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

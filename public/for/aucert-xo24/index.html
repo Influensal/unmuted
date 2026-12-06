@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #000000; --ph-fg: #f5f5f5; --ph-accent: #22c55e; --ph-font: "Inter", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/aucert-xo24/aucert-xo24-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Nothing gets enforced without a human</h3>
+          
           <div class="fd-body" id="post-text-1">Aucert agents suggest standards your team never wrote down, and none of them is enforced until a person approves it.
 
 The flow is short:
@@ -448,9 +469,13 @@ The flow is short:
 If the gate says BLOCKED, you can override it or put the build on hold. The call stays with your team, and the agents bring the evidence.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/aucert-xo24/post-1.png" alt="Post graphic for Aucert" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/aucert-xo24/post-1.png" download="aucert-xo24-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/aucert-xo24/post-1.pdf" download="aucert-xo24-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -468,6 +493,7 @@ If the gate says BLOCKED, you can override it or put the build on hold. The call
           </div>
           
           <h3 class="fd-title">The bug stays on the phone</h3>
+          
           <div class="fd-body" id="post-text-2">On the web, a bad release is a bad few minutes. You roll back and move on.
 
 On mobile, the bug sits on people&#39;s phones until they update, and the fix waits on a hotfix and then store review. That gap is why mobile teams check so carefully before they ship, and why so much of that checking is still done by hand.
@@ -479,9 +505,13 @@ Aucert exists for that slow part. Pick a build, start a scan, and the agents exp
 The release still can&#39;t be rolled back. What changes is how much you know before it goes out.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/aucert-xo24/post-2.png" alt="Post graphic for Aucert" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/aucert-xo24/post-2.png" download="aucert-xo24-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/aucert-xo24/post-2.pdf" download="aucert-xo24-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -499,6 +529,7 @@ The release still can&#39;t be rolled back. What changes is how much you know be
           </div>
           
           <h3 class="fd-title">I wrote the first line, then built the team that checked it</h3>
+          
           <div class="fd-body" id="post-text-3">I wrote the first line of mobile code at PhonePe and headed mobile architecture while the app grew to 500M+ users. Along the way I built the mobile team from zero to 300+ mobile and QA engineers.
 
 That&#39;s a lot of people whose work was making sure a build was good enough to ship. Before PhonePe I built Flipkart&#39;s first mobile apps and worked on WhatsApp Android at Meta.
@@ -508,9 +539,13 @@ Aucert is the verification work I know from the inside, handed to expert agents 
 Rajesh spent 11 years at PayPal, including a settlement engine rewrite, and patented automated payments testing. After that he built Multiplier&#39;s global payroll.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/aucert-xo24/post-3.png" alt="Post graphic for Aucert" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/aucert-xo24/post-3.png" download="aucert-xo24-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/aucert-xo24/post-3.pdf" download="aucert-xo24-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -527,7 +562,10 @@ Rajesh spent 11 years at PayPal, including a settlement engine rewrite, and pate
           </div>
           
           <h3 class="fd-title">Fixing in the same loop</h3>
-          <div class="fd-body" id="post-text-4">Your coding agent just wrote a feature in ten minutes.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Aucert</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Your coding agent just wrote a feature in ten minutes.
 
 So who checks it?
 
@@ -538,7 +576,9 @@ That&#39;s the part we&#39;re changing. Aucert plugs into agentic coding workflo
 Think about what that does to the timing. Checks that used to happen once in a while can run on every pull request.
 
 The code is getting faster. The checking should keep up with it.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It speaks directly to teams already using coding agents and shows where Aucert sits in their day.</p>
@@ -554,7 +594,10 @@ The code is getting faster. The checking should keep up with it.</div>
           </div>
           
           <h3 class="fd-title">450 engineering days</h3>
-          <div class="fd-body" id="post-text-5">Let&#39;s look at one worked example from our ROI calculator.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Aucert</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">Let&#39;s look at one worked example from our ROI calculator.
 
 Take a team of 25 mobile engineers. They ship 4 releases a month, and each engineer spends 5 hours validating every release.
 
@@ -565,7 +608,9 @@ It&#39;s a worked example with assumed inputs, a model rather than a customer re
 The time hides because it&#39;s spread across everybody, a few hours here and a few hours there.
 
 So think about your own release process. How many people touch every build before it ships, and for how long?</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns the ROI worked example into a number a buyer can picture for their own team, and it says plainly that the inputs are assumed.</p>
@@ -580,6 +625,7 @@ So think about your own release process. How many people touch every build befor
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -702,5 +748,6 @@ So think about your own release process. How many people touch every build befor
     <span class="mono-label">made for Vivek by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #05080a; --ph-fg: #f0e6d2; --ph-accent: #f0e6d2; --ph-font: "Chakra Petch", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/luminary-aoch/luminary-aoch-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">The deal that was going quiet</h3>
+          
           <div class="fd-body" id="post-text-1">Most AI agents sit idle until someone tells them what to do next.
 
 A deal going quiet is a good test of that. Nobody files a ticket for it. The momentum just drains, and by the time a person notices, the quarter is half gone.
@@ -451,9 +472,13 @@ In all three, nobody asks for a feature. A customer hands Luminary a part of the
 That is the difference between automating a task and owning an outcome. The agents are the same kind of workers. What changes is that something is leading them.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/luminary-aoch/post-1.png" alt="Post graphic for Luminary" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/luminary-aoch/post-1.png" download="luminary-aoch-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/luminary-aoch/post-1.pdf" download="luminary-aoch-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -471,6 +496,7 @@ That is the difference between automating a task and owning an outcome. The agen
           </div>
           
           <h3 class="fd-title">Three questions before an AI owns an outcome</h3>
+          
           <div class="fd-body" id="post-text-2">3 questions to ask before you let any AI own part of your business:
 
 1. Who owns each stage?
@@ -487,9 +513,13 @@ There is a fourth thing worth asking about, which is whether the company gets be
 An AI that leads work has to be easier to audit than the people it leads. These are the questions that make it so.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/luminary-aoch/post-2.png" alt="Post graphic for Luminary" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/luminary-aoch/post-2.png" download="luminary-aoch-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/luminary-aoch/post-2.pdf" download="luminary-aoch-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -507,6 +537,7 @@ An AI that leads work has to be easier to audit than the people it leads. These 
           </div>
           
           <h3 class="fd-title">From insider threats to an AI in charge</h3>
+          
           <div class="fd-body" id="post-text-3">At a cyber startup, I ran engineering, product and sales, and we grew to over 100,000 users across Fortune 500 companies.
 
 The product line I launched there was built to stop insider threats and agentic swarms.
@@ -519,6 +550,7 @@ Our position is that every moonshot should have a leader, so a company can run m
 
 We are in YC&#39;s Winter 2027 batch, building this in San Francisco.</div>
           <button type="button" class="fd-more">…see more</button>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> Your security background is credibility few AI CEO companies can claim, and it gives investors and buyers a reason to trust your approach to agents.</p>
@@ -534,7 +566,10 @@ We are in YC&#39;s Winter 2027 batch, building this in San Francisco.</div>
           </div>
           
           <h3 class="fd-title">It learns the business first</h3>
-          <div class="fd-body" id="post-text-4">Before our AI CEO plans anything, it builds a model of your company.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Luminary</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">Before our AI CEO plans anything, it builds a model of your company.
 
 That&#39;s the part people skip when they talk about agents.
 
@@ -549,7 +584,9 @@ And a leadership constitution shapes every decision it makes from there.
 Most agents start with a prompt. Ours starts with your whole company.
 
 I&#39;m Nikhil, CEO of Luminary. We&#39;re in YC&#39;s Winter 2027 batch, and that&#39;s where every mission begins.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It explains the world model and connectors in plain spoken language, which is the part buyers most need to understand.</p>
@@ -565,7 +602,10 @@ I&#39;m Nikhil, CEO of Luminary. We&#39;re in YC&#39;s Winter 2027 batch, and th
           </div>
           
           <h3 class="fd-title">More bets than founders can lead</h3>
-          <div class="fd-body" id="post-text-5">A founder can only lead so many bets at once.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Luminary</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">A founder can only lead so many bets at once.
 
 That&#39;s the real limit on most companies. Ideas are cheap. Leadership runs out.
 
@@ -578,7 +618,9 @@ With Luminary, each bet gets its own team of people and agents, and the work run
 And the agents don&#39;t wander. Each stage has an owner, and when a call takes judgment, it asks the right person.
 
 I&#39;m Nikhil, and that&#39;s what we&#39;re building at Luminary.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It turns your Work 2.0 positioning into a founder-level problem every buyer recognizes.</p>
@@ -593,6 +635,7 @@ I&#39;m Nikhil, and that&#39;s what we&#39;re building at Luminary.</div>
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -725,5 +768,6 @@ I&#39;m Nikhil, and that&#39;s what we&#39;re building at Luminary.</div>
     <span class="mono-label">made for Nikhil by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

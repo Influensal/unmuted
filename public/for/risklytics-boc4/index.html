@@ -17,6 +17,8 @@
 <link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>:root { --ph-bg: #f7f7f6; --ph-fg: #191919; --ph-accent: #8a4fd0; --ph-font: "display", Inter, "Segoe UI", sans-serif; }</style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -376,6 +378,23 @@
   .fd-dl { display: inline-flex; margin-top: 10px; padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--text-mid);
     background: rgba(255,255,255,.05); box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .fd-dl:hover { color: var(--text-hi); }
+  .fd-dls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fd-kit { display: inline-flex; margin-top: 18px; }
+  .fd-phone { margin: 18px auto 4px; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: #0b0b0c;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 50px rgba(0,0,0,.45); }
+  .fd-screen { position: relative; border-radius: 35px; overflow: hidden; background: var(--ph-bg); color: var(--ph-fg);
+    aspect-ratio: 9 / 17; display: flex; flex-direction: column; padding: 22px 22px 14px; }
+  .fd-ph-top { display: flex; justify-content: space-between; align-items: center; font: 500 11px/1 "JetBrains Mono", monospace;
+    letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .fd-ph-rec { display: inline-flex; align-items: center; gap: 6px; }
+  .fd-ph-rec i { width: 8px; height: 8px; border-radius: 50%; background: var(--ph-accent); animation: phrec 1.4s ease-in-out infinite; }
+  @keyframes phrec { 50% { opacity: .25; } }
+  .fd-script .fd-body.fd-prompt { flex: 1; margin-top: 18px; overflow-y: auto; color: var(--ph-fg); font-family: var(--ph-font);
+    font-size: 19px; line-height: 1.45; font-weight: 600; letter-spacing: -0.01em; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 6%, #000 88%, transparent); }
+  .fd-prompt::-webkit-scrollbar { display: none; }
+  .fd-ph-bot { display: flex; justify-content: center; padding-top: 10px; }
+  .fd-ph-bot i { width: 96px; height: 4px; border-radius: 4px; background: var(--ph-fg); opacity: .35; }
   .fd-pillars { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px; }
   .fd-pillars li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.03); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
   .fd-pillars h3 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; color: var(--text-hi); }
@@ -424,6 +443,7 @@
       <span class="eyebrow mono-label">01 · ready to post</span>
       <h2 class="display pr-h2">Your posts</h2>
       <p class="pr-note">Copy any of them and post it. They're yours either way.</p>
+      <a class="fd-kit btn btn-sm" href="/for/risklytics-boc4/risklytics-boc4-kit.zip" download>Download everything (.zip) ↓</a>
       <div class="fd-feed">
         
         <article class="card fd-post" id="post-1">
@@ -435,6 +455,7 @@
           </div>
           
           <h3 class="fd-title">Three insurance asks before your AI contract</h3>
+          
           <div class="fd-body" id="post-text-1">Before an enterprise customer signs with an AI software company, the insurance requirements often arrive first.
 
 Three things worth checking this week:
@@ -450,9 +471,13 @@ The order matters. Limits are easy to compare because they are numbers. Exclusio
 If your next contract has an insurance clause, put the clause next to your policy and go line by line before you reply to the buyer.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/risklytics-boc4/post-1.png" alt="Post graphic for Risklytics" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-1.png" download="risklytics-boc4-post-1.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-1.pdf" download="risklytics-boc4-carousel-1.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -470,6 +495,7 @@ If your next contract has an insurance clause, put the clause next to your polic
           </div>
           
           <h3 class="fd-title">The application has no field for autonomy</h3>
+          
           <div class="fd-body" id="post-text-2">A standard commercial insurance application has no fields for autonomy.
 
 There is no box for how much the machine decides on its own, who supervises it, or what happens when it fails. So an underwriter reading a robotics company&#39;s submission sees a general manufacturer, or a software company, and prices it that way or declines it.
@@ -487,9 +513,13 @@ Then there are the site requirements. Typical asks from a customer site are $1M 
 A robot headed to a hospital can pass every internal test and still not be allowed through the door without the umbrella. Check the site&#39;s insurance requirement before the pilot is scheduled.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/risklytics-boc4/post-2.png" alt="Post graphic for Risklytics" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-2.png" download="risklytics-boc4-post-2.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-2.pdf" download="risklytics-boc4-carousel-2.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -507,6 +537,7 @@ A robot headed to a hospital can pass every internal test and still not be allow
           </div>
           
           <h3 class="fd-title">Most of an application is already on your website</h3>
+          
           <div class="fd-body" id="post-text-3">Most of an insurance application is typing what your website already says.
 
 So the application starts from the website. A founder gives us the company site, the site is read, and the answers are drafted. The form arrives mostly filled in before the founder touches it.
@@ -525,9 +556,13 @@ The founder&#39;s time goes to checking, which is the one part nobody else can d
 If you have been putting off an application because it looks like a day of forms, start with your website and see how much of it is already filled in.</div>
           <button type="button" class="fd-more">…see more</button>
           
+          
           <figure class="fd-img">
             <img src="/for/risklytics-boc4/post-3.png" alt="Post graphic for Risklytics" width="1080" height="1350" loading="lazy">
+            <div class="fd-dls">
             <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-3.png" download="risklytics-boc4-post-3.png">download image ↓</a>
+            <a class="fd-dl mono-label" href="/for/risklytics-boc4/post-3.pdf" download="risklytics-boc4-carousel-3.pdf">carousel (PDF) ↓</a>
+            </div>
           </figure>
           
           <div class="fd-foot">
@@ -544,7 +579,10 @@ If you have been putting off an application because it looks like a day of forms
           </div>
           
           <h3 class="fd-title">Prototype exclusions and units in transit</h3>
-          <div class="fd-body" id="post-text-4">If you build hardware, there&#39;s a line in your policy that can quietly say no.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Risklytics</span></div>
+            <div class="fd-body fd-prompt" id="post-text-4">If you build hardware, there&#39;s a line in your policy that can quietly say no.
 
 It&#39;s in products and completed operations. That&#39;s the coverage for when something you made hurts someone or damages something after it ships.
 
@@ -557,7 +595,9 @@ Then there&#39;s equipment coverage. It&#39;s called inland marine, which sounds
 A lot of hardware founders don&#39;t think about either one until a unit is already on a truck.
 
 So before your next shipment, ask two things. Does my policy cover a prototype? And who pays if the unit gets damaged on the way?</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It brings the hardware side of your business forward, something none of your earlier posts touched.</p>
@@ -573,7 +613,10 @@ So before your next shipment, ask two things. Does my policy cover a prototype? 
           </div>
           
           <h3 class="fd-title">From the lifeguard chair to insurance</h3>
-          <div class="fd-body" id="post-text-5">I finished high school in 2023.
+          
+          <div class="fd-phone"><div class="fd-screen">
+            <div class="fd-ph-top"><span class="fd-ph-rec"><i></i>REC</span><span>Risklytics</span></div>
+            <div class="fd-body fd-prompt" id="post-text-5">I finished high school in 2023.
 
 That winter I was an assistant swim coach and a lifeguard at a YMCA in New Jersey. The next summer I was coaching at a swim club.
 
@@ -586,7 +629,9 @@ We work with robotics companies, AI software and agent companies, drone and spac
 A licensed producer reviews every submission, and nothing gets bound online.
 
 That&#39;s the job. Coverage for companies building machines that make their own decisions.</div>
-          <button type="button" class="fd-more">…see more</button>
+            <div class="fd-ph-bot"><i></i></div>
+          </div></div>
+          
           
           <div class="fd-foot">
             <p class="fd-why"><b>Why it works:</b> It lays out your real path in dated facts and says plainly who you now work for.</p>
@@ -601,6 +646,7 @@ That&#39;s the job. Coverage for companies building machines that make their own
     document.documentElement.classList.add('js');
     document.querySelectorAll('.fd-post').forEach(card => {
       const body = card.querySelector('.fd-body'), more = card.querySelector('.fd-more');
+      if (!more) { card.classList.add('open'); return; }
       if (body.scrollHeight <= body.clientHeight + 8) { card.classList.add('open'); }
       more.addEventListener('click', () => card.classList.add('open'));
     });
@@ -733,5 +779,6 @@ That&#39;s the job. Coverage for companies building machines that make their own
     <span class="mono-label">made for Samuel by unmuted.</span>
     <a class="mono-label" href="https://www.unmutedstudio.com" style="text-decoration:none">unmutedstudio.com</a>
   </div></footer>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
