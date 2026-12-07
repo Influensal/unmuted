@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Cursor from "@/components/Cursor";
 import SkipLink from "@/components/SkipLink";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -83,6 +84,7 @@ export default function RootLayout({
         <Footer />
         <MobileCTABar />
         <Cursor />
+        <Analytics />
       </body>
     </html>
   );
