@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content strategy for Ryan · unmuted.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Content strategy for Ryan Nene at Interlatent: posts, graphics, and 20 videos a month.">
+<meta property="og:title" content="Content strategy for Ryan · unmuted.">
+<meta property="og:description" content="Posts, graphics and 20 videos a month for Ryan Nene.">
+<meta property="og:site_name" content="unmuted.">
+<meta property="og:image" content="https://www.unmutedstudio.com/for/ryan-nene-bwb7/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.unmutedstudio.com/for/ryan-nene-bwb7/og.png">
+<link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --ground:#101113; --deep:#0b0c0d; --surface:#17181b;
+  --text-hi:#f4f4f2; --text-mid:#b9bcc1; --text-low:#7d828a; --text-quiet:#7a7f87;
+  --signal:#e85d11; --signal-hot:#f06a1d;
+  --surface-grad:linear-gradient(180deg,#1c1d21 0%,#141518 100%);
+  --surface-grad-2:linear-gradient(180deg,#202127 0%,#17181b 100%);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.5);
+  --ease:cubic-bezier(0.21,0.6,0.35,1);
+  --mono:"JetBrains Mono",ui-monospace,monospace; --sans:Inter,system-ui,sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; background:var(--ground); }
+body { background:var(--ground); color:var(--text-mid); font:400 16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a { color:inherit; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+h1,h2,h3,h4 { font-family:var(--sans); font-weight:600; letter-spacing:-0.03em; line-height:1.04; color:var(--text-hi); text-wrap:balance; }
+.eyebrow { font:500 11.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); display:flex; align-items:center; gap:10px; }
+.eyebrow .dot { width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 12px var(--signal); }
+.glow-word, .soft { color:var(--signal); text-shadow:0 0 60px rgba(232,93,17,.4); }
+.panel { background:var(--surface-grad); border-radius:20px; box-shadow:var(--card-shadow); }
+.grain { position:relative; isolation:isolate; }
+.grain::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.045; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:240px 240px; }
+.ember-top { background:radial-gradient(110% 65% at 50% -40%, rgba(232,93,17,.2) 0%, rgba(196,74,10,.06) 40%, transparent 72%), var(--ground); }
+.ember-glow { background:radial-gradient(110% 70% at 50% 160%, rgba(232,93,17,.22) 0%, rgba(196,74,10,.08) 38%, transparent 78%), var(--ground); }
+.btn { display:inline-flex; align-items:center; gap:10px; border-radius:999px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.btn-signal { background:linear-gradient(180deg,#f06a1d,#d95208); color:#0b0c0d; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(232,93,17,.35); transition:transform .2s ease; }
+.btn-signal:hover { transform:scale(1.03); }
+
+/* nav */
+nav.top { position:sticky; top:14px; z-index:50; display:flex; justify-content:center; padding-top:14px; }
+nav.top .pill { display:flex; align-items:center; justify-content:space-between; gap:30px; width:min(1000px, calc(100vw - 32px)); padding:10px 12px 10px 26px; border-radius:999px;
+  background:rgba(20,21,24,.82); backdrop-filter:blur(14px); box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.45); }
+.wordmark { font-weight:800; font-size:19px; letter-spacing:-0.04em; color:var(--text-hi); text-decoration:none; display:flex; align-items:baseline; gap:12px; }
+.wordmark b { font-weight:800; } .wordmark span { color:var(--signal); }
+.wordmark small { font:500 10.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); }
+nav.top ul { display:flex; gap:20px; list-style:none; font-size:13px; color:var(--text-mid); align-items:center; }
+nav.top ul a { text-decoration:none; } nav.top ul a:hover { color:var(--text-hi); }
+nav.top .btn-signal { padding:8px 16px; font-size:13px; }
+
+/* hero */
+.hero { padding:100px 0 96px; text-align:center; }
+.hero .eyebrow { justify-content:center; display:inline-flex; padding:8px 15px; border-radius:999px; background:rgba(255,255,255,.05); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+.hero .eyebrow .dot { animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.35; } }
+.hero h1 { font-size:88px; margin:30px auto 0; letter-spacing:-0.045em; line-height:1; }
+.hero .lede { font-size:20px; color:var(--text-mid); max-width:620px; margin:28px auto 0; line-height:1.55; }
+.hero .stats { display:flex; gap:12px; margin-top:48px; justify-content:center; flex-wrap:wrap; }
+.hero .stat { padding:18px 24px; min-width:150px; text-align:left; }
+.hero .stat b { display:block; font:600 38px/1 var(--sans); letter-spacing:-0.045em; color:var(--text-hi); }
+.hero .stat:first-child b { color:var(--signal); }
+.hero .stat span { font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); display:block; margin-top:10px; }
+.hero .from { margin-top:40px; font-size:14px; color:var(--text-low); }
+.hero .from b { color:var(--text-hi); font-weight:500; }
+
+section { padding:96px 0; }
+section.wash { background:var(--deep); }
+.sec-h { display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:end; margin-bottom:46px; }
+.sec-h h2 { font-size:52px; margin-top:18px; }
+.sec-h p { font-size:17.5px; color:var(--text-mid); line-height:1.6; }
+
+.minute { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.minute .m { padding:24px 22px 26px; }
+.minute .n { font:500 11px/1 var(--mono); color:var(--signal); letter-spacing:.14em; }
+.minute h4 { font-size:21px; margin:28px 0 10px; letter-spacing:-0.02em; }
+.minute p { font-size:14px; color:var(--text-mid); line-height:1.5; }
+
+.nums { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.num { padding:24px; }
+.num b { display:block; font:600 44px/1 var(--sans); letter-spacing:-0.045em; color:var(--text-hi); }
+.num .k { font-size:14px; margin-top:12px; line-height:1.45; color:var(--text-mid); }
+.num .s { font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); margin-top:10px; }
+.gaps { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.gap { padding:28px 30px; display:grid; grid-template-columns:46px 1fr; gap:14px; }
+.gap .i { width:34px; height:34px; border-radius:10px; background:rgba(232,93,17,.14); color:var(--signal); display:grid; place-items:center; font:600 14px/1 var(--mono); }
+.gap h4 { font-size:21px; letter-spacing:-0.02em; }
+.gap p { font-size:15px; color:var(--text-mid); margin-top:8px; line-height:1.55; }
+
+.plat { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.plat .p { padding:30px; }
+.plat h3 { font-size:30px; }
+.plat .who { font-size:15px; color:var(--text-low); margin-top:10px; }
+.plat ul { list-style:none; margin-top:20px; }
+.plat li { padding:12px 0; border-top:1px solid rgba(255,255,255,.06); font-size:15px; display:flex; justify-content:space-between; gap:20px; color:var(--text-hi); }
+.plat li span { color:var(--text-mid); text-align:right; }
+
+.founder-top { display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start; }
+.founder-top h2 { font-size:72px; margin-top:18px; letter-spacing:-0.045em; }
+.founder-top .role { font:500 21px/1.35 var(--sans); letter-spacing:-0.015em; color:var(--signal); margin-top:16px; }
+.founder-top .desc { font-size:17px; color:var(--text-mid); margin-top:22px; line-height:1.65; max-width:520px; }
+.voice { padding:28px; }
+.voice h4 { font:500 11px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); }
+.voice .row { display:grid; grid-template-columns:120px 1fr; gap:18px; padding:13px 0; border-top:1px solid rgba(255,255,255,.06); font-size:14.5px; margin-top:0; }
+.voice h4 + .row { margin-top:14px; }
+.voice .row b { font-weight:600; color:var(--text-hi); }
+.voice .row span { color:var(--text-mid); }
+.phr { display:flex; flex-wrap:wrap; gap:8px; }
+.phr i { font-style:normal; background:rgba(232,93,17,.13); color:#f7b48c; padding:4px 10px; border-radius:999px; font-size:13px; }
+.phr i.no { background:rgba(255,255,255,.04); color:var(--text-low); text-decoration:line-through; }
+
+.shows { display:grid; grid-template-columns:repeat(var(--cols,5),1fr); gap:12px; margin-top:56px; }
+.show { padding:22px 20px 24px; display:flex; flex-direction:column; }
+.show .c { font:500 10.5px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--signal); }
+.show h4 { font-size:22px; margin-top:22px; letter-spacing:-0.02em; }
+.show p { font-size:13.5px; color:var(--text-mid); margin-top:8px; line-height:1.5; flex:1; }
+.show .in { font-size:12.5px; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,.06); color:var(--text-low); }
+.show .in b { color:var(--text-hi); font-weight:600; }
+
+.subh { display:flex; align-items:baseline; justify-content:space-between; margin:84px 0 26px; }
+.subh h3 { font-size:34px; }
+.subh span { font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-low); }
+
+.post { margin-bottom:34px; }
+.post-meta { display:flex; gap:12px; align-items:center; margin-bottom:12px; font:500 11px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); }
+.tag { height:26px; display:inline-flex; align-items:center; padding:0 12px; border-radius:999px; background:rgba(232,93,17,.14); color:var(--signal); font-weight:500; }
+.post-grid { display:grid; grid-template-columns:minmax(0,620px) 1fr; gap:34px; align-items:start; }
+.li { background:var(--surface-grad-2); border-radius:20px; box-shadow:var(--card-shadow); overflow:hidden; }
+.li-head { display:flex; gap:12px; align-items:center; padding:22px 24px 8px; }
+.av { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none; color:#0b0c0d; font-weight:800; font-size:16px;
+  background:linear-gradient(140deg,#f06a1d,#b8460a); box-shadow:0 0 0 3px rgba(232,93,17,.15); }
+.av.sm { width:32px; height:32px; font-size:13px; box-shadow:none; }
+.li-head b { display:block; font-size:15px; color:var(--text-hi); } .li-head small { font-size:12.5px; color:var(--text-low); }
+.li-body { padding:10px 24px 20px; font-size:15px; line-height:1.55; color:var(--text-hi); }
+.li-body p { min-height:.6em; }
+.li-img { padding:0 16px; } .li-img img { display:block; width:100%; border-radius:12px; }
+.li-foot, .x-foot { display:flex; gap:14px; align-items:center; padding:16px 24px 20px; }
+.copy { border:0; cursor:pointer; padding:7px 14px; border-radius:999px; background:rgba(232,93,17,.14); color:var(--signal); font:600 12.5px/1 var(--sans); flex:none; transition:background .25s ease; }
+.copy:hover { background:rgba(232,93,17,.26); }
+.copy.ok { background:var(--signal); color:#0b0c0d; }
+.src, .x-foot span { font-size:12px; color:var(--text-low); line-height:1.45; }
+.why { position:sticky; top:110px; padding:26px 28px; border-radius:20px; background:radial-gradient(120% 90% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad); box-shadow:var(--card-shadow); }
+.why-l { font:500 11px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--signal); }
+.why p { font-size:16px; color:var(--text-hi); margin-top:14px; line-height:1.6; }
+
+.xs { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; align-items:start; }
+.x { background:var(--surface-grad-2); border-radius:20px; box-shadow:var(--card-shadow); overflow:hidden; }
+.x-head { display:flex; gap:10px; align-items:center; padding:18px 20px 4px; font-size:14px; color:var(--text-hi); }
+.x-head small { color:var(--text-low); }
+.x-body { padding:8px 20px 14px 62px; font-size:15px; line-height:1.5; color:var(--text-hi); }
+.x-body p { min-height:.5em; }
+.x-img { padding:0 20px 4px 62px; } .x-img img { width:100%; border-radius:14px; display:block; }
+.x-foot { padding:12px 20px 18px 62px; }
+
+.cal { display:grid; grid-template-columns:120px repeat(5,1fr); border-radius:20px; overflow:hidden; background:var(--surface-grad); box-shadow:var(--card-shadow); }
+.cal > div { padding:14px; border-right:1px solid rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; min-height:66px; color:var(--text-hi); }
+.cal .h { font:500 11px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--text-low); min-height:auto; }
+.cal .lab { font:600 15px/1.2 var(--sans); }
+.cal .lab small { display:block; font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); margin-top:6px; }
+.ev { display:block; padding:7px 10px; border-radius:10px; margin-bottom:6px; line-height:1.3; }
+.ev.li { background:linear-gradient(180deg,#f06a1d,#c94c07); color:#0b0c0d; font-weight:600; box-shadow:0 8px 24px rgba(232,93,17,.25); border-radius:10px; overflow:visible; }
+.ev.xx { background:rgba(255,255,255,.06); }
+.ev.dm { box-shadow:inset 0 0 0 1px rgba(232,93,17,.6); color:#f7b48c; }
+.ev small { display:block; opacity:.7; font-size:11px; font-weight:500; }
+.legend { display:flex; gap:22px; margin-top:16px; font-size:13px; color:var(--text-low); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:7px; vertical-align:-1px; }
+.volume { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px; }
+
+.demos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.demo { overflow:hidden; display:flex; flex-direction:column; }
+.demo .pic { height:170px; position:relative; overflow:hidden; }
+.demo .pic img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(.85); }
+.demo .pic::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, #1a1b1f); }
+.demo .pic span { position:absolute; z-index:1; left:14px; top:14px; background:rgba(16,17,19,.85); color:var(--signal); border-radius:999px; padding:6px 11px; font:500 10.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.demo .in { padding:18px 22px 24px; }
+.demo h4 { font-size:21px; letter-spacing:-0.02em; }
+.demo .ask { background:rgba(255,255,255,.05); border-radius:14px; padding:12px 14px; font-size:13.5px; margin-top:14px; line-height:1.45; color:var(--text-hi); }
+.demo ol { list-style:none; counter-reset:b; margin-top:14px; }
+.demo li { counter-increment:b; display:grid; grid-template-columns:28px 1fr; font-size:13px; color:var(--text-mid); padding:5px 0; line-height:1.4; }
+.demo li::before { content:counter(b); font:500 11px/20px var(--mono); width:20px; height:20px; border-radius:6px; background:rgba(232,93,17,.14); text-align:center; color:var(--signal); }
+
+.prompts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.prompts .p { padding:28px; }
+.prompts h4 { font-size:24px; }
+.bub { background:rgba(255,255,255,.06); color:var(--text-hi); border-radius:16px 16px 16px 4px; padding:12px 16px; font-size:14.5px; margin-top:10px; width:fit-content; max-width:92%; }
+
+.facts { columns:2; column-gap:40px; }
+.fact { break-inside:avoid; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.06); display:grid; grid-template-columns:150px 1fr; gap:16px; font-size:14.5px; color:var(--text-hi); }
+.fact b { font:600 21px/1.1 var(--sans); letter-spacing:-0.03em; color:var(--signal); }
+.fact span small { display:block; color:var(--text-low); font:500 10.5px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; margin-top:6px; }
+
+.weeks { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.wk { padding:24px; }
+.wk .w { font:500 11px/1 var(--mono); color:var(--signal); letter-spacing:.16em; text-transform:uppercase; }
+.wk h4 { font-size:21px; margin:16px 0 14px; letter-spacing:-0.02em; }
+.wk ul { list-style:none; font-size:13.5px; color:var(--text-mid); }
+.wk li { padding:7px 0; border-top:1px solid rgba(255,255,255,.06); line-height:1.4; }
+.loop { display:grid; grid-template-columns:repeat(4,1fr); margin-top:12px; }
+.step { padding:26px 24px; border-left:1px solid rgba(255,255,255,.06); }
+.step:first-child { border-left:0; }
+.step b { font:500 13px/1 var(--mono); letter-spacing:.14em; color:var(--signal); }
+.step h4 { font-size:20px; margin-top:16px; letter-spacing:-0.02em; }
+.step p { font-size:14px; color:var(--text-mid); margin-top:8px; line-height:1.5; }
+
+.cta { text-align:center; padding:130px 0 120px; }
+.cta .eyebrow { justify-content:center; }
+.cta h2 { font-size:64px; max-width:900px; margin:22px auto 0; letter-spacing:-0.045em; }
+.cta p { font-size:18.5px; color:var(--text-mid); max-width:560px; margin:22px auto 0; line-height:1.55; }
+.cta .btn { margin-top:36px; padding:18px 32px; font-size:17px; }
+footer { padding:28px 0 40px; background:var(--deep); font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-quiet); }
+footer .wrap { display:flex; justify-content:space-between; }
+footer a { text-decoration:none; }
+.vmix { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.vmix .num b { color:var(--signal); }
+.vh { display:flex; align-items:baseline; justify-content:space-between; margin:56px 0 20px; }
+.vh h3, .vh2 h3 { font-size:28px; }
+.vh span, .vh2 span { font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-low); }
+.vcols { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.vcol { padding:28px 30px; }
+.vh2 { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.vrow { padding:16px 0; border-top:1px solid rgba(255,255,255,.06); display:grid; grid-template-columns:1fr auto; gap:4px 16px; }
+.vrow b { color:var(--text-hi); font-size:17px; font-weight:600; }
+.vrow em { font:500 10.5px/1.8 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--signal); font-style:normal; }
+.vrow p { grid-column:1 / -1; font-size:14.5px; color:var(--text-mid); line-height:1.55; }
+</style></head>
+
+<body>
+
+<nav class="top"><div class="pill">
+  <a class="wordmark" href="https://www.unmutedstudio.com"><b>unmuted<span>.</span></b><small>for Ryan</small></a>
+  <ul><li><a href="#found">What we found</a></li><li><a href="#ryan">Your lane</a></li><li><a href="#week">The week</a></li><li><a href="#demos">Video</a></li><li><a class="btn btn-signal" href="#next">Start</a></li></ul>
+</div></nav>
+
+<header class="hero ember-top grain" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Prepared for Ryan Nene · December 2026</div>
+    <h1>You have the attention.<br><span class="glow-word">Now show the work.</span></h1>
+    <p class="lede">Launch week put your name in front of a lot of new people. This is a content plan to make sure what they find next is Ivy, the infrastructure behind it, and the person who builds it.</p>
+    <div class="from">From <b>Abhinav at Unmuted</b>.</div>
+  </div>
+</header>
+
+<section id="found"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>01 · What we found</div><h2>The attention arrived before the content.</h2></div>
+  <p>Your posts on X and LinkedIn, the Interlatent and Sean accounts since July, and the launch week press.</p></div>
+  <div class="nums">
+    <div class="num panel"><b>454K</b><div class="k">views on the Ivy launch post on X</div><div class="s">774 likes · company account</div></div>
+    <div class="num panel"><b>438</b><div class="k">reactions and 44 comments on your YC post</div><div class="s">LinkedIn, Dec 3</div></div>
+    <div class="num panel"><b>6</b><div class="k">outlets covered you in five days</div><div class="s">Inc42, Mint, NDTV Profit and more</div></div>
+    <div class="num panel"><b>16</b><div class="k">tweets on your X account so far</div><div class="s">1.6K followers</div></div>
+  </div>
+  <div class="gaps">
+    <div class="gap panel"><div class="i">1</div><div><h4>People are looking, and there's little to find</h4><p>A new follower from launch week finds three original tweets and one LinkedIn post. The work you've done since May isn't on your profile.</p></div></div>
+    <div class="gap panel"><div class="i">2</div><div><h4>Your best stories are on other accounts</h4><p>The 42-minute Molmo run, 1,000 episodes in 10 minutes and the 156 FineART episodes all went out from Interlatent or Sean.</p></div></div>
+    <div class="gap panel"><div class="i">3</div><div><h4>Sean already owns demos</h4><p>He posts what Ivy can do almost every day. Your lane is why it works: Dataroom, keeping data remote, many agents on one data plane.</p></div></div>
+    <div class="gap panel"><div class="i">4</div><div><h4>LinkedIn is your bigger room</h4><p>One post, 438 reactions. It's where robotics teams, researchers and future hires will read the long version.</p></div></div>
+  </div>
+</div></section>
+
+<section id="ryan" class="wash"><div class="wrap">
+  <div class="founder-top">
+    <div><div class="eyebrow"><span class="dot"></span>02 · Ryan Nene · Co-founder &amp; CTO</div><h2>The why behind Ivy.</h2>
+      <div class="role">Why Ivy is built the way it is, from the person who built it.</div>
+      <p class="desc">USC with a 3.96, AI research at CAIS++ since freshman year, a CURVE fellowship, and CTO of Interlatent since May. Your lane is the engineering underneath: the design decisions, the runs and their numbers, and practical guides for teams working with robot video. Sean shows what Ivy does. You explain why it works.</p></div>
+    <div class="voice panel"><h4>How Ryan sounds</h4>
+      <div class="row"><b>Lines</b><span>Plain, earnest sentences. No hype.</span></div>
+      <div class="row"><b>Hooks</b><span>The problem first, named honestly.</span></div>
+      <div class="row"><b>Lists</b><span>→ arrows, with the real numbers.</span></div>
+      <div class="row"><b>Already his</b><span class="phr"><i>difficult, painful, and slow</i><i>Here is our solution.</i><i>Try it out!</i></span></div>
+      <div class="row"><b>Never</b><span class="phr"><i class="no">buzzwords</i><i class="no">em dashes</i><i class="no">Sean's demos</i></span></div>
+    </div>
+  </div>
+  <div class="shows" style="--cols:5">
+    <div class="show panel"><div class="c">Every 2 weeks</div><h4>Infra Notes</h4><p>One design decision behind Ivy, explained. Why video and metadata live apart.</p></div>
+    <div class="show panel"><div class="c">Weekly</div><h4>Build Log</h4><p>One run, start to finish, with the numbers. Model, GPU, time, result.</p></div>
+    <div class="show panel"><div class="c">Every 2 weeks</div><h4>Field Guide</h4><p>Practical checklists for teams training on robot video.</p></div>
+    <div class="show panel"><div class="c">Monthly</div><h4>Origins</h4><p>CAIS++, the pneumonia ResNet, and the path from research to infra.</p></div>
+    <div class="show panel"><div class="c">From January</div><h4>Inside W27</h4><p>What the batch is teaching you, from your weekly voice note.</p></div>
+  </div>
+
+  <div class="subh"><h3>LinkedIn, first two weeks</h3><span></span></div>
+  
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Infra Notes</span><span class="id">R-LI-1</span><span class="when">Tue 8:30am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">R</div><div><b>Ryan Nene</b><small>Co-founder &amp; CTO at Interlatent (YC W27)</small></div></div>
+      <div class="li-body" data-copy><p>You can&#x27;t dump terabytes of robotics data onto a laptop and point an agent at it.</p><p>&nbsp;</p><p>That was the problem we wrote down in October, when we built Dataroom.</p><p>&nbsp;</p><p>Video is getting easier to collect. Working with it is still difficult, painful and slow.</p><p>&nbsp;</p><p>We built around three rules:</p><p>&nbsp;</p><p>→ Store video and metadata separately</p><p>→ Let multiple agents work on the same data plane</p><p>→ Keep data on its remote source, and copy and re-encode as little as possible</p><p>&nbsp;</p><p>The goal was to make robot data as easy to work with as a CSV.</p><p>&nbsp;</p><p>A month later we shipped the Ivy preview.</p></div>
+      <div class="li-img"><a href="/for/ryan-nene-bwb7/graphics/r1-dataroom.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/r1-dataroom.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Interlatent Dataroom post, Oct 6; Ivy preview, Nov 4.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Opens your lane on day one. Sean shows what Ivy does. This is why it&#x27;s built the way it is, and only the CTO can write it.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Build Log</span><span class="id">R-LI-2</span><span class="when">Thu 8:30am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">R</div><div><b>Ryan Nene</b><small>Co-founder &amp; CTO at Interlatent (YC W27)</small></div></div>
+      <div class="li-body" data-copy><p>We post-trained Molmo3-4B as a robot reward model on one A100.</p><p>&nbsp;</p><p>42 minutes from the first prompt to loading the trained model. Training and validation included.</p><p>&nbsp;</p><p>→ Accuracy went from 54% to 70%</p><p>→ NVIDIA&#x27;s FLORA, a 24B model, scores 67 to 75.8%</p><p>→ Ours is a sixth of the size</p><p>&nbsp;</p><p>One GPU. Under an hour. In range of a model six times bigger.</p><p>&nbsp;</p><p>The agent ran it all through Ivy.</p></div>
+      <div class="li-img"><a href="/for/ryan-nene-bwb7/graphics/r2-one-a100.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/r2-one-a100.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Interlatent on X, Dec 9.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Your strongest number, and it went out only on the company account. A Build Log puts the CTO&#x27;s name on the run.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Field Guide</span><span class="id">R-LI-3</span><span class="when">Tue 8:30am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">R</div><div><b>Ryan Nene</b><small>Co-founder &amp; CTO at Interlatent (YC W27)</small></div></div>
+      <div class="li-body" data-copy><p>Before you train on robot video, check the footage.</p><p>&nbsp;</p><p>These are the problems that quietly break a dataset:</p><p>&nbsp;</p><p>→ Cut-off files</p><p>→ Dropped frames</p><p>→ Frame rate drift</p><p>→ Missing UTC timestamps</p><p>→ Cameras out of sync</p><p>→ Blurry or dark footage</p><p>→ Hands out of view</p><p>&nbsp;</p><p>Each one is easy to catch in one video. Much harder in 40,000.</p><p>&nbsp;</p><p>In October we pointed our agent at FineART, a public dataset with 40K+ demos. It found 156 episodes with no annotations at all.</p><p>&nbsp;</p><p>You can give Ivy your own checks on top of these.</p><p>&nbsp;</p><p>What&#x27;s on your list?</p></div>
+      <div class="li-img"><a href="/for/ryan-nene-bwb7/graphics/r3-checklist.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/r3-checklist.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Flag list from interlatent.com; FineART finding from Sean Ahn on X, Oct 29.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Useful to every robotics team, so it gets saved and shared. The question at the end pulls their own checks into the comments.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Build Log</span><span class="id">R-LI-4</span><span class="when">Thu 8:30am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">R</div><div><b>Ryan Nene</b><small>Co-founder &amp; CTO at Interlatent (YC W27)</small></div></div>
+      <div class="li-body" data-copy><p>I joined Interlatent as co-founder and CTO in May.</p><p>&nbsp;</p><p>Here&#x27;s everything we&#x27;ve shipped since:</p><p>&nbsp;</p><p>→ Jul 2: v0, an online robotics lab running Hugging Face models on SO-101 and YAM arms</p><p>→ Jul 16: interviews with researchers at NVIDIA, Tesla, DeepMind, AGIBOT and the Allen Institute</p><p>→ Jul 29: open-source VR teleoperation</p><p>→ Aug: we moved on from hosted infrastructure</p><p>→ Oct 6: Dataroom</p><p>→ Nov 4: Ivy preview</p><p>→ Dec 3: Ivy launch, and YC W27</p><p>&nbsp;</p><p>Every version pointed at the same problem. Working with video is difficult, painful and slow.</p><p>&nbsp;</p><p>Video is the first step.</p></div>
+      <div class="li-img"><a href="/for/ryan-nene-bwb7/graphics/r4-six-months.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/r4-six-months.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Ryan&#x27;s LinkedIn (CTO since May 2026); Interlatent and Sean Ahn posts, Jul to Dec.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Launch week brought new followers who don&#x27;t know the story. This gives them all six months in one post.</p></aside>
+  </div>
+</article>
+  <div class="subh"><h3>X</h3><span></span></div>
+  <div class="xs">
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">R</div><b>Ryan Nene</b><small>@rn_111110</small></div>
+  <div class="x-body" data-copy><p>A month ago almost nobody used Ivy.</p><p>&nbsp;</p><p>Now 100+ vision models have been trained on it, and MCP usage is up 10x.</p></div><div class="x-img"><a href="/for/ryan-nene-bwb7/graphics/rx-100-models.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/rx-100-models.png" alt=""></a></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Numbers from Sean, Dec 5.</span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">R</div><b>Ryan Nene</b><small>@rn_111110</small></div>
+  <div class="x-body" data-copy><p>1,000 robot episodes from Almond Robotics&#x27; open dataset. 1M+ frames.</p><p>&nbsp;</p><p>Our agent annotated every one of them in 10 minutes.</p></div><div class="x-img"><a href="/for/ryan-nene-bwb7/graphics/rx-1000-episodes.png" target="_blank"><img src="/for/ryan-nene-bwb7/graphics/rx-1000-episodes.png" alt=""></a></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Sean, Oct 19.</span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">R</div><b>Ryan Nene</b><small>@rn_111110</small></div>
+  <div class="x-body" data-copy><p>Before Interlatent I trained a ResNet to diagnose pneumonia at USC.</p><p>&nbsp;</p><p>Now I build the infrastructure agents use to train vision models.</p><p>&nbsp;</p><p>Both start with the data.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Origins. From your CAIS++ work.</span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">R</div><b>Ryan Nene</b><small>@rn_111110</small></div>
+  <div class="x-body" data-copy><p>Setting up Ivy takes one message to your agent:</p><p>&nbsp;</p><p>&quot;Set up ivy by interlatent&quot;</p><p>&nbsp;</p><p>Works in Claude Code, Codex or any MCP client. Connects to AWS, Hugging Face and Google Drive.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Pin this one.</span></div>
+</div></div>
+</div></section>
+
+<section id="week"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>03 · The week</div><h2>The week.</h2></div>
+  <p>LinkedIn is where robotics teams and researchers read. X is where YC, investors and agent builders are. We schedule around Sean's demos so you two never land the same morning.</p></div>
+  <div class="cal">
+    <div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+    <div class="lab">Ryan<small>CTO</small></div>
+    <div><span class="ev xx">X · Build Log number</span></div>
+    <div><span class="ev li">LinkedIn<small>8:30am PT</small></span><span class="ev xx">X</span></div>
+    <div><span class="ev xx">X</span></div>
+    <div><span class="ev li">LinkedIn<small>8:30am PT</small></span><span class="ev xx">X</span></div>
+    <div><span class="ev xx">X</span></div>
+    <div class="lab">Video<small>5 a week</small></div>
+    <div><span class="ev dm">Demo<small>Ivy</small></span></div>
+    <div><span class="ev dm">Ryan<small>Infra Notes / Origins</small></span></div>
+    <div><span class="ev dm">Demo<small>Ivy</small></span></div>
+    <div><span class="ev dm">Ryan<small>Build Log</small></span></div>
+    <div><span class="ev dm">Ryan<small>Inside W27</small></span></div>
+  </div>
+  <div class="legend"><span><i style="background:#e85d11"></i>LinkedIn post with graphic</span><span><i style="background:rgba(255,255,255,.12)"></i>X post</span><span><i style="box-shadow:inset 0 0 0 1px #e85d11"></i>Video, posted on both platforms</span></div>
+</div></section>
+
+<section id="demos" class="wash"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>04 · Video</div><h2>20 videos a month.</h2></div>
+  <p>Eight Ivy demos, eight of you on camera, four from inside the batch. Talking videos are filmed in one session a month. Every video also gets cut into an X post and a LinkedIn clip.</p></div>
+  <div class="vmix">
+    <div class="num panel"><b>8</b><div class="k">Ivy demos</div><div class="s">2 a week</div></div>
+    <div class="num panel"><b>8</b><div class="k">Ryan on camera</div><div class="s">Infra Notes · Build Log · Origins</div></div>
+    <div class="num panel"><b>4</b><div class="k">Inside W27</div><div class="s">From January. Extra demos until then</div></div>
+  </div>
+  <div class="vh"><h3>Demos</h3><span>8 a month · one prompt, the full run, the result</span></div>
+  <div class="demos">
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-2.webp"><span>Setup</span></div><div class="in"><h4>One message to start</h4><div class="ask">Set up ivy by interlatent</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-1.webp"><span>Annotation</span></div><div class="in"><h4>1,000 episodes, 10 minutes</h4><div class="ask">Import this Hugging Face dataset and annotate every episode.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-5.webp"><span>Training</span></div><div class="in"><h4>One A100, 42 minutes</h4><div class="ask">Post-train Molmo3-4B as a reward model for this task.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-4.webp"><span>Quality check</span></div><div class="in"><h4>Find the bad takes</h4><div class="ask">Flag dropped frames, frame rate drift and cameras out of sync.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-3.webp"><span>Audit</span></div><div class="in"><h4>156 empty episodes</h4><div class="ask">Find every episode in FineART with no annotations.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/ryan-nene-bwb7/brand-assets/take-6.webp"><span>Custom model</span></div><div class="in"><h4>Your criteria, every video</h4><div class="ask">Build a vision model for these criteria and run it on the whole dataset.</div></div></div>
+  </div>
+  <div class="vcols">
+    <div class="vcol panel"><div class="vh2"><h3>Ryan on camera</h3><span>8 a month</span></div>
+      <div class="vrow"><b>Infra Notes</b><em>3 a month</em><p>One decision on a whiteboard. Why video and metadata are stored apart. Why the data stays on its remote source. How many agents share one data plane.</p></div>
+      <div class="vrow"><b>Build Log</b><em>3 a month</em><p>Face and screen. One run start to finish: the Molmo reward model, a dataset audit, a custom vision model.</p></div>
+      <div class="vrow"><b>Origins</b><em>2 a month</em><p>CAIS++ and the pneumonia ResNet. Interning at IIT Bombay and WashU. How research turned into infrastructure.</p></div>
+    </div>
+    <div class="vcol panel"><div class="vh2"><h3>Inside W27</h3><span>4 a month</span></div>
+      <div class="vrow"><b>The batch, weekly</b><em>from January</em><p>60 seconds on a phone. What you learned that week, what you changed in Ivy because of it. Straight from your voice note.</p></div>
+      <div class="vrow"><b>Until January</b><em>4 more demos</em><p>Before the batch starts, these slots go to extra Ivy demos, so you still get 20 in December.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>05 · Your 15 minutes</div><h2>Your 15 minutes.</h2></div>
+  <p>One voice note a week. Build Log and Inside W27 come from these answers, so nothing is made up.</p></div>
+  <div class="prompts" style="grid-template-columns:1fr">
+    <div class="p panel"><h4>For Ryan</h4>
+      <div class="bub">What run this week are you proudest of? Model, GPU, time, result.</div>
+      <div class="bub">What did an agent get wrong on Ivy, and what did you change?</div>
+      <div class="bub">What design decision did the team argue about?</div>
+      <div class="bub">What did a robotics team ask for that you didn't expect?</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta ember-glow grain" id="next">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Next step</div>
+    <h2>Want us to run it?</h2>
+    <p>Reply to Abhinav and we'll set up a 30-minute call. Posts can go out the same week, and nothing goes out without your OK.</p>
+    <a class="btn btn-signal" href="https://x.com/messages" target="_blank">Reply to Abhinav</a>
+  </div>
+</section>
+<footer><div class="wrap"><span>made for Ryan by unmuted.</span><a href="https://www.unmutedstudio.com">unmutedstudio.com</a></div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const box = b.closest('.li, .x').querySelector('[data-copy]');
+  const t = [...box.querySelectorAll('p')].map(p => p.textContent.replace(/ /g, '')).join('\n');
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = b.closest('.x') ? 'Copy' : 'Copy post'; b.classList.remove('ok'); }, 1400); });
+}));
+</script>
+</body></html>
