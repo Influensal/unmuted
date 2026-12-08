@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content strategy for Nour and Yousef · unmuted.</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Content strategy for Nour Zahzah and Yousef Helal at Gradon: posts, graphics, and 20 videos a month.">
+<meta property="og:title" content="Content strategy for Nour and Yousef · unmuted.">
+<meta property="og:description" content="Posts, graphics and 20 videos a month for Gradon's founders.">
+<meta property="og:site_name" content="unmuted.">
+<meta property="og:image" content="https://www.unmutedstudio.com/for/gradon-strategy-wg2s/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.unmutedstudio.com/for/gradon-strategy-wg2s/og.png">
+
+<link rel="icon" href="https://www.unmutedstudio.com/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --ground:#101113; --deep:#0b0c0d; --surface:#17181b;
+  --text-hi:#f4f4f2; --text-mid:#b9bcc1; --text-low:#7d828a; --text-quiet:#7a7f87;
+  --signal:#e85d11; --signal-hot:#f06a1d;
+  --surface-grad:linear-gradient(180deg,#1c1d21 0%,#141518 100%);
+  --surface-grad-2:linear-gradient(180deg,#202127 0%,#17181b 100%);
+  --card-shadow:inset 0 1px 0 rgba(255,255,255,.055), 0 24px 60px rgba(0,0,0,.5);
+  --ease:cubic-bezier(0.21,0.6,0.35,1);
+  --mono:"JetBrains Mono",ui-monospace,monospace; --sans:Inter,system-ui,sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; background:var(--ground); }
+body { background:var(--ground); color:var(--text-mid); font:400 16px/1.6 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+a { color:inherit; }
+.wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+h1,h2,h3,h4 { font-family:var(--sans); font-weight:600; letter-spacing:-0.03em; line-height:1.04; color:var(--text-hi); text-wrap:balance; }
+.eyebrow { font:500 11.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); display:flex; align-items:center; gap:10px; }
+.eyebrow .dot { width:7px; height:7px; border-radius:50%; background:var(--signal); box-shadow:0 0 12px var(--signal); }
+.glow-word, .soft { color:var(--signal); text-shadow:0 0 60px rgba(232,93,17,.4); }
+.panel { background:var(--surface-grad); border-radius:20px; box-shadow:var(--card-shadow); }
+.grain { position:relative; isolation:isolate; }
+.grain::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.045; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:240px 240px; }
+.ember-top { background:radial-gradient(110% 65% at 50% -40%, rgba(232,93,17,.2) 0%, rgba(196,74,10,.06) 40%, transparent 72%), var(--ground); }
+.ember-glow { background:radial-gradient(110% 70% at 50% 160%, rgba(232,93,17,.22) 0%, rgba(196,74,10,.08) 38%, transparent 78%), var(--ground); }
+.btn { display:inline-flex; align-items:center; gap:10px; border-radius:999px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.btn-signal { background:linear-gradient(180deg,#f06a1d,#d95208); color:#0b0c0d; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 28px rgba(232,93,17,.35); transition:transform .2s ease; }
+.btn-signal:hover { transform:scale(1.03); }
+
+/* nav */
+nav.top { position:sticky; top:14px; z-index:50; display:flex; justify-content:center; padding-top:14px; }
+nav.top .pill { display:flex; align-items:center; justify-content:space-between; gap:30px; width:min(1000px, calc(100vw - 32px)); padding:10px 12px 10px 26px; border-radius:999px;
+  background:rgba(20,21,24,.82); backdrop-filter:blur(14px); box-shadow:inset 0 1px 0 rgba(255,255,255,.07), 0 12px 40px rgba(0,0,0,.45); }
+.wordmark { font-weight:800; font-size:19px; letter-spacing:-0.04em; color:var(--text-hi); text-decoration:none; display:flex; align-items:baseline; gap:12px; }
+.wordmark b { font-weight:800; } .wordmark span { color:var(--signal); }
+.wordmark small { font:500 10.5px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); }
+nav.top ul { display:flex; gap:20px; list-style:none; font-size:13px; color:var(--text-mid); align-items:center; }
+nav.top ul a { text-decoration:none; } nav.top ul a:hover { color:var(--text-hi); }
+nav.top .btn-signal { padding:8px 16px; font-size:13px; }
+
+/* hero */
+.hero { padding:100px 0 96px; text-align:center; }
+.hero .eyebrow { justify-content:center; display:inline-flex; padding:8px 15px; border-radius:999px; background:rgba(255,255,255,.05); box-shadow:inset 0 1px 0 rgba(255,255,255,.06); }
+.hero .eyebrow .dot { animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.35; } }
+.hero h1 { font-size:88px; margin:30px auto 0; letter-spacing:-0.045em; line-height:1; }
+.hero .lede { font-size:20px; color:var(--text-mid); max-width:620px; margin:28px auto 0; line-height:1.55; }
+.hero .stats { display:flex; gap:12px; margin-top:48px; justify-content:center; flex-wrap:wrap; }
+.hero .stat { padding:18px 24px; min-width:150px; text-align:left; }
+.hero .stat b { display:block; font:600 38px/1 var(--sans); letter-spacing:-0.045em; color:var(--text-hi); }
+.hero .stat:first-child b { color:var(--signal); }
+.hero .stat span { font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); display:block; margin-top:10px; }
+.hero .from { margin-top:40px; font-size:14px; color:var(--text-low); }
+.hero .from b { color:var(--text-hi); font-weight:500; }
+
+section { padding:96px 0; }
+section.wash { background:var(--deep); }
+.sec-h { display:grid; grid-template-columns:1fr 1.1fr; gap:60px; align-items:end; margin-bottom:46px; }
+.sec-h h2 { font-size:52px; margin-top:18px; }
+.sec-h p { font-size:17.5px; color:var(--text-mid); line-height:1.6; }
+
+.minute { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+.minute .m { padding:24px 22px 26px; }
+.minute .n { font:500 11px/1 var(--mono); color:var(--signal); letter-spacing:.14em; }
+.minute h4 { font-size:21px; margin:28px 0 10px; letter-spacing:-0.02em; }
+.minute p { font-size:14px; color:var(--text-mid); line-height:1.5; }
+
+.nums { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.num { padding:24px; }
+.num b { display:block; font:600 44px/1 var(--sans); letter-spacing:-0.045em; color:var(--text-hi); }
+.num .k { font-size:14px; margin-top:12px; line-height:1.45; color:var(--text-mid); }
+.num .s { font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); margin-top:10px; }
+.gaps { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.gap { padding:28px 30px; display:grid; grid-template-columns:46px 1fr; gap:14px; }
+.gap .i { width:34px; height:34px; border-radius:10px; background:rgba(232,93,17,.14); color:var(--signal); display:grid; place-items:center; font:600 14px/1 var(--mono); }
+.gap h4 { font-size:21px; letter-spacing:-0.02em; }
+.gap p { font-size:15px; color:var(--text-mid); margin-top:8px; line-height:1.55; }
+
+.plat { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.plat .p { padding:30px; }
+.plat h3 { font-size:30px; }
+.plat .who { font-size:15px; color:var(--text-low); margin-top:10px; }
+.plat ul { list-style:none; margin-top:20px; }
+.plat li { padding:12px 0; border-top:1px solid rgba(255,255,255,.06); font-size:15px; display:flex; justify-content:space-between; gap:20px; color:var(--text-hi); }
+.plat li span { color:var(--text-mid); text-align:right; }
+
+.founder-top { display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start; }
+.founder-top h2 { font-size:72px; margin-top:18px; letter-spacing:-0.045em; }
+.founder-top .role { font:500 21px/1.35 var(--sans); letter-spacing:-0.015em; color:var(--signal); margin-top:16px; }
+.founder-top .desc { font-size:17px; color:var(--text-mid); margin-top:22px; line-height:1.65; max-width:520px; }
+.voice { padding:28px; }
+.voice h4 { font:500 11px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--text-low); }
+.voice .row { display:grid; grid-template-columns:120px 1fr; gap:18px; padding:13px 0; border-top:1px solid rgba(255,255,255,.06); font-size:14.5px; margin-top:0; }
+.voice h4 + .row { margin-top:14px; }
+.voice .row b { font-weight:600; color:var(--text-hi); }
+.voice .row span { color:var(--text-mid); }
+.phr { display:flex; flex-wrap:wrap; gap:8px; }
+.phr i { font-style:normal; background:rgba(232,93,17,.13); color:#f7b48c; padding:4px 10px; border-radius:999px; font-size:13px; }
+.phr i.no { background:rgba(255,255,255,.04); color:var(--text-low); text-decoration:line-through; }
+
+.shows { display:grid; grid-template-columns:repeat(var(--cols,5),1fr); gap:12px; margin-top:56px; }
+.show { padding:22px 20px 24px; display:flex; flex-direction:column; }
+.show .c { font:500 10.5px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--signal); }
+.show h4 { font-size:22px; margin-top:22px; letter-spacing:-0.02em; }
+.show p { font-size:13.5px; color:var(--text-mid); margin-top:8px; line-height:1.5; flex:1; }
+.show .in { font-size:12.5px; margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,.06); color:var(--text-low); }
+.show .in b { color:var(--text-hi); font-weight:600; }
+
+.subh { display:flex; align-items:baseline; justify-content:space-between; margin:84px 0 26px; }
+.subh h3 { font-size:34px; }
+.subh span { font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-low); }
+
+.post { margin-bottom:34px; }
+.post-meta { display:flex; gap:12px; align-items:center; margin-bottom:12px; font:500 11px/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); }
+.tag { height:26px; display:inline-flex; align-items:center; padding:0 12px; border-radius:999px; background:rgba(232,93,17,.14); color:var(--signal); font-weight:500; }
+.post-grid { display:grid; grid-template-columns:minmax(0,620px) 1fr; gap:34px; align-items:start; }
+.li { background:var(--surface-grad-2); border-radius:20px; box-shadow:var(--card-shadow); overflow:hidden; }
+.li-head { display:flex; gap:12px; align-items:center; padding:22px 24px 8px; }
+.av { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:none; color:#0b0c0d; font-weight:800; font-size:16px;
+  background:linear-gradient(140deg,#f06a1d,#b8460a); box-shadow:0 0 0 3px rgba(232,93,17,.15); }
+.av.sm { width:32px; height:32px; font-size:13px; box-shadow:none; }
+.li-head b { display:block; font-size:15px; color:var(--text-hi); } .li-head small { font-size:12.5px; color:var(--text-low); }
+.li-body { padding:10px 24px 20px; font-size:15px; line-height:1.55; color:var(--text-hi); }
+.li-body p { min-height:.6em; }
+.li-img { padding:0 16px; } .li-img img { display:block; width:100%; border-radius:12px; }
+.li-foot, .x-foot { display:flex; gap:14px; align-items:center; padding:16px 24px 20px; }
+.copy { border:0; cursor:pointer; padding:7px 14px; border-radius:999px; background:rgba(232,93,17,.14); color:var(--signal); font:600 12.5px/1 var(--sans); flex:none; transition:background .25s ease; }
+.copy:hover { background:rgba(232,93,17,.26); }
+.copy.ok { background:var(--signal); color:#0b0c0d; }
+.src, .x-foot span { font-size:12px; color:var(--text-low); line-height:1.45; }
+.why { position:sticky; top:110px; padding:26px 28px; border-radius:20px; background:radial-gradient(120% 90% at 100% 0%, rgba(232,93,17,.14), transparent 60%), var(--surface-grad); box-shadow:var(--card-shadow); }
+.why-l { font:500 11px/1 var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--signal); }
+.why p { font-size:16px; color:var(--text-hi); margin-top:14px; line-height:1.6; }
+
+.xs { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; align-items:start; }
+.x { background:var(--surface-grad-2); border-radius:20px; box-shadow:var(--card-shadow); overflow:hidden; }
+.x-head { display:flex; gap:10px; align-items:center; padding:18px 20px 4px; font-size:14px; color:var(--text-hi); }
+.x-head small { color:var(--text-low); }
+.x-body { padding:8px 20px 14px 62px; font-size:15px; line-height:1.5; color:var(--text-hi); }
+.x-body p { min-height:.5em; }
+.x-img { padding:0 20px 4px 62px; } .x-img img { width:100%; border-radius:14px; display:block; }
+.x-foot { padding:12px 20px 18px 62px; }
+
+.cal { display:grid; grid-template-columns:120px repeat(5,1fr); border-radius:20px; overflow:hidden; background:var(--surface-grad); box-shadow:var(--card-shadow); }
+.cal > div { padding:14px; border-right:1px solid rgba(255,255,255,.05); border-bottom:1px solid rgba(255,255,255,.05); font-size:13px; min-height:66px; color:var(--text-hi); }
+.cal .h { font:500 11px/1 var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--text-low); min-height:auto; }
+.cal .lab { font:600 15px/1.2 var(--sans); }
+.cal .lab small { display:block; font:500 10.5px/1.3 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--text-low); margin-top:6px; }
+.ev { display:block; padding:7px 10px; border-radius:10px; margin-bottom:6px; line-height:1.3; }
+.ev.li { background:linear-gradient(180deg,#f06a1d,#c94c07); color:#0b0c0d; font-weight:600; box-shadow:0 8px 24px rgba(232,93,17,.25); border-radius:10px; overflow:visible; }
+.ev.xx { background:rgba(255,255,255,.06); }
+.ev.dm { box-shadow:inset 0 0 0 1px rgba(232,93,17,.6); color:#f7b48c; }
+.ev small { display:block; opacity:.7; font-size:11px; font-weight:500; }
+.legend { display:flex; gap:22px; margin-top:16px; font-size:13px; color:var(--text-low); }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:7px; vertical-align:-1px; }
+.volume { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px; }
+
+.demos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.demo { overflow:hidden; display:flex; flex-direction:column; }
+.demo .pic { height:170px; position:relative; overflow:hidden; }
+.demo .pic img { width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(.85); }
+.demo .pic::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, #1a1b1f); }
+.demo .pic span { position:absolute; z-index:1; left:14px; top:14px; background:rgba(16,17,19,.85); color:var(--signal); border-radius:999px; padding:6px 11px; font:500 10.5px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; }
+.demo .in { padding:18px 22px 24px; }
+.demo h4 { font-size:21px; letter-spacing:-0.02em; }
+.demo .ask { background:rgba(255,255,255,.05); border-radius:14px; padding:12px 14px; font-size:13.5px; margin-top:14px; line-height:1.45; color:var(--text-hi); }
+.demo ol { list-style:none; counter-reset:b; margin-top:14px; }
+.demo li { counter-increment:b; display:grid; grid-template-columns:28px 1fr; font-size:13px; color:var(--text-mid); padding:5px 0; line-height:1.4; }
+.demo li::before { content:counter(b); font:500 11px/20px var(--mono); width:20px; height:20px; border-radius:6px; background:rgba(232,93,17,.14); text-align:center; color:var(--signal); }
+
+.prompts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.prompts .p { padding:28px; }
+.prompts h4 { font-size:24px; }
+.bub { background:rgba(255,255,255,.06); color:var(--text-hi); border-radius:16px 16px 16px 4px; padding:12px 16px; font-size:14.5px; margin-top:10px; width:fit-content; max-width:92%; }
+
+.facts { columns:2; column-gap:40px; }
+.fact { break-inside:avoid; padding:16px 0; border-bottom:1px solid rgba(255,255,255,.06); display:grid; grid-template-columns:150px 1fr; gap:16px; font-size:14.5px; color:var(--text-hi); }
+.fact b { font:600 21px/1.1 var(--sans); letter-spacing:-0.03em; color:var(--signal); }
+.fact span small { display:block; color:var(--text-low); font:500 10.5px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; margin-top:6px; }
+
+.weeks { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.wk { padding:24px; }
+.wk .w { font:500 11px/1 var(--mono); color:var(--signal); letter-spacing:.16em; text-transform:uppercase; }
+.wk h4 { font-size:21px; margin:16px 0 14px; letter-spacing:-0.02em; }
+.wk ul { list-style:none; font-size:13.5px; color:var(--text-mid); }
+.wk li { padding:7px 0; border-top:1px solid rgba(255,255,255,.06); line-height:1.4; }
+.loop { display:grid; grid-template-columns:repeat(4,1fr); margin-top:12px; }
+.step { padding:26px 24px; border-left:1px solid rgba(255,255,255,.06); }
+.step:first-child { border-left:0; }
+.step b { font:500 13px/1 var(--mono); letter-spacing:.14em; color:var(--signal); }
+.step h4 { font-size:20px; margin-top:16px; letter-spacing:-0.02em; }
+.step p { font-size:14px; color:var(--text-mid); margin-top:8px; line-height:1.5; }
+
+.cta { text-align:center; padding:130px 0 120px; }
+.cta .eyebrow { justify-content:center; }
+.cta h2 { font-size:64px; max-width:900px; margin:22px auto 0; letter-spacing:-0.045em; }
+.cta p { font-size:18.5px; color:var(--text-mid); max-width:560px; margin:22px auto 0; line-height:1.55; }
+.cta .btn { margin-top:36px; padding:18px 32px; font-size:17px; }
+footer { padding:28px 0 40px; background:var(--deep); font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-quiet); }
+footer .wrap { display:flex; justify-content:space-between; }
+footer a { text-decoration:none; }
+.vmix { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.vmix .num b { color:var(--signal); }
+.vh { display:flex; align-items:baseline; justify-content:space-between; margin:56px 0 20px; }
+.vh h3, .vh2 h3 { font-size:28px; }
+.vh span, .vh2 span { font:500 11px/1 var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--text-low); }
+.vcols { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.vcol { padding:28px 30px; }
+.vh2 { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; }
+.vrow { padding:16px 0; border-top:1px solid rgba(255,255,255,.06); display:grid; grid-template-columns:1fr auto; gap:4px 16px; }
+.vrow b { color:var(--text-hi); font-size:17px; font-weight:600; }
+.vrow em { font:500 10.5px/1.8 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--signal); font-style:normal; }
+.vrow p { grid-column:1 / -1; font-size:14.5px; color:var(--text-mid); line-height:1.55; }
+</style></head>
+<body>
+
+<nav class="top"><div class="pill">
+  <a class="wordmark" href="https://www.unmutedstudio.com"><b>unmuted<span>.</span></b><small>for Gradon</small></a>
+  <ul><li><a href="#found">What we found</a></li><li><a href="#nour">Nour</a></li><li><a href="#yousef">Yousef</a></li><li><a href="#week">The week</a></li><li><a href="#demos">Video</a></li><li><a class="btn btn-signal" href="#next">Start</a></li></ul>
+</div></nav>
+
+<header class="hero ember-top grain" id="top">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Prepared for Nour Zahzah and Yousef Helal · December 2026</div>
+    <h1>Show the work.<br><span class="glow-word">In public.</span></h1>
+    <p class="lede">A content system for Gradon's two founders. Nour reports from the field. Yousef explains the engineering. Every post traces back to a source, the same rule every Gradon output follows.</p>
+    <div class="from">From <b>Abhinav at Unmuted</b>. We worked with you both on Vendo. This is what we'd do for Gradon.</div>
+  </div>
+</header>
+
+<section id="found"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>01 · What we found</div><h2>You already have the hits. They just don't repeat.</h2></div>
+  <p>Everything both of you posted since the October 13 launch, plus the company page and the YC launch.</p></div>
+  <div class="nums">
+    <div class="num panel"><b>236K</b><div class="k">views on Nour's pinned launch post on X</div><div class="s">357 likes</div></div>
+    <div class="num panel"><b>854</b><div class="k">reactions and 200 comments on the Gradon launch, company page</div><div class="s">LinkedIn, Oct 13</div></div>
+    <div class="num panel"><b>47</b><div class="k">comments on Nour's 1982 post, the biggest debate we found</div><div class="s">111 reactions</div></div>
+    <div class="num panel"><b>6.5K</b><div class="k">views on Yousef's journey-to-YC thread</div><div class="s">140 likes</div></div>
+  </div>
+  <div class="gaps">
+    <div class="gap panel"><div class="i">1</div><div><h4>The best posts are one-offs</h4><p>The launch, the October recap (161 reactions) and the 1982 post each worked. None became a format you can run again next week.</p></div></div>
+    <div class="gap panel"><div class="i">2</div><div><h4>The proof lives on the website</h4><p>750 hours down to 180. A 25-sheet set with a 191-page calc package. Firm principals only see it if they visit heygradon.com.</p></div></div>
+    <div class="gap panel"><div class="i">3</div><div><h4>X is mostly reactions</h4><p>Great for staying close to the YC network. It gives investors and future hires little of Gradon's own to share.</p></div></div>
+    <div class="gap panel"><div class="i">4</div><div><h4>Two founders, one story</h4><p>When both of you tell the launch story, the second telling adds little. Give each of you a lane and every post adds something new.</p></div></div>
+  </div>
+</div></section>
+
+<section id="nour" class="wash"><div class="wrap">
+  <div class="founder-top">
+    <div><div class="eyebrow"><span class="dot"></span>02 · Nour Zahzah · Co-founder & CEO</div><h2>The field reporter.</h2>
+      <div class="role">What's happening inside engineering firms, from someone who's in them every week.</div>
+      <p class="desc">Seven years at the San Jose Earthquakes academy, a semester of mechanical engineering at Berkeley, and now firms in seven states since launch. Nour's lane is the market: what firms are saying, where the industry is going, and the questions engineers actually ask. Big picture, told through real rooms.</p></div>
+    <div class="voice panel"><h4>How Nour sounds</h4>
+      <div class="row"><b>Lines</b><span>Short. One idea per line, lots of white space.</span></div>
+      <div class="row"><b>Lists</b><span>→ arrows, three to four items.</span></div>
+      <div class="row"><b>Hooks</b><span>A year ("It's 1982.") or one big number.</span></div>
+      <div class="row"><b>Emoji</b><span>One at most. 👇 or 🚀.</span></div>
+      <div class="row"><b>Already his</b><span class="phr"><i>Exciting times.</i><i>Here…we…go.</i><i>Extremely bullish</i></span></div>
+      <div class="row"><b>Never</b><span class="phr"><i class="no">revolutionize</i><i class="no">game-changer</i><i class="no">em dashes</i><i class="no">Yousef's deep dives</i></span></div>
+    </div>
+  </div>
+  <div class="shows" style="--cols:5">
+    <div class="show panel"><div class="c">Every 2 weeks</div><h4>Field Notes</h4><p>What firms in each state are saying. Patterns, questions, surprises.</p></div>
+    <div class="show panel"><div class="c">Monthly</div><h4>Then & Now</h4><p>One moment in engineering history, and the verb that changed. Gradon as the next one.</p></div>
+    <div class="show panel"><div class="c">Monthly</div><h4>Build Rate</h4><p>One industry number, sourced, and what it means for a firm with a full backlog.</p></div>
+    <div class="show panel"><div class="c">First Monday</div><h4>The Monthly</h4><p>The October recap format (161 reactions), every month. Only numbers you already share.</p></div>
+    <div class="show panel"><div class="c">Every 2 weeks</div><h4>Objection Hour</h4><p>The loudest pushback from comments or demos, answered in public.</p></div>
+  </div>
+
+  <div class="subh"><h3>LinkedIn, first two weeks</h3><span></span></div>
+  
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Then &amp; Now</span><span class="id">N-LI-1</span><span class="when">Tue 8:30am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">N</div><div><b>Nour Zahzah</b><small>Co-founder &amp; CEO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>In 1842, John Herschel found a way to copy a drawing with sunlight.</p><p>&nbsp;</p><p>The lines came out white on deep blue. Engineers started calling them blueprints.</p><p>&nbsp;</p><p>The process is long gone. The word stuck.</p><p>&nbsp;</p><p>Every few generations, engineering gets a new verb.</p><p>&nbsp;</p><p>→ Blueprints made a drawing copyable</p><p>→ CAD made a drawing editable</p><p>→ AI makes a drawing something you can ask for</p><p>&nbsp;</p><p>The engineer&#x27;s job never moved. Someone still decides what gets built, checks it, and signs it.</p><p>&nbsp;</p><p>What moves is how much of the week goes to drafting and how much goes to engineering.</p><p>&nbsp;</p><p>With Gradon, an engineer describes the job and reviews a full draft set. Every sheet is labeled AI-produced. Nothing goes out without a licensed professional&#x27;s review.</p><p>&nbsp;</p><p>Exciting times.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/n1-then-now.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/n1-then-now.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Herschel cyanotype 1842; AutoCAD 1982; review and labeling rules from heygradon.com.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Same format as the 1982 post (111 reactions, 47 comments).</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Field Notes</span><span class="id">N-LI-2</span><span class="when">Thu 8:30am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">N</div><div><b>Nour Zahzah</b><small>Co-founder &amp; CEO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>Since we launched Gradon, we&#x27;ve been inside firms and conference halls in Tennessee, New York, Utah, Illinois, Arizona and California.</p><p>&nbsp;</p><p>Different states. Different codes. Different software setups.</p><p>&nbsp;</p><p>Same three things at every firm:</p><p>&nbsp;</p><p>→ More work than the team can get to. The limit is engineering hours.</p><p>→ They go straight to the details. The first question is where a number came from.</p><p>→ The engineers sell it inside the firm. One customer bought another seat in the middle of onboarding.</p><p>&nbsp;</p><p>Every trip, the pattern holds.</p><p>&nbsp;</p><p>Where should we go next? 👇</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/n2-field-notes.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/n2-field-notes.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">States from Nour&#x27;s posts (Oct to Nov 2026). Extra seat during onboarding from Yousef&#x27;s post, Nov 5. Confirm points 1 and 2 in the weekly voice note before posting.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Only Nour can write this one. It comes from the rooms Nour was in.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Build Rate</span><span class="id">N-LI-3</span><span class="when">Tue 8:30am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">N</div><div><b>Nour Zahzah</b><small>Co-founder &amp; CEO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>In 2022, about 184,000 engineers in the US retired or left the field.</p><p>&nbsp;</p><p>About 166,000 new engineers were available to replace them.</p><p>&nbsp;</p><p>That&#x27;s a gap of roughly 18,000 engineers. In one year.</p><p>&nbsp;</p><p>Meanwhile:</p><p>&nbsp;</p><p>→ 1 in 3 firms turned down work in the last six months because they didn&#x27;t have the staff</p><p>→ 83% say finding qualified engineers is their top challenge</p><p>→ The world is on track to add about 2.6 trillion square feet of buildings by 2060. Roughly one New York City every month</p><p>&nbsp;</p><p>You can&#x27;t hire your way out of an 18,000-person gap.</p><p>&nbsp;</p><p>So every engineer has to be able to take on more.</p><p>&nbsp;</p><p>That&#x27;s why Gradon exists. Engineers decide, check and sign. Gradon handles the production in between.</p><p>&nbsp;</p><p>Sources in the comments.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/n3-build-rate.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/n3-build-rate.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">ACEC Research Institute workforce study (Oct 2025); ACEC Engineering Business Sentiment Q2 2026; Architecture 2030.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Big-number hook, Nour&#x27;s strongest opener. Every firm owner already feels this problem.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Objection Hour</span><span class="id">N-LI-4</span><span class="when">Thu 8:30am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">N</div><div><b>Nour Zahzah</b><small>Co-founder &amp; CEO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>Someone commented on one of my posts that AI means engineering without thought or soul.</p><p>&nbsp;</p><p>I keep coming back to it, because it&#x27;s the right worry.</p><p>&nbsp;</p><p>Here&#x27;s how the work actually flows at Gradon:</p><p>&nbsp;</p><p>→ An engineer assigns the work</p><p>→ Gradon does the production: drafting, calcs, pulling standards and past projects</p><p>→ Every output is labeled AI-produced</p><p>→ A licensed professional reviews it and signs it</p><p>&nbsp;</p><p>The thought stays with the engineer. So does the stamp.</p><p>&nbsp;</p><p>What leaves is the part nobody went to school for. The late-night redlines. Copying the same detail onto sheet after sheet.</p><p>&nbsp;</p><p>Where do you land on this? 👇</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/n4-the-stamp-stays.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/n4-the-stamp-stays.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Comment on the 1982 post (commenter not named). Workflow and labeling from heygradon.com.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Answers the loudest pushback in your comments. Debate is what pulled 47 comments on the 1982 post.</p></aside>
+  </div>
+</article>
+  <div class="subh"><h3>X</h3><span></span></div>
+  <div class="xs">
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">N</div><b>Nour Zahzah</b><small>@nourzahzah</small></div>
+  <div class="x-body" data-copy><p>A 50-person civil firm scoped a project at 750 hours.</p><p>&nbsp;</p><p>With Gradon it took 180.</p><p>&nbsp;</p><p>That&#x27;s 570 hours back. About 14 weeks of one engineer&#x27;s time.</p></div><div class="x-img"><a href="/for/gradon-strategy-wg2s/graphics/nx-750-to-180.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/nx-750-to-180.png" alt=""></a></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Number from heygradon.com.</span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">N</div><b>Nour Zahzah</b><small>@nourzahzah</small></div>
+  <div class="x-body" data-copy><p>7 years of academy soccer.</p><p>1 semester at Berkeley.</p><p>7 states of engineering firms since October 13.</p><p>&nbsp;</p><p>Here…we…go.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span></span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">N</div><b>Nour Zahzah</b><small>@nourzahzah</small></div>
+  <div class="x-body" data-copy><p>Every firm we visit has the same problem.</p><p>&nbsp;</p><p>More projects than engineering hours.</p><p>&nbsp;</p><p>That&#x27;s the part we&#x27;re fixing.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span></span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">N</div><b>Nour Zahzah</b><small>@nourzahzah</small></div>
+  <div class="x-body" data-copy><p>You can tell an engineer is interested when they stop asking about AI and start asking where a number came from.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Confirm in the voice note that this matches what Nour sees in demos.</span></div>
+</div></div>
+</div></section>
+
+<section id="yousef"><div class="wrap">
+  <div class="founder-top">
+    <div><div class="eyebrow"><span class="dot"></span>03 · Yousef Helal · Co-founder & CTO</div><h2>The engineer's engineer.</h2>
+      <div class="role">How the work gets done, and why an engineer can trust it.</div>
+      <p class="desc">High school at 15, Berkeley EECS at 19, a Stanford MS, Apple and AMD, and an award-winning Head TA with a published teaching paper. Yousef's lane is explaining: one idea per post, taught so clearly a firm owner forwards it. The technical proof lives here.</p></div>
+    <div class="voice panel"><h4>How Yousef sounds</h4>
+      <div class="row"><b>LinkedIn</b><span>The teacher. A device (levels, a twist reveal, a history) then a crisp couplet.</span></div>
+      <div class="row"><b>Lists</b><span>&gt; markers, like the Vendo proof posts.</span></div>
+      <div class="row"><b>X</b><span>Lowercase one-liners stay his. Proof posts in sentence case.</span></div>
+      <div class="row"><b>Closers</b><span class="phr"><i>The stamp still belongs to the engineer.</i><i>10xing every step is a whole new firm.</i><i>we move</i></span></div>
+      <div class="row"><b>Never</b><span class="phr"><i class="no">market sizing</i><i class="no">hype</i><i class="no">em dashes</i><i class="no">Nour's field stories</i></span></div>
+    </div>
+  </div>
+  <div class="shows" style="--cols:4">
+    <div class="show panel"><div class="c">Weekly</div><h4>Office Hours</h4><p>One engineering or AI-adoption idea, taught. Levels 1 to 3, five questions, the 100-year storm.</p></div>
+    <div class="show panel"><div class="c">Every 2 weeks</div><h4>Show Your Work</h4><p>Technical proof. How Gradon makes every output checkable before it gets a stamp.</p></div>
+    <div class="show panel"><div class="c">Monthly</div><h4>Origins</h4><p>Where the profession's rules came from, like Wyoming in 1903. And Yousef's own path.</p></div>
+    <div class="show panel"><div class="c">Weekly on X</div><h4>Proof in three lines</h4><p>One sentence-case proof post a week next to the jokes. Never replaces them.</p></div>
+  </div>
+
+  <div class="subh"><h3>LinkedIn, first two weeks</h3><span></span></div>
+  
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Office Hours</span><span class="id">Y-LI-1</span><span class="when">Wed 8:00am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">Y</div><div><b>Yousef Helal</b><small>Co-founder &amp; CTO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>If you run an engineering firm, you&#x27;re getting pitched AI tools every week.</p><p>&nbsp;</p><p>Here are 5 questions I&#x27;d ask any of them before putting it on a real project:</p><p>&nbsp;</p><p>&gt; Does it work inside your software? Civil 3D, Revit, Bluebeam. If the output has to be rebuilt there later, you saved nothing.</p><p>&gt; Does it know how your firm works? Your title blocks, your details, your standards.</p><p>&gt; Can you trace every number? The inputs, the assumptions, every calculation behind one result.</p><p>&gt; Who signs off? Nothing should change until an engineer approves it.</p><p>&gt; Where does your data go? Where it runs, where it&#x27;s stored, and whether it trains on your projects.</p><p>&nbsp;</p><p>We built Gradon around all five. It runs on your firm&#x27;s computer next to your files, and it never trains on customer data.</p><p>&nbsp;</p><p>Whatever you pick, start with one real project. It tells you more than any demo.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/y1-five-questions.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/y1-five-questions.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Integrations, Firm Brain and data rules from heygradon.com.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Same teaching format as the Levels post. Useful even to firms that never buy.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Show Your Work</span><span class="id">Y-LI-2</span><span class="when">Fri 8:00am PT</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">Y</div><div><b>Yousef Helal</b><small>Co-founder &amp; CTO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>We made sure every piece of work Gradon produces can be checked before it carries an engineer&#x27;s stamp.</p><p>&nbsp;</p><p>An engineer is responsible for every sheet they sign. A result they can&#x27;t trace is a result they can&#x27;t use.</p><p>&nbsp;</p><p>So Gradon shows its work:</p><p>&nbsp;</p><p>&gt; The inputs and assumptions it started from</p><p>&gt; Every calculation along the way</p><p>&gt; The standards and past projects it pulled from</p><p>&gt; An AI-produced label on every output</p><p>&nbsp;</p><p>Nothing changes in the model until an engineer approves it. If something doesn&#x27;t add up, Gradon asks first.</p><p>&nbsp;</p><p>Ask it for the structural framing and calcs on a building and you get a 25-sheet draft set and a 191-page calc package.</p><p>&nbsp;</p><p>Every page is there to be checked.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/y2-show-your-work.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/y2-show-your-work.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Yousef&#x27;s Nov 3 post; structural demo on heygradon.com.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Same structure as the Vendo accuracy posts.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Office Hours</span><span class="id">Y-LI-3</span><span class="when">Wed 8:00am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">Y</div><div><b>Yousef Helal</b><small>Co-founder &amp; CTO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>Ask someone what a &quot;100-year storm&quot; means and most people will say it happens once a century.</p><p>&nbsp;</p><p>The real definition: a storm with a 1% chance of happening in any given year.</p><p>&nbsp;</p><p>Run the math over time (1 − 0.99ⁿ):</p><p>&nbsp;</p><p>&gt; Over 10 years: about a 10% chance of at least one</p><p>&gt; Over a 30-year mortgage: about 26%</p><p>&gt; Over 100 years: about 63%</p><p>&nbsp;</p><p>That&#x27;s why drainage design is never a lookup. The engineer picks the design storm. The rainfall data comes from NOAA. Every number in the drainage report has to trace back to a source.</p><p>&nbsp;</p><p>It&#x27;s how Gradon does stormwater work. It pulls the public data, shows every step, and the engineer decides.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/y3-hundred-year-storm.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/y3-hundred-year-storm.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Probability math; NOAA and drainage reports listed on heygradon.com.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>One idea, explained well enough to forward. Gradon gets two lines.</p></aside>
+  </div>
+</article>
+<article class="post reveal">
+  <div class="post-meta"><span class="tag">Origins</span><span class="id">Y-LI-4</span><span class="when">Fri 8:00am PT (week 2)</span></div>
+  <div class="post-grid">
+    <div class="li">
+      <div class="li-head"><div class="av">Y</div><div><b>Yousef Helal</b><small>Co-founder &amp; CTO at Gradon (YC F26)</small></div></div>
+      <div class="li-body" data-copy><p>Before Gradon, I was a TA for EE 120 at Berkeley. Signals and Systems.</p><p>&nbsp;</p><p>150+ students a semester. Three semesters, two of them as Head TA.</p><p>&nbsp;</p><p>Every term the class got bigger and the TA hours stayed the same. So we rebuilt the labs:</p><p>&nbsp;</p><p>&gt; Labs that run in the cloud, in a browser</p><p>&gt; Autograding, so staff stop grading by hand and spend that time teaching</p><p>&nbsp;</p><p>We published it at ISCAS 2024: &quot;Toward Scalable Laboratories in Signals and Systems.&quot;</p><p>&nbsp;</p><p>Engineering firms have the same shape of problem. More projects every year. The same number of engineers.</p><p>&nbsp;</p><p>The answer looks the same too. Take the repetitive work off people&#x27;s plates so they can do the part only they can do.</p></div>
+      <div class="li-img"><a href="/for/gradon-strategy-wg2s/graphics/y4-ee120.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/y4-ee120.png" alt=""></a></div>
+      <div class="li-foot"><button class="copy">Copy post</button><span class="src">Berkeley EECS awards; ISCAS 2024 paper.</span></div>
+    </div>
+    <aside class="why"><div class="why-l">Why this one</div><p>Credibility from a real award and a real paper.</p></aside>
+  </div>
+</article>
+  <div class="subh"><h3>X</h3><span></span></div>
+  <div class="xs">
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">Y</div><b>Yousef Helal</b><small>@yousefhll</small></div>
+  <div class="x-body" data-copy><p>An engineer&#x27;s day runs across Civil 3D, Bluebeam, Excel and Outlook.</p><p>&nbsp;</p><p>An AI that lives in one of them sees a quarter of the project.</p><p>&nbsp;</p><p>Gradon works across all of them.</p></div><div class="x-img"><a href="/for/gradon-strategy-wg2s/graphics/yx-the-stack.png" target="_blank"><img src="/for/gradon-strategy-wg2s/graphics/yx-the-stack.png" alt=""></a></div>
+  <div class="x-foot"><button class="copy">Copy</button><span></span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">Y</div><b>Yousef Helal</b><small>@yousefhll</small></div>
+  <div class="x-body" data-copy><p>Every Gradon output is labeled AI-produced.</p><p>&nbsp;</p><p>Nothing goes out without a licensed engineer&#x27;s review.</p><p>&nbsp;</p><p>The stamp still belongs to the engineer.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span></span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">Y</div><b>Yousef Helal</b><small>@yousefhll</small></div>
+  <div class="x-body" data-copy><p>Engineers trust what they can check.</p><p>&nbsp;</p><p>So when Gradon does structural, the 25-sheet draft set comes with a 191-page calc package.</p><p>&nbsp;</p><p>Every member and footing, shown.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span></span></div>
+</div>
+<div class="x reveal">
+  <div class="x-head"><div class="av sm">Y</div><b>Yousef Helal</b><small>@yousefhll</small></div>
+  <div class="x-body" data-copy><p>Level 1: you ask AI questions about a project.</p><p>Level 2: AI handles one step.</p><p>Level 3: AI handles every step and the engineer reviews all of it.</p><p>&nbsp;</p><p>10xing one step is nice.</p><p>10xing every step is a whole new firm.</p></div>
+  <div class="x-foot"><button class="copy">Copy</button><span>Condensed from Yousef&#x27;s Levels post.</span></div>
+</div></div>
+</div></section>
+
+<section id="week" class="wash"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>04 · The week</div><h2>The week.</h2></div>
+  <p>LinkedIn is where firm owners are. X is where YC, investors and future hires are. You never post on LinkedIn the same day as each other.</p></div>
+  <div class="cal">
+    <div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+    <div class="lab">Nour<small>CEO</small></div>
+    <div><span class="ev xx">X · field line</span></div>
+    <div><span class="ev li">LinkedIn<small>8:30am PT</small></span><span class="ev xx">X</span></div>
+    <div></div>
+    <div><span class="ev li">LinkedIn<small>8:30am PT</small></span><span class="ev xx">X</span></div>
+    <div><span class="ev xx">X</span></div>
+    <div class="lab">Yousef<small>CTO</small></div>
+    <div><span class="ev xx">X · proof post</span></div>
+    <div><span class="ev xx">X</span></div>
+    <div><span class="ev li">LinkedIn<small>8:00am PT</small></span></div>
+    <div><span class="ev xx">X</span></div>
+    <div><span class="ev li">LinkedIn<small>8:00am PT</small></span><span class="ev xx">X</span></div>
+    <div class="lab">Video<small>5 a week</small></div>
+    <div><span class="ev dm">Yousef<small>Office Hours</small></span></div>
+    <div><span class="ev dm">Demo<small>product</small></span></div>
+    <div><span class="ev dm">Nour<small>Field Notes</small></span></div>
+    <div><span class="ev dm">Demo<small>product</small></span></div>
+    <div><span class="ev dm">Nour or Yousef<small>Reflections / Origins</small></span></div>
+  </div>
+  <div class="legend"><span><i style="background:#e85d11"></i>LinkedIn post with graphic</span><span><i style="background:rgba(255,255,255,.12)"></i>X post</span><span><i style="box-shadow:inset 0 0 0 1px #e85d11"></i>Video, posted on both platforms</span></div>
+</div></section>
+
+<section id="demos"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>05 · Video</div><h2>20 videos a month.</h2></div>
+  <p>Eight product demos and six on-camera videos from each of you. Talking videos are filmed in one batch session a month each. Every video also gets cut into an X post and a LinkedIn clip.</p></div>
+  <div class="vmix">
+    <div class="num panel"><b>8</b><div class="k">Product demos</div><div class="s">2 a week</div></div>
+    <div class="num panel"><b>6</b><div class="k">Nour on camera</div><div class="s">Field Notes · Reflections</div></div>
+    <div class="num panel"><b>6</b><div class="k">Yousef on camera</div><div class="s">Office Hours · Origins</div></div>
+  </div>
+  <div class="vh"><h3>Demos</h3><span>8 a month · screen recordings ending on an engineer's review</span></div>
+  <div class="demos">
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/front-civil.webp"><span>Civil · Nour</span></div><div class="in"><h4>Western Heights, end to end</h4><div class="ask">Take Western Heights Phase 2 end to end. I need the full 100% CD set.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/front-calcs.webp"><span>Structural · Yousef</span></div><div class="in"><h4>25 sheets, 191 pages</h4><div class="ask">Add the structural framing and columns, and write up the structural calcs.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/front-mep.webp"><span>MEP · Yousef</span></div><div class="in"><h4>NewHope, fully routed</h4><div class="ask">Route the ducts, plumbing and electrical in NewHope-BLDG.rvt.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/front-arch.webp"><span>Architecture · Nour</span></div><div class="in"><h4>22,900 square feet</h4><div class="ask">An L-shaped footprint. Shops on the ground floor, apartments on floors 2 to 5.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/paint-drainage.webp"><span>Stormwater · Yousef</span></div><div class="in"><h4>The drainage report</h4><div class="ask">Write the drainage report for this site. Engineer picks the design storm.</div></div></div>
+    <div class="demo panel"><div class="pic"><img src="/for/gradon-strategy-wg2s/brand-assets/front-sheets.webp"><span>Plan check · Nour</span></div><div class="in"><h4>Redlines in Bluebeam</h4><div class="ask">Plan check this set against our standards and mark it up.</div></div></div>
+  </div>
+  <div class="vcols">
+    <div class="vcol panel"><div class="vh2"><h3>Nour on camera</h3><span>6 a month</span></div>
+      <div class="vrow"><b>Field Notes</b><em>4 a month</em><p>60 seconds on a phone after each firm visit. The state, the firm, the question engineers asked.</p></div>
+      <div class="vrow"><b>Reflections</b><em>2 a month</em><p>The real stretches, told straight. Firing every Vendo customer at the start of the batch and starting over. Kindergarten friends, two YC batches.</p></div>
+    </div>
+    <div class="vcol panel"><div class="vh2"><h3>Yousef on camera</h3><span>6 a month</span></div>
+      <div class="vrow"><b>Office Hours</b><em>4 a month</em><p>One idea on a whiteboard. The 100-year storm. Levels 1 to 3. Five questions before you buy. How a 191-page calc package gets checked.</p></div>
+      <div class="vrow"><b>Origins</b><em>2 a month</em><p>Wyoming, 1903, and the first engineering license. Scaling a 150-student lab at Berkeley.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wash"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow"><span class="dot"></span>06 · Your 15 minutes</div><h2>Your 15 minutes.</h2></div>
+  <p>One voice note a week each. Field Notes and Objection Hour come from these answers, so nothing is made up.</p></div>
+  <div class="prompts">
+    <div class="p panel"><h4>For Nour</h4>
+      <div class="bub">Which firm surprised you this week, and why?</div>
+      <div class="bub">What was the first question an engineer asked in a demo?</div>
+      <div class="bub">What objection did you hear twice?</div>
+      <div class="bub">Which state is next, and what's different there?</div>
+      </div>
+    <div class="p panel"><h4>For Yousef</h4>
+      <div class="bub">What did an engineer try to break this week?</div>
+      <div class="bub">What did you have to explain twice?</div>
+      <div class="bub">Any rule or standard with a story behind it?</div>
+      <div class="bub">What shipped that makes work easier to check?</div>
+      </div>
+  </div>
+</div></section>
+
+<section class="cta ember-glow grain" id="next">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>Next step</div>
+    <h2>Want us to run it?</h2>
+    <p>Reply to Abhinav and we'll set up a 30-minute call with each of you. Posts can go out the same week, and nothing goes out without your OK.</p>
+    <a class="btn btn-signal" href="https://x.com/messages" target="_blank">Reply to Abhinav</a>
+  </div>
+</section>
+<footer><div class="wrap"><span>made for Nour and Yousef by unmuted.</span><a href="https://www.unmutedstudio.com">unmutedstudio.com</a></div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
+  const box = b.closest('.li, .x').querySelector('[data-copy]');
+  const t = [...box.querySelectorAll('p')].map(p => p.textContent.replace(/ /g, '')).join('\n');
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = b.closest('.x') ? 'Copy' : 'Copy post'; b.classList.remove('ok'); }, 1400); });
+}));
+</script>
+</body></html>
