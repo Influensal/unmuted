@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "../Reveal";
+import { CTA, LINKS, CAPACITY_LINE } from "@/lib/offer";
 
 export default function ClosingCTA() {
   return (
@@ -13,18 +14,24 @@ export default function ClosingCTA() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="measure mx-auto mt-7 text-lg text-fog">
-            Book 20 minutes. Bring your deck or your launch post, and
-            we&rsquo;ll map your first month around it. No pitch, no
-            obligation.
+            {CAPACITY_LINE}
           </p>
         </Reveal>
         <Reveal delay={0.18}>
-          <Link
-            href="/start"
-            className="btn-signal mt-10 inline-block rounded-full px-10 py-4 text-lg font-semibold"
-          >
-            Book a 20-min call
-          </Link>
+          <div className="mt-10 flex flex-col items-center gap-5">
+            <Link
+              href={LINKS.pilot}
+              className="btn-signal inline-block rounded-full px-10 py-4 text-lg font-semibold"
+            >
+              {CTA.pilot}
+            </Link>
+            <Link
+              href={LINKS.call}
+              className="link-orange text-[0.95rem] text-fog transition-colors hover:text-paper"
+            >
+              or book a 20-min call
+            </Link>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -1,0 +1,157 @@
+/* THE single source of truth for every offer fact on the site.
+
+   Every page, the JSON-LD, the FAQ, /llms.txt and the /for/ plan pages
+   (via scripts/update-plan-pages.ts) read from here. No price or offer fact
+   may be hard-coded anywhere else: change it here and everything follows.
+
+   Plain, erasable TypeScript only (no enums, no path aliases) so Node can run
+   the plan-page script against this file directly. */
+
+/* ——— open TODOs: fill these in and every page picks them up ——— */
+export const TODO = {
+  /** TODO_PILOT_CHECKOUT_URL: where "Start the pilot" pays. Until set, the
+      pilot button goes to /start?path=pilot (book the pilot start date). */
+  pilotCheckoutUrl: null as string | null,
+};
+
+export const BRAND = {
+  name: "Unmuted Studio",
+  short: "Unmuted",
+  descriptor: "a done-for-you content team for YC founders, in the batch or just after the raise",
+  formerName: "Weffex Studios",
+  email: "hello@unmutedstudio.com",
+};
+
+export const PLAN = {
+  name: "Unmuted 90",
+  monthlyPrice: 4000,
+  termDays: 90,
+  termMonths: 3,
+  afterTerm: "month to month",
+  noticeDays: 30,
+  setupFee: 0,
+  secondFounderMonthly: 1500,
+  existingClientsKeepRate: true,
+};
+
+export const PILOT = {
+  price: 1000,
+  weeks: 2,
+  recordingHours: 2,
+  startDay: "Monday",
+  /** refund rule, in plain words */
+  refund: "If you wouldn't post what we make, you get the full $1,000 back.",
+  /** what happens on day 14 */
+  rollover: "On day 14 it rolls into Unmuted 90 unless you say stop. The $1,000 comes off month one.",
+  shipsFirst: "Your recording kit ships first.",
+};
+
+export const FOUNDER_TIME = {
+  recordingHoursPerWeek: 1,
+  scriptsBy: "Thursday",
+  approvalMinutes: 10,
+  async: "Everything else is async, in one shared channel and by voice note.",
+};
+
+/** what the founder gets every month (plain list, shown as-is) */
+export const MONTHLY_OUTPUT = [
+  "16 to 20 short videos, scripted, edited and captioned",
+  "12 to 16 LinkedIn posts",
+  "X posts every day",
+  "Replies and comments handled every day",
+  "A one-page report: what worked and what changes next month",
+];
+
+/** the four named bonuses */
+export const BONUSES = [
+  {
+    name: "Recording kit",
+    detail: "A mic, a light and a phone mount, shipped in week one, plus a short call to set up your frame.",
+  },
+  {
+    name: "Profile rebuild",
+    detail: "Your LinkedIn headline, About and banner, and your X bio, done in week one.",
+  },
+  {
+    name: "Demo Day kit",
+    detail: "The posts and videos for Demo Day or a launch, scripted into your recording hour.",
+  },
+  {
+    name: "Monthly investor update draft",
+    detail: "Written from what you share each week, ready for you to edit and send.",
+  },
+];
+
+export const GUARANTEES = [
+  {
+    name: "Voice guarantee",
+    detail: "Every piece is rewritten until it sounds like you.",
+  },
+  {
+    name: "Delivery guarantee",
+    detail: "If a scheduled post or video doesn't go out, you get a free week added.",
+  },
+];
+
+export const CAPACITY = { min: 3, max: 4 };
+
+/** left out on purpose (each costs a lot to deliver or can't be promised honestly) */
+export const NOT_INCLUDED = [
+  "Long-form video",
+  "Podcast booking",
+  "A senior strategist",
+  "A separate newsletter",
+  "Ads",
+  "Studio shoots",
+  "Any follower or revenue promise",
+];
+
+export const KEY_DATE = {
+  label: "YC W27 Demo Day",
+  iso: "2027-03-24",
+  display: "March 24, 2027",
+};
+
+/** the 4 steps of a normal week */
+export const WEEK_STEPS = [
+  {
+    when: "by Thursday",
+    title: "Your scripts arrive",
+    body: "Scripts and talking points, written from what you already say on sales and investor calls.",
+  },
+  {
+    when: "one hour",
+    title: "You record",
+    body: "One sitting, on the kit we send you. We direct you live for the first few weeks.",
+  },
+  {
+    when: `${FOUNDER_TIME.approvalMinutes} minutes`,
+    title: "You approve",
+    body: "The whole week in a single link. Nothing goes out unseen.",
+  },
+  {
+    when: "all week",
+    title: "We post and reply",
+    body: "Videos and posts go out on LinkedIn and X, and we handle replies every day.",
+  },
+];
+
+/* ——— formatting helpers ——— */
+export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+export const PRICE_LINE = `${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm}`;
+export const TERMS_LINE = `${PRICE_LINE} with ${PLAN.noticeDays} days' notice.`;
+export const PILOT_LINE = `${PILOT.weeks}-week pilot for ${usd(PILOT.price)}`;
+export const CAPACITY_LINE = `Pilots start ${PILOT.startDay}s. We take ${CAPACITY.min} to ${CAPACITY.max} new founders a month.`;
+
+/* ——— where the buttons go ——— */
+export const LINKS = {
+  pilot: TODO.pilotCheckoutUrl ?? "/start?path=pilot",
+  call: "/start?path=call",
+};
+
+export const CTA = {
+  pilot: `Start the ${PILOT.weeks}-week pilot (${usd(PILOT.price)})`,
+  pilotShort: "Start your pilot",
+  call: "Book a 20-min call",
+};

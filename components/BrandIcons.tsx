@@ -34,30 +34,3 @@ export function YouTubeIcon({ className = "h-4 w-4" }: IconProps) {
     </svg>
   );
 }
-
-export function NewsletterIcon({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="3" />
-      <path d="m4 7 8 6 8-6" />
-    </svg>
-  );
-}
-
-export function PodcastIcon({ className = "h-4 w-4" }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Z" />
-      <path d="M6 11a6 6 0 0 0 12 0M12 17v3" />
-    </svg>
-  );
-}
-
-export const CHANNEL_ICONS = {
-  linkedin: LinkedInIcon,
-  x: XIcon,
-  instagram: InstagramIcon,
-  youtube: YouTubeIcon,
-  newsletter: NewsletterIcon,
-  podcast: PodcastIcon,
-} as const;

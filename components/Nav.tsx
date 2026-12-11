@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { LogoLockup } from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import { CTA, LINKS as OFFER_LINKS } from "@/lib/offer";
 
 /* the one destination that matters for a decision; everything else is a
    scroll away on the homepage. Keeps the pill calm. */
@@ -13,7 +14,11 @@ const LINKS = [{ label: "Pricing", href: "/pricing" }];
 
 /* the mobile overlay is the same list plus the CTA — big stacked
    headlines, so no more than this */
-const OVERLAY_LINKS = [...LINKS, { label: "Book a 20-min call", href: "/start" }];
+const OVERLAY_LINKS = [
+  ...LINKS,
+  { label: CTA.pilotShort, href: OFFER_LINKS.pilot },
+  { label: CTA.call, href: OFFER_LINKS.call },
+];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -119,10 +124,10 @@ export default function Nav() {
           <div className="flex items-center gap-2">
             <ThemeToggle className="hidden sm:flex" />
             <Link
-              href="/start"
+              href={OFFER_LINKS.pilot}
               className="btn-signal hidden rounded-full px-5 py-2.5 text-[0.92rem] font-semibold lg:block"
             >
-              Book a 20-min call
+              {CTA.pilotShort}
             </Link>
             {/* menu toggle */}
             <button

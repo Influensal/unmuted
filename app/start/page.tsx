@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/site";
-import { preconnect, prefetchDNS, preload } from "react-dom";
+import { preconnect, prefetchDNS } from "react-dom";
 import Reveal from "@/components/Reveal";
-import StartForm from "@/components/StartForm";
+import StartPaths from "@/components/StartPaths";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
+import { PILOT, BRAND, usd } from "@/lib/offer";
 
-const TITLE = "Book a 20-minute call";
-const DESC =
-  "A 20-minute call. We'll show you exactly what your first month would look like. No pitch, no pressure, no obligation.";
+const TITLE = "Start the pilot or book a call";
+const DESC = `Two ways to start with ${BRAND.name}: a ${PILOT.weeks}-week pilot for ${usd(PILOT.price)}, refunded if you wouldn't post the work, or a 20-minute call first.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,19 +16,11 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph("/start", TITLE, DESC),
 };
 
-const ON_THE_CALL = [
-  "We look at what you're posting today, if anything.",
-  "We map your first month: topics, formats, channels.",
-  "You decide. No follow-up sequence if it's a no.",
-];
-
 export default function StartPage() {
-  // the booking calendar is the slow part of this page — start the connection
-  // and the embed script download during the first paint instead of after
-  // hydration
+  // warm the connection to the booking host; the calendar script itself only
+  // loads once a founder picks a path, so the page opens fast
   prefetchDNS("https://app.cal.com");
   preconnect("https://app.cal.com");
-  preload("https://app.cal.com/embed/embed.js", { as: "script" });
 
   return (
     <main
@@ -36,53 +28,33 @@ export default function StartPage() {
       tabIndex={-1}
       className="ember-glow grain vignette relative overflow-hidden text-center"
     >
-      <JsonLd data={breadcrumbs([{ name: "Book a call", path: "/start" }])} />
+      <JsonLd data={breadcrumbs([{ name: "Start", path: "/start" }])} />
       <div className="relative z-[2] mx-auto max-w-3xl px-5 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
-          {/* dedicated clamp instead of the shared --text-hero token: this
-              H1 only ever needs to fit two short lines, and the second line
-              is forced onto one line with nowrap, so the floor is tuned
-              lower than the homepage hero to guarantee it never overflows
-              on narrow phones while still reading just as big everywhere
-              wider */}
           <h1
             className="font-display text-paper"
-            style={{ fontSize: "clamp(1.35rem, 6.8vw, 5.2rem)" }}
+            style={{ fontSize: "clamp(1.9rem, 6vw, 4.4rem)", lineHeight: 1.05 }}
           >
-            Twenty minutes.
-            <br />
-            <span className="whitespace-nowrap">
-              Then you&rsquo;re <span className="text-signal">unmuted.</span>
-            </span>
+            Two ways to <span className="text-signal">start.</span>
           </h1>
         </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mx-auto mt-10 max-w-md text-left">
-            <p className="mono-label text-signal">on the call</p>
-            <ol className="mt-4 space-y-3">
-              {ON_THE_CALL.map((step, i) => (
-                <li key={step} className="flex items-baseline gap-3.5 text-fog">
-                  <span className="font-mono text-sm text-signal">{i + 1}</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <Reveal delay={0.06}>
+          <p className="measure mx-auto mt-6 text-lg text-fog">
+            Try the work for two weeks, or talk to us first. Both take a
+            minute to book.
+          </p>
         </Reveal>
       </div>
 
-      <div className="relative z-[2] mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
-        <Reveal delay={0.12} className="mx-auto mt-12">
-          <StartForm />
-        </Reveal>
+      <div className="relative z-[2] mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pb-28">
+        <StartPaths />
 
-        <Reveal delay={0.2} className="mt-10 flex flex-col items-center gap-4">
+        <Reveal delay={0.2} className="mt-12 flex flex-col items-center gap-4">
           <a
-            href="mailto:hello@unmutedstudio.com"
+            href={`mailto:${BRAND.email}`}
             className="link-orange text-fog transition-colors hover:text-paper"
           >
-            hello@unmutedstudio.com
+            {BRAND.email}
           </a>
         </Reveal>
       </div>

@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import Reveal from "../Reveal";
+import { GUARANTEES, PILOT } from "@/lib/offer";
 
 /* draws itself in once the card scrolls into view — same pathLength
    technique as the FAQ check icons and the Ident mark */
@@ -61,12 +62,18 @@ export default function Guarantee() {
             <ShieldCheck />
             <p className="mono-label text-signal">risk reversal</p>
             <h3 className="font-display text-subhead mt-4 text-paper">
-              The get-it-right <span className="glow-word">guarantee.</span>
+              What we <span className="glow-word">guarantee.</span>
             </h3>
-            <p className="measure mx-auto mt-5 text-lg leading-relaxed text-fog">
-              If your first batch doesn&rsquo;t sound like you, we rewrite it
-              until it does, free. You approve every piece before it goes
-              live.
+            <div className="mx-auto mt-10 grid max-w-3xl gap-8 text-left sm:grid-cols-2 sm:gap-10">
+              {GUARANTEES.map((g) => (
+                <div key={g.name}>
+                  <p className="font-display text-xl text-paper">{g.name}</p>
+                  <p className="mt-2 leading-relaxed text-fog">{g.detail}</p>
+                </div>
+              ))}
+            </div>
+            <p className="measure mx-auto mt-10 text-[0.95rem] text-mist">
+              {`${PILOT.refund} There’s no promise on followers or revenue, because nobody controls those. We guarantee what we control: the voice, the volume and the first two weeks.`}
             </p>
           </div>
         </Reveal>

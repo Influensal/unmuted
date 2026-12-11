@@ -1,6 +1,47 @@
 import type { QAItem } from "@/components/FAQAccordion";
+import {
+  BRAND, PLAN, PILOT, FOUNDER_TIME, MONTHLY_OUTPUT, NOT_INCLUDED, CAPACITY, usd,
+} from "@/lib/offer";
+
+/* Every answer leads with yes, no or the number, then the reason.
+   Every fact comes from lib/offer.ts, so an offer change updates this page,
+   the homepage preview and the FAQPage structured data together. */
 
 export type FAQCategory = { id: string; label: string; items: QAItem[] };
+
+const list = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : items[0];
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const word = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
+const price = usd(PLAN.monthlyPrice);
+const pilotPrice = usd(PILOT.price);
+const weeklyMinutes = FOUNDER_TIME.recordingHoursPerWeek * 60 + FOUNDER_TIME.approvalMinutes;
+
+/* the five questions the homepage previews, defined once and reused below */
+const COST: QAItem = {
+  q: "How much does it cost?",
+  a: `${price} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice. No setup fee. You can start with a ${PILOT.weeks}-week pilot for ${pilotPrice}.`,
+};
+const TRIAL: QAItem = {
+  q: "Is there a trial?",
+  a: `Yes. A ${PILOT.weeks}-week pilot for ${pilotPrice}. You get ${word(PILOT.recordingHours)} recording hours and about two weeks of content, made and posted. ${PILOT.refund}`,
+};
+const TIME: QAItem = {
+  q: "How much of my time does it take?",
+  a: `About ${weeklyMinutes} minutes a week: one recorded hour, plus a ${FOUNDER_TIME.approvalMinutes}-minute approval. ${FOUNDER_TIME.async}`,
+};
+const VOICE: QAItem = {
+  q: "Will it sound like me?",
+  a: "Yes. Everything starts from your own words. If a piece doesn't sound like you, we rewrite it until it does. That's our voice guarantee.",
+};
+const PROMISE: QAItem = {
+  q: "Do you promise followers or revenue?",
+  a: "No. Nobody controls those, so we don't promise them. We guarantee what we control: your voice, the volume, and the first two weeks.",
+};
+
+export const FAQ_PREVIEW: QAItem[] = [COST, TRIAL, TIME, VOICE, PROMISE];
 
 export const FAQ_CATEGORIES: FAQCategory[] = [
   {
@@ -8,278 +49,155 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     label: "The offer",
     items: [
       {
-        q: "What is a founder-led content agency?",
-        a: "A founder-led content agency builds a company's content around the founder's own face, voice and opinions instead of a brand account. Unmuted is one: the founder records one hour a week on camera, and we turn it into a week of short videos and posts on LinkedIn, X and Instagram, published under the founder's name.",
+        q: `What is ${BRAND.name}?`,
+        a: `${BRAND.name} is ${BRAND.descriptor}. You record one hour a week. We write, edit, post and reply on LinkedIn and X, in your voice.`,
       },
       {
-        q: "What exactly is unmuted?",
-        a: "A done-for-you content team for B2B founders who just raised. You give us one hour a week, on camera, and we turn it into a full week of content across LinkedIn, X, and Instagram, plus a newsletter, daily engagement, and a monthly report. You get a whole team's output without hiring one.",
+        q: "Who is it for?",
+        a: "YC founders, in the batch or just after the raise. You sell to businesses, and you can give one hour a week on camera.",
       },
       {
-        q: "We just raised. Isn't content a distraction from building?",
-        a: "It's one hour on Sunday, reading scripts we write from what you're already saying on sales and investor calls. Everything else is on us: planning, editing, posting, replies and reporting.",
+        q: "What do I get each month?",
+        a: `${MONTHLY_OUTPUT.join(". ")}.`,
       },
       {
-        q: "Who is this actually for?",
-        a: "B2B founders who raised pre-seed, seed or Series A in the last 12 months, sell to businesses, and can give one hour a week on camera. If that's not you yet, see the fit-check questions below.",
-      },
-      {
-        q: "What do I get, concretely, every month?",
-        a: "Depends on the plan: 6 to 25 edited short videos, 8 to 16 LinkedIn posts, 15 to 35 tweets, publishing across every channel, and a monthly results report. Engine and Broadcast add a newsletter and daily engagement; Broadcast adds long-form pieces and podcast placement. Full breakdown is on the pricing page.",
+        q: "Which channels do you post on?",
+        a: "Two: LinkedIn and X. We post your videos and posts there and handle the replies.",
       },
       {
         q: "How is this different from a ghostwriter?",
-        a: "A ghostwriter gives you text on one channel. We give you video, LinkedIn, X, Instagram, a newsletter, daily replies and a monthly report, all from one hour of your time.",
+        a: "A ghostwriter writes text. We also make your short videos, post everything, and reply for you, all from one hour of your time.",
       },
       {
-        q: "How is this different from a social media agency?",
-        a: "Most agencies write generic posts and schedule them. We build everything from your own recorded words, so it sounds like you, not a brand account. And it's genuinely one hour of your time a week, not a stream of approval requests and stock-photo carousels.",
+        q: "Do you use AI to write it?",
+        a: "No AI avatars and no made-up stories. Everything starts from what you said in your recording. We use tools to edit faster, not to replace your voice.",
       },
       {
-        q: "Do you use AI to write or generate any of this?",
-        a: "No AI avatars, no AI-written scripts pretending to be your voice, no fabricated stories. Every piece is built from what you actually said on your Sunday recording or in your calls. We use tools to edit and caption faster, not to replace your voice.",
-      },
-      {
-        q: "Why one hour a week specifically?",
-        a: "It's the smallest weekly time cost that still gives us enough raw material, your real takes, your real language, to produce a full week of content across every channel. Less than that and there isn't enough of you in it; more than that and it stops being sustainable for a founder actually running a company.",
+        q: "What's not included?",
+        a: `${word(NOT_INCLUDED.length).replace(/^./, (c) => c.toUpperCase())} things, on purpose: ${list(NOT_INCLUDED.map(lower))}. Each one costs a lot to deliver or can't be promised honestly.`,
       },
     ],
   },
   {
-    id: "process",
-    label: "How it works",
+    id: "pilot",
+    label: "The pilot",
     items: [
+      TRIAL,
       {
-        q: "How does Unmuted work?",
-        a: "You record one hour on camera each Sunday from scripts we write, we edit, caption and write the week's posts, you approve them in about 8 minutes, and they publish daily across LinkedIn, X and Instagram while we handle replies.",
+        q: "What if I don't like what you make?",
+        a: `You get your money back. ${PILOT.refund}`,
       },
       {
-        q: "Walk me through a normal week.",
-        a: "Thursday and Friday we plan the next batch: scripts and talking points built from what's already landing with your audience. Sunday you record, one hour, phone camera, our scripts in front of you. Monday and Tuesday we cut, caption, and write everything, and you approve it in 8 minutes. The week after, your approved batch publishes daily while you're already recording the next one. Every day we handle replies, comments, and DMs. Monthly, we send the results report.",
+        q: "What happens after the pilot?",
+        a: PILOT.rollover.replace(/^On day 14 it/, `On day 14 the pilot`),
       },
       {
-        q: "What does the recording session actually look like?",
-        a: "You, your phone, and a script we've already written sitting in front of you. No studio, no crew, no memorizing lines cold. You read, riff, and redo a take when something doesn't land, one hour, once a week.",
+        q: "When can I start?",
+        a: `On a ${PILOT.startDay}. Pilots start every ${PILOT.startDay}, and ${lower(PILOT.shipsFirst)}`,
       },
       {
-        q: "Do I need any equipment?",
-        a: "No. A phone camera and normal light in your office or home is enough. If you already have a ring light or a decent mic, it helps a little, but it's genuinely not required to start.",
-      },
-      {
-        q: "What if I miss a Sunday?",
-        a: "We keep a buffer of content ahead, so one missed week never leaves your feed empty. The system is built around a busy founder, not a content creator who posts daily by hand.",
-      },
-      {
-        q: "How much of my time does approval take?",
-        a: "About 8 minutes. You watch the batch once, tap approve, and it's live all week. Nothing else to do, and nothing goes out without your sign-off.",
-      },
-      {
-        q: "What if I don't like something before it's published?",
-        a: "You flag it during the 8-minute approval window and we fix it before anything goes live. Nothing publishes without your explicit approval first.",
-      },
-      {
-        q: "Who writes the scripts and talking points?",
-        a: "We do, every Thursday and Friday, built from what's already performing with your specific audience, plus whatever you've told us matters that week: launches, hires, raises, opinions you want on record.",
-      },
-      {
-        q: "Can I suggest topics or does it have to be whatever you plan?",
-        a: "Always. Send us anything, a raise, a hire, a hot take, a customer story, and we'll build it into the next batch. The Thursday/Friday planning is the default engine, not a ceiling.",
+        q: "How many founders do you take?",
+        a: `${CAPACITY.min} to ${CAPACITY.max} new founders a month. Each one gets a directed recording hour every week, so that's our real limit.`,
       },
     ],
   },
   {
-    id: "camera",
-    label: "Being on camera",
+    id: "time",
+    label: "Your time",
     items: [
+      TIME,
       {
         q: "Do I really have to be on camera?",
-        a: "Yes, and it's the whole point. Founder-led video is what actually builds trust, which is why we don't touch AI avatars. But it's genuinely one hour, on your phone, reading scripts we hand you.",
+        a: "Yes. Founder video is what builds trust, so we don't use AI avatars. It's one hour, on the kit we send you, reading scripts we write.",
       },
       {
-        q: "I'm not a natural performer. Will I look awkward?",
-        a: "Almost every founder feels that way before the first session. The scripts are written to sound like normal speech, not a pitch, and we cut around stumbles, false starts, and retakes in editing. What ships is the clean, confident version.",
+        q: "When do my scripts arrive?",
+        a: `By ${FOUNDER_TIME.scriptsBy} every week. You record in one sitting, and we direct you live for the first few weeks.`,
       },
       {
-        q: "Will it actually sound like me, or like a marketing team?",
-        a: "Everything starts from your own words: your Sunday recording, your calls, your takes. We don't write in a house style and staple your name on it. If the drafts don't sound like you, we revise them free until they do. And you approve every piece before it goes out.",
+        q: "How does approval work?",
+        a: `${FOUNDER_TIME.approvalMinutes} minutes, in a single link. You see the whole week before anything goes out. Nothing is posted without your OK.`,
       },
       {
-        q: "Can my cofounder or another exec appear instead of me?",
-        a: "Yes. Some teams split content across two founders, or bring in a second exec for specific series. Tell us who and we build the plan around them too.",
+        q: "I'm not good on camera. Will it look awkward?",
+        a: "No. Almost every founder feels that way at first. Scripts are written to sound like you talking, and we cut out the stumbles and retakes.",
       },
       {
-        q: "What if I badly mess up a take?",
-        a: "Redo it on the spot, it's your hour and there's no one watching but you. And nothing unusable makes it to editing; we only cut from the takes you're fine with.",
-      },
-      {
-        q: "Is my face going to be all over the internet forever?",
-        a: "Founder-led content is exactly the point, your face and name are the asset that builds trust with investors, customers, and candidates. If you ever want a piece taken down post-publish, we'll pull it.",
+        q: "How do we talk day to day?",
+        a: "Async. Topics, edits and questions all go through one shared channel, or a voice note.",
       },
     ],
   },
   {
-    id: "pricing",
-    label: "Pricing & plans",
+    id: "work",
+    label: "The work",
     items: [
+      VOICE,
       {
-        q: "How much does Unmuted cost?",
-        a: "Unmuted costs $2,500, $5,000 or $8,500 a month depending on the plan (Signal, Engine or Broadcast), on a quarterly commitment with no setup fees.",
+        q: "Who writes the scripts?",
+        a: "We do. We write them from what you already say on sales and investor calls, plus anything you want to cover that week.",
       },
       {
-        q: "What are the actual plans and prices?",
-        a: "Signal is $2,500/mo (list $3,000): 6 to 10 edited videos, 8 to 12 LinkedIn posts, 15 to 20 tweets, published everywhere, monthly report. Engine is $5,000/mo (list $6,000), best fit after a seed round: 20 to 25 videos, 12 to 16 LinkedIn posts, 25 to 35 tweets, a newsletter, and daily engagement. Broadcast is $8,500/mo (list $10,000): everything in Engine plus long-form pieces, 2 to 4 podcast bookings a month, and a dedicated senior strategist.",
+        q: "Can I suggest topics?",
+        a: "Yes. Send us a raise, a hire, a launch or a hot take, and we build it into the next week.",
       },
       {
-        q: "Why are the prices public instead of \"contact us for a quote\"?",
-        a: "Because founders shouldn't need a 45-minute call just to find out if something is in budget. The numbers are fixed and public; the call is for making sure it's the right fit, not for negotiating a number.",
+        q: "Do you help with Demo Day?",
+        a: "Yes. The Demo Day kit is included: the posts and videos for Demo Day or a launch, scripted into your recording hour.",
       },
       {
-        q: "What's the \"founding rate\" about?",
-        a: "The first twenty founders on the platform lock their price for life, even as list prices rise for everyone after them. It doesn't change what you get, only what you keep paying for it.",
+        q: "Do you write my investor update?",
+        a: "Yes, a draft every month. We write it from what you share each week. You edit it and send it.",
       },
       {
-        q: "Which plan should I start with?",
-        a: "Signal if you want to start showing up while your raise is still news. Engine if you're selling and hiring at the same time: it's the first tier with the newsletter and daily engagement, where most of the compounding comes from. Broadcast if you're heading into your Series A and want podcast placement and a dedicated senior strategist.",
-      },
-      {
-        q: "Can I upgrade or downgrade my plan later?",
-        a: "Yes, at the end of a quarterly commitment. Tell your strategist and the change takes effect on the next cycle.",
-      },
-      {
-        q: "Are there setup fees or hidden costs?",
-        a: "No. The monthly price on the pricing page is the whole cost. No onboarding fee, no per-video charges, no surprise add-ons.",
-      },
-      {
-        q: "Do you offer a trial month or pay-as-you-go option?",
-        a: "The engagement is quarterly, because founder content compounds over 90 days, not over a single trial month. The 20-minute call exists precisely so you can see what the first month looks like before committing.",
-      },
-      {
-        q: "What payment methods do you accept?",
-        a: "Card or ACH/wire for US and international founders. Billing details get confirmed on the intro call once a plan is chosen.",
-      },
-    ],
-  },
-  {
-    id: "contract",
-    label: "Contracts & the guarantee",
-    items: [
-      {
-        q: "Am I locked in?",
-        a: "It's a quarterly commitment, not annual. Founder content compounds over about 90 days, so that's the shortest window where you can judge it. Founding-rate clients keep their price for life.",
-      },
-      {
-        q: "What happens at the end of the quarter?",
-        a: "It renews automatically unless you tell us otherwise. No re-negotiation, no surprise price hikes for existing founders, especially founding-rate ones.",
-      },
-      {
-        q: "What's the actual guarantee?",
-        a: "If your first batch doesn't sound like you, we rewrite it until it does, free. You approve every piece before it goes live.",
-      },
-      {
-        q: "What if I want to cancel mid-quarter?",
-        a: "Talk to your strategist. We'd rather understand what's not working and fix it, but if it's genuinely not a fit, we won't force you to keep paying through a quarter you want out of.",
-      },
-      {
-        q: "Do you own the content, or do I?",
-        a: "You do. Every video, post, and piece of copy is yours outright, to keep, repost, or reuse however you want, even if you stop working with us.",
-      },
-      {
-        q: "What if I'm unhappy with the content quality generally, not just the voice match?",
-        a: "That's exactly what the 8-minute weekly approval is for, nothing ships without your sign-off. If a pattern of misses keeps happening, raise it with your strategist and the next batch gets rebuilt around the fix.",
+        q: "Who owns the content?",
+        a: "You do. Everything we make is yours to keep and reuse, even if you stop.",
       },
     ],
   },
   {
     id: "results",
-    label: "Results & reporting",
+    label: "Results",
     items: [
       {
         q: "How do I know it's working?",
-        a: "Every month you get a plain report of what the content produced: inbound demos, investor DMs, candidate mentions, podcast invites. Not follower counts. The numbers you'd actually bring to a board meeting.",
+        a: "Each month you get a one-page report: what worked, and what changes next month.",
+      },
+      PROMISE,
+      {
+        q: "How soon will I see results?",
+        a: `There's no fixed date. Content builds over months, which is why the plan runs ${PLAN.termDays} days. Each monthly report shows what's working.`,
       },
       {
-        q: "How long before I see real results?",
-        a: "Most founders see early inbound, a DM, a comment from someone relevant, within the first few weeks. The compounding effect, consistent inbound pipeline, investor attention, candidate interest, builds over the full 90-day cycle, which is why the commitment is quarterly.",
-      },
-      {
-        q: "What metrics are actually in the monthly report?",
-        a: "Inbound demo requests, investor DMs, candidate mentions, and podcast invites sourced from the content, alongside the underlying reach and engagement numbers for context. The headline numbers are the business outcomes, not vanity metrics.",
-      },
-      {
-        q: "Can you guarantee a specific number of leads or followers?",
-        a: "No, and be skeptical of anyone who does, results depend on your market, offer, and how consistently you show up on camera. What we guarantee is the process: your real voice, produced and published every week, with nothing going out unapproved.",
-      },
-      {
-        q: "Do you handle the replies, comments, and DMs too?",
-        a: "Yes, every day, across every channel you're active on. Strategic replies and DMs are part of the daily engagement included from the Engine plan up.",
+        q: "What if a post doesn't go out?",
+        a: "You get a free week. That's our delivery guarantee: if a scheduled post or video doesn't go out, we add a week, free.",
       },
     ],
   },
   {
-    id: "fit",
-    label: "Is this a fit?",
+    id: "money",
+    label: "Money and terms",
     items: [
+      COST,
       {
-        q: "I'm pre-launch with nothing to say yet. Should I wait?",
-        a: "Probably, for now. The system works best when there's already something real to talk about, customers, traction, a raise, a build-in-public story. Come back once there's a story worth telling every week.",
+        q: "Am I locked in?",
+        a: `For ${PLAN.termDays} days. After that it's ${PLAN.afterTerm}, and you can stop with ${PLAN.noticeDays} days' notice.`,
       },
       {
-        q: "I'm not comfortable being the face of my company. Is there another option?",
-        a: "Not through unmuted specifically, founder-led video on camera is the core of what we do, not an optional add-on. If being on camera is a hard no, this isn't the right fit yet.",
+        q: "Is there a setup fee?",
+        a: "No. There's no setup fee.",
       },
       {
-        q: "Do you work with B2C companies?",
-        a: "The system is built and tuned for venture-backed B2B founders, where investor attention, candidate pipeline, and enterprise buyers respond specifically to founder-led content. B2C brand content has a different playbook.",
+        q: "How much for a second founder?",
+        a: `${usd(PLAN.secondFounderMonthly)} a month extra, on the same account.`,
       },
       {
-        q: "Do you work with solo founders, or only teams with existing marketing?",
-        a: "Both. Solo founders often get the most out of it, since it replaces a marketing hire they don't have yet. Teams with an existing marketer usually plug us in as the video/content production arm and keep their marketer focused on everything else.",
+        q: "I'm already a client. Does my price change?",
+        a: "No. Current clients keep their current rate.",
       },
       {
-        q: "What stage or size of company is the sweet spot?",
-        a: "B2B companies that raised pre-seed, seed or Series A in the last 12 months. What matters more than headcount is whether you have a raise, real customers or a launch to build content around.",
-      },
-      {
-        q: "I already post content myself. Why would I need this?",
-        a: "If it's sustainable and working, keep doing it. The usual wall: posting consistently while running the company is the first thing that slips. This replaces the hours of writing, filming, and editing with one hour of recording, and keeps the output far more consistent than solo posting usually is.",
-      },
-    ],
-  },
-  {
-    id: "logistics",
-    label: "Getting started",
-    items: [
-      {
-        q: "How do I actually get started?",
-        a: "Book a 20-minute call. We'll walk through your business, show you what your first month of content would concretely look like, and you decide from there. No pitch deck, no pressure.",
-      },
-      {
-        q: "What happens on the intro call?",
-        a: "We ask about your company, your audience, and what you want the content to do for you, pipeline, hiring, investor attention. Then we sketch out what a real first batch would look like for your specific business.",
-      },
-      {
-        q: "What happens in the first 30 days?",
-        a: "We start with an onboarding call and plan your first batch that week. You record on Sunday, approve on Monday or Tuesday, and your first posts go live the week after. Your first monthly report lands at day 30.",
-      },
-      {
-        q: "How soon after signing up does content start going out?",
-        a: "Planning starts the same week you sign, your first Sunday recording follows, and your first batch typically publishes within two to three weeks of kickoff.",
-      },
-      {
-        q: "Do I need a marketing team on my side to make this work?",
-        a: "No. The one hour of recording plus the 8-minute weekly approval is the entire internal time cost. Everything else, scripting, editing, captioning, publishing, engagement, reporting, is on us.",
-      },
-      {
-        q: "Who will I actually be working with day to day?",
-        a: "A dedicated strategist owns your account and is your main point of contact for planning, approvals, and the monthly report. Broadcast plans get a senior strategist specifically.",
-      },
-      {
-        q: "What time zones or regions do you work with?",
-        a: "Founders across US, European, and Asia-Pacific time zones today. Recording is async on your own time, and your strategist works around your calendar for planning and calls.",
-      },
-      {
-        q: "Still have a question that's not here?",
-        a: "Book the 20-minute call, or email hello@unmutedstudio.com, and we'll answer it directly before you commit to anything.",
+        q: "Why is the price public?",
+        a: "So you don't need a call to see if it fits your budget. One plan, one price, on the page.",
       },
     ],
   },

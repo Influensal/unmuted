@@ -1,13 +1,15 @@
 /* One place for the site's canonical address and the facts the structured
    data (JSON-LD) and llms.txt repeat. The live site serves from www
    (the bare domain 308-redirects there), so www is the canonical host. */
+import { BRAND, PLAN, PRICE_LINE, PILOT_LINE } from "./offer";
+
 export const SITE_URL = "https://www.unmutedstudio.com";
 export const SITE_NAME = "Unmuted";
-export const CONTACT_EMAIL = "hello@unmutedstudio.com";
+export const CONTACT_EMAIL = BRAND.email;
 
-/* one plain sentence answer engines can quote as-is */
-export const ONE_LINER =
-  "Unmuted is a done-for-you, founder-led content team for B2B founders who just raised: the founder records one hour a week on camera and Unmuted turns it into a week of short videos and posts on LinkedIn, X and Instagram, in the founder's own voice.";
+/* plain sentences answer engines can quote as-is, built from the offer
+   config so they can never disagree with the pricing page */
+export const ONE_LINER = `${BRAND.name} is ${BRAND.descriptor}. The founder records one hour a week, and ${BRAND.name} writes, edits, posts and replies on LinkedIn and X in the founder's voice. ${PLAN.name} is ${PRICE_LINE}, and starts with a ${PILOT_LINE}.`;
 
 /* Next replaces (doesn't merge) a parent's openGraph when a page sets its
    own (the share image from app/opengraph-image.tsx included), so pages

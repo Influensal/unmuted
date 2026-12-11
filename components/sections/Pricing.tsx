@@ -1,78 +1,31 @@
-"use client";
-
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
 import Reveal from "../Reveal";
+import {
+  PLAN, PILOT, MONTHLY_OUTPUT, BONUSES, LINKS, CTA, usd,
+} from "@/lib/offer";
 
-export const PLANS = [
-  {
-    name: "Signal",
-    slug: "signal",
-    price: "$2,500",
-    list: "$3,000",
-    blurb: "Start showing up while your raise is still news.",
-    features: [
-      "6–10 edited short videos/mo",
-      "8–12 LinkedIn posts, 15–20 tweets",
-      "publishing across LinkedIn, X, Instagram",
-      "monthly results report",
-    ],
-    cta: "Book a call for Signal",
-    badge: null,
-    featured: false,
-  },
-  {
-    name: "Engine",
-    slug: "engine",
-    price: "$5,000",
-    list: "$6,000",
-    blurb: "For founders selling and hiring at the same time.",
-    features: [
-      "20–25 edited short videos/mo",
-      "12–16 LinkedIn posts, 25–35 tweets",
-      "newsletter that grows your list",
-      "daily engagement across all channels",
-      "monthly results report",
-    ],
-    cta: "Book a call for Engine",
-    badge: "Best fit after a seed round",
-    featured: true,
-  },
-  {
-    name: "Broadcast",
-    slug: "broadcast",
-    price: "$8,500",
-    list: "$10,000",
-    blurb: "For founders heading into their Series A.",
-    features: [
-      "everything in Engine, plus",
-      "2–4 long-form pieces/mo",
-      "podcast placement, 2 bookings/mo",
-      "dedicated senior strategist",
-    ],
-    cta: "Book a call for Broadcast",
-    badge: null,
-    featured: false,
-  },
-];
+/* one plan and one way in. Every number comes from lib/offer.ts. */
 
 function Check() {
   return (
-    <svg
-      viewBox="0 0 16 16"
-      className="h-3.5 w-3.5 shrink-0 text-signal"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M2.5 8.5 6 12l7.5-8"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-signal" fill="none" aria-hidden="true">
+      <path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3 text-left">
+      {items.map((f) => (
+        <li key={f} className="flex items-start gap-2.5 text-[0.95rem]">
+          <span className="mt-[0.4em]">
+            <Check />
+          </span>
+          <span className="text-fog">{f}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -80,24 +33,6 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
   // on its own page this is the document's main heading; embedded in the
   // homepage it's just another section heading below Hero's h1
   const Heading = standalone ? "h1" : "h2";
-  const reduced = useReducedMotion();
-  const cardRef = useRef<HTMLElement>(null);
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 220, damping: 22 });
-  const sry = useSpring(ry, { stiffness: 220, damping: 22 });
-
-  const onFeaturedMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (reduced) return;
-    const r = cardRef.current?.getBoundingClientRect();
-    if (!r) return;
-    ry.set(((e.clientX - r.left) / r.width - 0.5) * 7);
-    rx.set(((e.clientY - r.top) / r.height - 0.5) * -7);
-  };
-  const onFeaturedLeave = () => {
-    rx.set(0);
-    ry.set(0);
-  };
 
   return (
     <section
@@ -109,91 +44,104 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
           <p className="mono-label text-signal">pricing</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <Heading className="font-display text-section mx-auto mt-4 max-w-3xl text-paper">
-            Three plans. No call required to see a{" "}
-            <span className="glow-word">number.</span>
+          <Heading className="font-display text-section mx-auto mt-4 max-w-3xl text-balance text-paper">
+            One plan. No call needed to see the{" "}
+            <span className="glow-word">price.</span>
           </Heading>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="measure mx-auto mt-6 text-lg text-fog">
-            Public and fixed. Founding rates are locked for life for the first
-            20 founders.
+            {PLAN.name} is {usd(PLAN.monthlyPrice)} a month. Start with a{" "}
+            {PILOT.weeks}-week pilot for {usd(PILOT.price)}. If you wouldn&rsquo;t
+            post what we make, you get it back.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {PLANS.map((plan, i) => (
-            <Reveal key={plan.name} delay={0.08 + i * 0.07} className="flex">
-              <motion.article
-                ref={plan.featured ? cardRef : undefined}
-                onMouseMove={plan.featured ? onFeaturedMove : undefined}
-                onMouseLeave={plan.featured ? onFeaturedLeave : undefined}
-                className={`card-hover relative flex w-full flex-col items-center rounded-3xl p-8 ${plan.featured ? "lg:-my-4 lg:py-12" : ""}`}
-                style={{
-                  transformPerspective: 1000,
-                  rotateX: plan.featured ? srx : 0,
-                  rotateY: plan.featured ? sry : 0,
-                  ...(plan.featured
-                    ? {
-                        background:
-                          "linear-gradient(180deg, rgba(232,93,17,0.14), rgba(232,93,17,0) 45%), var(--surface-grad-2)",
-                        boxShadow: "var(--card-shadow-hover), var(--glow-signal)",
-                      }
-                    : {
-                        background: "var(--surface-grad)",
-                        boxShadow: "var(--card-shadow)",
-                      }),
-                }}
+        <div className="mx-auto mt-14 grid max-w-5xl gap-6 text-left lg:grid-cols-[1.35fr_1fr] lg:items-stretch">
+          {/* the plan */}
+          <Reveal delay={0.08} className="flex">
+            <article
+              className="flex w-full flex-col rounded-3xl p-8 sm:p-10"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(232,93,17,0.12), rgba(232,93,17,0) 40%), var(--surface-grad-2)",
+                boxShadow: "var(--card-shadow-hover), var(--glow-signal)",
+              }}
+            >
+              <h3 className="font-display text-2xl text-paper">
+                {PLAN.name.toLowerCase()}
+                <span className="text-signal">.</span>
+              </h3>
+              <p className="mt-5 flex items-baseline gap-2.5">
+                <span className="font-mono text-4xl font-medium text-paper">{usd(PLAN.monthlyPrice)}</span>
+                <span className="text-sm text-mist">a month</span>
+              </p>
+              <p className="mt-2 text-[0.95rem] text-fog">
+                {`For ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days’ notice. No setup fee.`}
+              </p>
+
+              <p className="mono-label mt-8 text-mist">every month</p>
+              <div className="mt-4">
+                <CheckList items={MONTHLY_OUTPUT} />
+              </div>
+
+              <p className="mono-label mt-8 text-mist">plus, included</p>
+              <ul className="mt-4 space-y-3">
+                {BONUSES.map((b) => (
+                  <li key={b.name} className="text-[0.95rem]">
+                    <span className="font-semibold text-paper">{b.name}.</span>{" "}
+                    <span className="text-fog">{b.detail}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-8 text-[0.95rem] text-fog">
+                <span className="font-semibold text-paper">Second founder:</span>{" "}
+                +{usd(PLAN.secondFounderMonthly)} a month on the same account.
+              </p>
+            </article>
+          </Reveal>
+
+          {/* the way in */}
+          <Reveal delay={0.14} className="flex">
+            <article className="card-surface flex w-full flex-col rounded-3xl p-8 sm:p-10">
+              <p className="mono-label text-signal">the way in</p>
+              <h3 className="font-display mt-3 text-2xl text-paper">
+                The {PILOT.weeks}-week pilot
+              </h3>
+              <p className="mt-5 flex items-baseline gap-2.5">
+                <span className="font-mono text-4xl font-medium text-paper">{usd(PILOT.price)}</span>
+                <span className="text-sm text-mist">once</span>
+              </p>
+              <div className="mt-7">
+                <CheckList
+                  items={[
+                    `${PILOT.recordingHours} recording hours`,
+                    PILOT.shipsFirst.replace(/\.$/, ""),
+                    "About two weeks of content, made and posted",
+                  ]}
+                />
+              </div>
+              <p className="mt-7 text-[0.95rem] text-fog">{PILOT.refund}</p>
+              <p className="mt-3 text-[0.95rem] text-fog">{PILOT.rollover}</p>
+              <div className="flex-1" />
+              <Link
+                href={LINKS.pilot}
+                className="btn-signal mt-9 w-full rounded-full px-6 py-3.5 text-center font-semibold"
               >
-                {plan.badge && (
-                  <p
-                    className="mono-label absolute -top-3.5 rounded-full px-3.5 py-1.5 text-[#0B0C0D]"
-                    style={{
-                      background: "linear-gradient(180deg, #F06A1D, #D95208)",
-                      boxShadow: "0 6px 24px rgba(232,93,17,0.5)",
-                    }}
-                  >
-                    {plan.badge}
-                  </p>
-                )}
-                <h3 className="font-display text-2xl text-paper">
-                  {plan.name.toLowerCase()}
-                  <span className="text-signal">.</span>
-                </h3>
-                <p className="mt-2 max-w-[16rem] text-balance text-sm text-mist">{plan.blurb}</p>
-                <p className="mt-6 flex items-baseline justify-center gap-2.5">
-                  <span className="font-mono text-4xl font-medium text-paper">
-                    {plan.price}
-                  </span>
-                  <span className="text-sm text-mist">/mo</span>
-                  <span className="font-mono text-sm text-steel line-through">
-                    {plan.list}
-                  </span>
-                </p>
-                {/* left-aligned: a centered list with a checkmark on each line
-                    zig-zags the eye */}
-                <ul className="mt-7 w-full flex-1 space-y-3 text-left">
-                  {plan.features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-start gap-2.5 text-[0.95rem]"
-                    >
-                      <span className="mt-[0.4em]">
-                        <Check />
-                      </span>
-                      <span className="text-fog">{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={`/start?plan=${plan.slug}`}
-                  className={`mt-9 w-full rounded-full px-6 py-3.5 text-center font-semibold ${plan.featured ? "btn-signal" : "btn-ghost text-paper"}`}
-                >
-                  {plan.cta}
-                </Link>
-              </motion.article>
-            </Reveal>
-          ))}
+                {CTA.pilot}
+              </Link>
+              <Link
+                href={LINKS.call}
+                className="link-orange mx-auto mt-4 text-sm text-fog transition-colors hover:text-paper"
+              >
+                or book a 20-min call
+              </Link>
+              <p className="mono-label mt-5 text-center text-steel">
+                pilots start {PILOT.startDay.toLowerCase()}s
+              </p>
+            </article>
+          </Reveal>
         </div>
       </div>
     </section>

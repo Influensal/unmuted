@@ -9,6 +9,7 @@ import PageTransition from "@/components/PageTransition";
 import MobileCTABar from "@/components/MobileCTABar";
 import { JsonLd, organization, website } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
+import { BRAND, PRICE_LINE, PILOT_LINE } from "@/lib/offer";
 import "./globals.css";
 
 /* the ONLY two typefaces on this site — both self-hosted by Next.js,
@@ -31,8 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_TITLE = "Unmuted · Founder-led content team for B2B founders who just raised";
-const SITE_DESCRIPTION =
-  "You raised. Now buyers, hires and your next investors should know your name. Record one hour a week; we turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice.";
+const SITE_DESCRIPTION = `One recorded hour a week. ${BRAND.name} writes, edits, posts and replies on LinkedIn and X, in your voice. ${PRICE_LINE}, starting with a ${PILOT_LINE}.`;
 
 /* the og:image / twitter:image come from app/opengraph-image.tsx and
    app/twitter-image.tsx (Next adds the tags itself) — a 1200×630 card, not
@@ -76,10 +76,10 @@ export default function RootLayout({
     >
       <head>
         <JsonLd data={[organization, website]} />
-        {/* runs before paint: apply saved theme + skip ident for repeat visitors */}
+        {/* runs before paint: apply the saved theme */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var d=document.documentElement;if(localStorage.getItem("unmuted-theme")==="light")d.setAttribute("data-theme","light");if(sessionStorage.getItem("unmuted-ident"))d.classList.add("ident-done")}catch(e){}`,
+            __html: `try{var d=document.documentElement;if(localStorage.getItem("unmuted-theme")==="light")d.setAttribute("data-theme","light")}catch(e){}`,
           }}
         />
       </head>

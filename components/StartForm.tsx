@@ -1,7 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 
 const CAL_NAMESPACE = "unmuted";
@@ -10,14 +9,7 @@ const CAL_NAMESPACE = "unmuted";
    here. If the Cal username is ever renamed, update this to match. */
 const CAL_LINK = "influensal/unmuted";
 
-/* /start?plan=… comes from the pricing buttons, so the call starts with the
-   plan already chosen. Only these keys are accepted; anything else in the URL
-   is ignored rather than echoed into the booking. */
-const PLAN_LABELS: Record<string, string> = {
-  signal: "Signal",
-  engine: "Engine",
-  broadcast: "Broadcast",
-};
+
 
 /* what the booking looks like while Cal's iframe is still loading — shaped
    like Cal's own layout (details | calendar | slots) so the page doesn't
@@ -58,11 +50,13 @@ function BookingSkeleton() {
   );
 }
 
-function CalEmbed() {
+/* the Cal booking embed. It mounts only when a founder picks a path on
+   /start (components/StartPaths.tsx), so the page itself opens fast.
+   `note` lands in the booking's "additional notes" (e.g. that this booking
+   is a pilot start), so the call starts on the right footing. */
+export default function StartForm({ note }: { note?: string }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [ready, setReady] = useState(false);
-  const params = useSearchParams();
-  const plan = PLAN_LABELS[params.get("plan") ?? ""];
 
   useEffect(() => {
     // matches the pattern in ThemeToggle.tsx — data-theme is only known
@@ -110,19 +104,9 @@ function CalEmbed() {
           layout: "month_view",
           theme,
           useSlotsViewOnSmallScreen: "true",
-          // lands in the booking's "additional notes", so the call starts on the plan
-          ...(plan ? { notes: `Interested in: ${plan}` } : {}),
+          ...(note ? { notes: note } : {}),
         }}
       />
     </div>
-  );
-}
-
-export default function StartForm() {
-  // useSearchParams needs a Suspense boundary on a statically rendered page
-  return (
-    <Suspense fallback={<div className="card-surface relative h-[560px] w-full overflow-hidden rounded-3xl lg:aspect-video lg:h-auto"><BookingSkeleton /></div>}>
-      <CalEmbed />
-    </Suspense>
   );
 }

@@ -54,8 +54,8 @@ export default function Testimonials() {
         </div>
         <Reveal delay={0.1}>
           <p className="mt-8 text-sm text-mist">
-            These founders mention Weffex Studios, unmuted&rsquo;s name before
-            the rebrand.
+            These founders mention Weffex Studios. That was Unmuted
+            Studio&rsquo;s name before the rebrand.
           </p>
         </Reveal>
 

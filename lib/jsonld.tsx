@@ -1,5 +1,6 @@
 import type { QAItem } from "@/components/FAQAccordion";
 import { CONTACT_EMAIL, ONE_LINER, SITE_NAME, SITE_URL } from "@/lib/site";
+import { PLAN, PILOT, MONTHLY_OUTPUT, PRICE_LINE } from "@/lib/offer";
 
 /* Structured data (schema.org JSON-LD). Google, Bing and AI answer engines
    read these to understand who Unmuted is, what it sells and for how much.
@@ -46,46 +47,49 @@ export const website: Json = {
   publisher: { "@id": ORG_ID },
 };
 
-/* the three public plans, as shown on /pricing (components/sections/Pricing.tsx).
-   Kept here as plain data because that file is a client component and its
-   exports can't be read from server code. Update both together. */
-const PLANS = [
-  { name: "Signal", price: "2500", desc: "6 to 10 edited short videos, 8 to 12 LinkedIn posts and 15 to 20 tweets a month, published across LinkedIn, X and Instagram, plus a monthly results report." },
-  { name: "Engine", price: "5000", desc: "20 to 25 edited short videos, 12 to 16 LinkedIn posts and 25 to 35 tweets a month, a newsletter, daily engagement across all channels and a monthly results report." },
-  { name: "Broadcast", price: "8500", desc: "Everything in Engine plus long-form pieces, podcast placement and a dedicated senior strategist." },
-];
+/* the one plan and the pilot, from lib/offer.ts (same numbers the pricing
+   page shows) */
+const monthly = (price: number) => ({
+  "@type": "UnitPriceSpecification",
+  price: String(price),
+  priceCurrency: "USD",
+  unitText: "MONTH",
+  referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+});
 
 export const service: Json = {
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${SITE_URL}/#service`,
-  name: "Founder-led content team",
-  serviceType: "Founder-led content agency",
+  name: PLAN.name,
+  serviceType: "Founder-led content team",
   description: ONE_LINER,
   provider: { "@id": ORG_ID },
-  url: `${SITE_URL}/`,
+  url: `${SITE_URL}/pricing`,
   audience: {
     "@type": "BusinessAudience",
-    audienceType: "B2B startup founders who raised pre-seed, seed or Series A in the last 12 months",
+    audienceType: "YC founders, in the batch or just after the raise",
   },
   areaServed: "Worldwide",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Unmuted plans",
-    itemListElement: PLANS.map((p) => ({
+  offers: [
+    {
       "@type": "Offer",
-      name: p.name,
-      description: p.desc,
+      name: PLAN.name,
+      description: `${PRICE_LINE} with ${PLAN.noticeDays} days' notice. No setup fee. Each month: ${MONTHLY_OUTPUT.join("; ")}.`,
       url: `${SITE_URL}/pricing`,
-      priceSpecification: {
-        "@type": "UnitPriceSpecification",
-        price: p.price,
-        priceCurrency: "USD",
-        unitText: "MONTH",
-        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
-      },
-    })),
-  },
+      price: String(PLAN.monthlyPrice),
+      priceCurrency: "USD",
+      priceSpecification: monthly(PLAN.monthlyPrice),
+    },
+    {
+      "@type": "Offer",
+      name: `${PILOT.weeks}-week pilot`,
+      description: `${PILOT.recordingHours} recording hours and about two weeks of content, made and posted. ${PILOT.refund} ${PILOT.rollover}`,
+      url: `${SITE_URL}/start`,
+      price: String(PILOT.price),
+      priceCurrency: "USD",
+    },
+  ],
 };
 
 export function faqPage(items: QAItem[], path: string): Json {

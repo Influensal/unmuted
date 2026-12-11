@@ -16,7 +16,7 @@ export default function Work() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="measure mx-auto mt-6 text-lg text-fog">
-            Filmed in one Sunday hour. Cut, captioned and posted by us.
+            Filmed in one recorded hour. Cut, captioned and posted by us.
           </p>
         </Reveal>
 

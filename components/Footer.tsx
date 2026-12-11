@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogoLockup } from "./Logo";
 import { SOCIALS } from "@/data/socials";
+import { CTA, LINKS } from "@/lib/offer";
 
 const EXPLORE = [
   { label: "the work", href: "/#work" },
@@ -65,10 +66,16 @@ export default function Footer() {
             <p className="mono-label text-steel">get started</p>
             <div className="mt-5 flex flex-col items-start gap-4">
               <Link
-                href="/start"
+                href={LINKS.pilot}
                 className="btn-signal rounded-full px-6 py-3 text-sm font-semibold"
               >
-                Book a 20-min call
+                {CTA.pilotShort}
+              </Link>
+              <Link
+                href={LINKS.call}
+                className="link-orange text-fog transition-colors hover:text-paper"
+              >
+                or book a 20-min call
               </Link>
               <a
                 href="mailto:hello@unmutedstudio.com"

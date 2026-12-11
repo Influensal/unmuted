@@ -38,7 +38,7 @@ export default function ClientStory() {
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mx-auto mt-5 max-w-3xl text-balance text-paper">
-            A two-time YC founder on working with Unmuted.
+            A two-time YC founder on working with Unmuted Studio.
           </h2>
         </Reveal>
 
@@ -54,7 +54,7 @@ export default function ClientStory() {
               poster={poster}
               className="mx-auto aspect-[478/850] w-full max-w-[340px] rounded-[28px] bg-black object-cover"
               style={{ boxShadow: "var(--card-shadow)" }}
-              aria-label={`${NAME}, ${COMPANIES}, on working with Unmuted`}
+              aria-label={`${NAME}, ${COMPANIES}, on working with Unmuted Studio`}
             >
               <source src={VIDEO} type="video/mp4" />
               {captions && (

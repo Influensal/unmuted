@@ -1,52 +1,25 @@
 import Reveal from "../Reveal";
+import { WEEK_STEPS, FOUNDER_TIME } from "@/lib/offer";
 
-const STEPS = [
-  {
-    when: "thu–fri",
-    title: "We plan the next batch",
-    body: "Scripts and talking points, built from what's already landing with your audience.",
-  },
-  {
-    when: "sunday",
-    title: "You record, one hour",
-    body: "One sitting, phone camera, our scripts in front of you. A full week of content. Your entire time cost.",
-    highlight: true,
-  },
-  {
-    when: "mon–tue",
-    title: "We produce & you approve",
-    body: "We cut, caption and write it all. You approve in 8 minutes, and nothing goes out unseen.",
-  },
-  {
-    when: "the week after",
-    title: "It publishes, daily",
-    body: "Your approved batch rolls out across the whole week, while you're already recording the next one.",
-  },
-  {
-    when: "every day",
-    title: "We engage",
-    body: "Replies, comments, strategic DMs across every channel.",
-  },
-  {
-    when: "monthly",
-    title: "We prove it",
-    body: "Every month: demos booked, candidates who mention your posts, investor DMs, podcast invites. The numbers you'd show your board.",
-  },
-];
+const MINUTES = FOUNDER_TIME.approvalMinutes;
+
+/* the four steps of a normal week, from lib/offer.ts. "You record" is the
+   one step that costs the founder time, so it gets the highlight. */
+const STEPS = WEEK_STEPS.map((step, i) => ({ ...step, highlight: i === 1 }));
 
 const SCHEDULE = [
   { day: "mon", label: "LinkedIn + X" },
-  { day: "tue", label: "Instagram reel" },
+  { day: "tue", label: "Short video on LinkedIn + X" },
   { day: "wed", label: "LinkedIn + X" },
-  { day: "thu", label: "Short-form video" },
-  { day: "fri", label: "LinkedIn + X + IG" },
+  { day: "thu", label: "Short video on LinkedIn + X" },
+  { day: "fri", label: "LinkedIn + X" },
 ];
 
 function ApprovalChat() {
   return (
     <figure
       className="card-surface mx-auto mt-5 w-full overflow-hidden rounded-3xl text-left"
-      aria-label="Example of the 8-minute approval flow, and the week it unlocks"
+      aria-label={`Example of the ${MINUTES}-minute approval flow, and the week it unlocks`}
     >
       {/* window chrome — sells this as a screen, not just a chat log */}
       <figcaption className="mono-label flex items-center justify-between border-b border-white/5 px-5 py-4 text-steel sm:px-7">
@@ -66,7 +39,7 @@ function ApprovalChat() {
         <div className="flex flex-col justify-center gap-7 p-8 sm:p-10">
           <div>
             <p className="flex items-baseline gap-2.5">
-              <span className="font-mono text-[3.2rem] font-medium leading-none text-paper">8</span>
+              <span className="font-mono text-[3.2rem] font-medium leading-none text-paper">{MINUTES}</span>
               <span className="mono-label text-mist">minutes, start to finish</span>
             </p>
             <p className="mt-3 max-w-sm text-fog">
@@ -90,7 +63,7 @@ function ApprovalChat() {
               {[
                 { t: "6:00 pm", l: "batch lands" },
                 { t: "6:06 pm", l: "you scan it" },
-                { t: "6:08 pm", l: "approved" },
+                { t: `6:${String(MINUTES).padStart(2, "0")} pm`, l: "approved" },
               ].map((step, i) => {
                 const isLast = i === 2;
                 return (
@@ -156,7 +129,7 @@ function ApprovalChat() {
 
 function StepCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
   return (
-    <Reveal as="li" delay={0.05 * (i % 3)} y={14} className="relative h-full">
+    <Reveal as="li" delay={0.05 * i} y={14} className="relative h-full">
       <div
         className={`card-surface relative flex h-full flex-col rounded-3xl p-6 text-left sm:p-7 ${
           s.highlight ? "ring-1 ring-signal/40" : ""
@@ -198,7 +171,7 @@ function StepCard({ s, i }: { s: (typeof STEPS)[number]; i: number }) {
         <p className="mt-2.5 text-[0.97rem] text-fog">{s.body}</p>
       </div>
       {/* connector to the next step — only bridges gaps within a row */}
-      {(i + 1) % 3 !== 0 && i !== STEPS.length - 1 && (
+      {i !== STEPS.length - 1 && (
         <span
           aria-hidden="true"
           className="absolute right-0 top-1/2 z-[3] hidden h-7 w-7 -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full lg:flex"
@@ -230,14 +203,14 @@ export default function HowItWorks() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="measure mx-auto mt-6 text-lg text-fog">
-            Built for a founder who&rsquo;s selling, hiring and running a company
-            at the same time.
+            One recorded hour and a {MINUTES}-minute approval. Everything else
+            is async, in one shared channel and by voice note.
           </p>
         </Reveal>
 
-        {/* the loop, as a grid — reads left-to-right in rows of three,
-            with a small orbit chip closing the cycle back to step one */}
-        <ol className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        {/* the loop: four steps, one row on desktop, with a small chip closing
+            the cycle back to step one */}
+        <ol className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <StepCard key={s.when} s={s} i={i} />
           ))}
@@ -257,22 +230,6 @@ export default function HowItWorks() {
           <ApprovalChat />
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <aside
-            className="mx-auto mt-16 max-w-2xl rounded-3xl p-8 sm:p-10"
-            style={{
-              background: "rgba(232,93,17,0.08)",
-              boxShadow:
-                "inset 0 1px 0 rgba(255,255,255,0.05), 0 0 64px rgba(232,93,17,0.12)",
-            }}
-          >
-            <p className="mono-label text-signal">the buffer</p>
-            <p className="mx-auto mt-3 max-w-lg text-lg text-fog">
-              You&rsquo;re always a week ahead. Your feed keeps going the week
-              you&rsquo;re closing a customer, hiring or on the road.
-            </p>
-          </aside>
-        </Reveal>
       </div>
     </section>
   );

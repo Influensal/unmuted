@@ -65,15 +65,20 @@ function Item({
 
 /* one open item at a time within this list — each rendered instance
    (e.g. one per category on the /faq page) manages its own state, so
-   opening a question in one category doesn't close one in another. */
+   opening a question in one category doesn't close one in another.
+   `start` continues the numbering from earlier lists on the same page, so
+   the /faq page counts 01…N once instead of restarting in every group (it
+   also keeps every answer's element id unique on the page). */
 export default function FAQAccordion({
   items,
   defaultOpen = null,
   reveal = true,
+  start = 0,
 }: {
   items: QAItem[];
   defaultOpen?: number | null;
   reveal?: boolean;
+  start?: number;
 }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
 
@@ -84,7 +89,7 @@ export default function FAQAccordion({
           <Reveal key={qa.q} delay={Math.min(i * 0.04, 0.3)}>
             <Item
               qa={qa}
-              index={i}
+              index={start + i}
               open={open === i}
               onToggle={() => setOpen(open === i ? null : i)}
             />
@@ -93,7 +98,7 @@ export default function FAQAccordion({
           <Item
             key={qa.q}
             qa={qa}
-            index={i}
+            index={start + i}
             open={open === i}
             onToggle={() => setOpen(open === i ? null : i)}
           />

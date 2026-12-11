@@ -578,26 +578,34 @@ on, not applied uniformly.
 
 ## 11. Copy voice & tone
 
-- **One reader.** The homepage speaks to a B2B founder who raised in the last
-  12 months (pre-seed to Series A).
+- **One source of truth for the offer.** Every price, term, output number and
+  guarantee lives in `lib/offer.ts`. Pages, JSON-LD, the FAQ, `/llms.txt` and
+  the `/for/` plan pages (via `node scripts/update-plan-pages.ts`) all read
+  from it. Never type a price or offer fact into a component.
+- **One reader.** YC founders, in the batch or just after the raise.
+- **Reading level: 6th to 7th grade.** Short words, sentences under ~20 words,
+  one idea per paragraph, the answer before the reason.
+- **"Unmuted Studio" in running text.** The lowercase "unmuted" wordmark is
+  the logo only.
 - **Words to use:** raise, round, seed, Series A, Demo Day, first hires,
   pipeline, buyers, next round, your investors, the batch.
 - **Words to cut:** presence, impossible to ignore, the name people trust,
   scroll-stopping, everywhere that matters. They describe every content agency
   and make Unmuted sound like one.
-- **Say it the same way everywhere.** The weekly approval is **8 minutes**
-  (never "ten"). The commitment is **quarterly, not annual** (never "no long
-  contracts"). A claim that appears in more than one place (homepage, /pricing,
-  /faq) is edited in all of them.
+- **Say it the same way everywhere.** The weekly approval is **10 minutes**.
+  The commitment is **90 days, then month to month with 30 days' notice**.
+  The main button is the **2-week pilot ($1,000)**; the call is the quiet
+  second option. Read these from `lib/offer.ts` rather than retyping them.
+- **No fake scarcity or fake proof.** No countdown timers, no "first 20", no
+  "locked for life", no struck-through "listed at" prices, no mock dashboards
+  with made-up numbers. The only deadline is a real date (Demo Day).
 - **Don't claim a pattern you don't have.** No "most founders start here."
-  Recommend a plan by situation ("best fit after a seed round"), not by
-  popularity.
 - **No em dashes.** Rephrase with a period, comma, or colon instead.
 - **Direct and confident, never salesy-vague.** "We revise them free until
   they do," not "we're committed to your satisfaction." Concrete mechanism
   over vague reassurance.
-- **Specific numbers over adjectives.** "$2,500/mo," "6–10 edited short
-  videos/mo," "8 minutes" — not "affordable" or "quick."
+- **Specific numbers over adjectives.** "$4,000 a month," "16 to 20 short
+  videos a month," "10 minutes," not "affordable" or "quick."
 - **Contractions throughout** ("it's," "you're," "don't") — this is spoken
   founder-to-founder register, not a legal document.
 - **One sentence can carry the whole risk-reversal.** The guarantee copy is

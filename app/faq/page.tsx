@@ -6,9 +6,9 @@ import ClosingCTA from "@/components/sections/ClosingCTA";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
 
-const TITLE = "FAQ: how a founder-led content team works";
+const TITLE = "FAQ: Unmuted 90, the pilot, your time and the price";
 const DESC =
-  "Every question founders ask about Unmuted, answered in full: what a founder-led content agency is, how it works, pricing, contracts, the guarantee, and whether it's a fit.";
+  "Every question founders ask about Unmuted Studio, answered first in one line: the offer, the 2-week pilot, your time, the work, results, money and terms.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -38,9 +38,8 @@ export default function FAQPage() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="measure mx-auto mt-6 text-lg text-fog">
-              Everything a founder has ever asked us before signing up, the
-              offer, the process, pricing, the guarantee, and whether
-              it&rsquo;s actually a fit for you.
+              Each answer starts with yes, no or the number. The offer, the
+              pilot, your time, the work, results, money and terms.
             </p>
           </Reveal>
         </div>
@@ -68,7 +67,7 @@ export default function FAQPage() {
           </Reveal>
 
           <div className="mx-auto mt-12 max-w-[760px] space-y-14 sm:mt-16 sm:space-y-20">
-            {FAQ_CATEGORIES.map((cat) => (
+            {FAQ_CATEGORIES.map((cat, ci) => (
               <div key={cat.id} id={cat.id} className="scroll-mt-28 text-left">
                 <Reveal>
                   <h2 className="font-display text-2xl text-paper sm:text-3xl">
@@ -76,7 +75,11 @@ export default function FAQPage() {
                   </h2>
                 </Reveal>
                 <div className="mt-6">
-                  <FAQAccordion items={cat.items} />
+                  {/* one numbering across the whole page, not 01 again per group */}
+                  <FAQAccordion
+                    items={cat.items}
+                    start={FAQ_CATEGORIES.slice(0, ci).reduce((n, c) => n + c.items.length, 0)}
+                  />
                 </div>
               </div>
             ))}
