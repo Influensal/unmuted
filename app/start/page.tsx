@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import { preconnect, prefetchDNS, preload } from "react-dom";
 import Reveal from "@/components/Reveal";
 import StartForm from "@/components/StartForm";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
+
+const TITLE = "Book a 20-minute call";
+const DESC =
+  "A 20-minute call. We'll show you exactly what your first month would look like. No pitch, no pressure, no obligation.";
 
 export const metadata: Metadata = {
-  title: "book a call",
-  description:
-    "A 20-minute call. We'll show you exactly what your first month would look like. No pitch, no pressure, no obligation.",
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: "/start" },
+  openGraph: pageOpenGraph("/start", TITLE, DESC),
 };
 
 const ON_THE_CALL = [
@@ -29,6 +36,7 @@ export default function StartPage() {
       tabIndex={-1}
       className="ember-glow grain vignette relative overflow-hidden text-center"
     >
+      <JsonLd data={breadcrumbs([{ name: "Book a call", path: "/start" }])} />
       <div className="relative z-[2] mx-auto max-w-3xl px-5 pt-28 sm:px-8 sm:pt-40">
         <Reveal>
           {/* dedicated clamp instead of the shared --text-hero token: this

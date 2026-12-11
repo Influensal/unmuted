@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { FAQ_CATEGORIES } from "@/data/faqData";
+import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
+
+const TITLE = "FAQ: how a founder-led content team works";
+const DESC =
+  "Every question founders ask about Unmuted, answered in full: what a founder-led content agency is, how it works, pricing, contracts, the guarantee, and whether it's a fit.";
 
 export const metadata: Metadata = {
-  title: "faq",
-  description:
-    "Every question we get asked about unmuted, answered in full: how it works, pricing, contracts, the guarantee, and whether it's a fit for you.",
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: "/faq" },
+  openGraph: pageOpenGraph("/faq", TITLE, DESC),
 };
 
 export default function FAQPage() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd
+        data={[
+          faqPage(FAQ_CATEGORIES.flatMap((c) => c.items), "/faq"),
+          breadcrumbs([{ name: "FAQ", path: "/faq" }]),
+        ]}
+      />
       <section className="ember-glow grain vignette relative overflow-hidden pb-16 pt-28 text-center sm:pb-28 sm:pt-40">
         <div className="relative z-[2] mx-auto max-w-3xl px-5 sm:px-8">
           <Reveal>

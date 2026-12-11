@@ -1,4 +1,5 @@
 import Ident from "@/components/Ident";
+import { JsonLd, service } from "@/lib/jsonld";
 import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
 import Problem from "@/components/sections/Problem";
@@ -16,6 +17,7 @@ import ClosingCTA from "@/components/sections/ClosingCTA";
 export default function Home() {
   return (
     <>
+      <JsonLd data={service} />
       <Ident />
       <main id="main-content" tabIndex={-1}>
         <Hero />

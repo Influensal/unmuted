@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "../Reveal";
 import FAQAccordion, { type QAItem } from "../FAQAccordion";
+import { JsonLd, faqPage } from "@/lib/jsonld";
 
 const QA: QAItem[] = [
   {
@@ -10,6 +11,10 @@ const QA: QAItem[] = [
   {
     q: "Will it actually sound like me?",
     a: "Everything starts from your own words: your Sunday recording, your calls, your takes. We don't write in a house style and staple your name on it. If the drafts don't sound like you, we revise them free until they do. And you approve every piece before it goes out.",
+  },
+  {
+    q: "How much does it cost?",
+    a: "Unmuted costs $2,500, $5,000 or $8,500 a month depending on the plan (Signal, Engine or Broadcast), on a quarterly commitment with no setup fees.",
   },
   {
     q: "Do I really have to be on camera?",
@@ -40,6 +45,7 @@ const QA: QAItem[] = [
 export default function FAQ() {
   return (
     <section id="faq" className="scroll-mt-24 bg-ink pb-24 text-center sm:pb-36">
+      <JsonLd data={faqPage(QA, "/")} />
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
           <p className="mono-label text-signal">before you ask</p>

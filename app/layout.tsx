@@ -7,6 +7,8 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import MobileCTABar from "@/components/MobileCTABar";
+import { JsonLd, organization, website } from "@/lib/jsonld";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 /* the ONLY two typefaces on this site — both self-hosted by Next.js,
@@ -28,7 +30,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const SITE_TITLE = "Unmuted · Content for B2B founders who just raised";
+const SITE_TITLE = "Unmuted · Founder-led content team for B2B founders who just raised";
 const SITE_DESCRIPTION =
   "You raised. Now buyers, hires and your next investors should know your name. Record one hour a week; we turn it into a week of video and posts on LinkedIn, X and Instagram, in your own voice.";
 
@@ -36,16 +38,21 @@ const SITE_DESCRIPTION =
    app/twitter-image.tsx (Next adds the tags itself) — a 1200×630 card, not
    the bare logo */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://unmutedstudio.com"),
+  /* www is the live host (the bare domain redirects there), so every
+     canonical, og:url and sitemap entry points at www */
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s - unmuted.",
+    template: "%s · Unmuted",
   },
   description: SITE_DESCRIPTION,
+  applicationName: "Unmuted",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://unmutedstudio.com",
+    url: "/",
     siteName: "Unmuted Studio",
     type: "website",
   },
@@ -68,6 +75,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <JsonLd data={[organization, website]} />
         {/* runs before paint: apply saved theme + skip ident for repeat visitors */}
         <script
           dangerouslySetInnerHTML={{

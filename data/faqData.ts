@@ -8,6 +8,10 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     label: "The offer",
     items: [
       {
+        q: "What is a founder-led content agency?",
+        a: "A founder-led content agency builds a company's content around the founder's own face, voice and opinions instead of a brand account. Unmuted is one: the founder records one hour a week on camera, and we turn it into a week of short videos and posts on LinkedIn, X and Instagram, published under the founder's name.",
+      },
+      {
         q: "What exactly is unmuted?",
         a: "A done-for-you content team for B2B founders who just raised. You give us one hour a week, on camera, and we turn it into a full week of content across LinkedIn, X, and Instagram, plus a newsletter, daily engagement, and a monthly report. You get a whole team's output without hiring one.",
       },
@@ -45,6 +49,10 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     id: "process",
     label: "How it works",
     items: [
+      {
+        q: "How does Unmuted work?",
+        a: "You record one hour on camera each Sunday from scripts we write, we edit, caption and write the week's posts, you approve them in about 8 minutes, and they publish daily across LinkedIn, X and Instagram while we handle replies.",
+      },
       {
         q: "Walk me through a normal week.",
         a: "Thursday and Friday we plan the next batch: scripts and talking points built from what's already landing with your audience. Sunday you record, one hour, phone camera, our scripts in front of you. Monday and Tuesday we cut, caption, and write everything, and you approve it in 8 minutes. The week after, your approved batch publishes daily while you're already recording the next one. Every day we handle replies, comments, and DMs. Monthly, we send the results report.",
@@ -113,6 +121,10 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     id: "pricing",
     label: "Pricing & plans",
     items: [
+      {
+        q: "How much does Unmuted cost?",
+        a: "Unmuted costs $2,500, $5,000 or $8,500 a month depending on the plan (Signal, Engine or Broadcast), on a quarterly commitment with no setup fees.",
+      },
       {
         q: "What are the actual plans and prices?",
         a: "Signal is $2,500/mo (list $3,000): 6 to 10 edited videos, 8 to 12 LinkedIn posts, 15 to 20 tweets, published everywhere, monthly report. Engine is $5,000/mo (list $6,000), best fit after a seed round: 20 to 25 videos, 12 to 16 LinkedIn posts, 25 to 35 tweets, a newsletter, and daily engagement. Broadcast is $8,500/mo (list $10,000): everything in Engine plus long-form pieces, 2 to 4 podcast bookings a month, and a dedicated senior strategist.",

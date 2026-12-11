@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
 import Pricing from "@/components/sections/Pricing";
 import PricingHelp from "@/components/sections/PricingHelp";
@@ -8,11 +9,17 @@ import ClosingCTA from "@/components/sections/ClosingCTA";
 import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
 import { FAQ_CATEGORIES } from "@/data/faqData";
+import { JsonLd, breadcrumbs, service } from "@/lib/jsonld";
+
+const TITLE = "Pricing: founder-led content from $2,500/mo";
+const DESC =
+  "Three public, fixed plans: Signal $2,500/mo, Engine $5,000/mo, Broadcast $8,500/mo. Quarterly commitment, no setup fees. Founding rates are locked for life for the first 20 founders.";
 
 export const metadata: Metadata = {
-  title: "pricing",
-  description:
-    "Three plans. Public and fixed. Founding rates are locked for life for the first 20 founders.",
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: "/pricing" },
+  openGraph: pageOpenGraph("/pricing", TITLE, DESC),
 };
 
 const PRICING_QA = FAQ_CATEGORIES.filter(
@@ -22,6 +29,7 @@ const PRICING_QA = FAQ_CATEGORIES.filter(
 export default function PricingPage() {
   return (
     <main id="main-content" tabIndex={-1}>
+      <JsonLd data={[service, breadcrumbs([{ name: "Pricing", path: "/pricing" }])]} />
       <Pricing standalone />
       <PricingHelp />
       <Guarantee />
