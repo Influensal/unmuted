@@ -57,19 +57,19 @@ const WINDOW_CARDS = [
 export default function Problem() {
   return (
     <section
-      className="px-5 py-24 text-center sm:px-8 sm:py-32"
+      className="px-5 py-28 text-center sm:px-8 sm:py-44"
       style={{
         background:
           "radial-gradient(90% 120% at 50% -20%, #F06A1D 0%, #E85D11 55%, #D14F07 100%)",
         boxShadow: "inset 0 -40px 120px rgba(0,0,0,0.18)",
       }}
     >
-      <div className="mx-auto max-w-[760px] text-[#0B0C0D]">
+      <div className="mx-auto max-w-5xl text-[#0B0C0D]">
         <Reveal>
           <p className="mono-label opacity-70">the window</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h2 className="font-display text-section mx-auto mt-5">
+          <h2 className="font-display text-section mx-auto mt-6 max-w-4xl text-balance">
             Your batch and your raise buy you a few weeks of attention.
           </h2>
         </Reveal>
@@ -77,27 +77,28 @@ export default function Problem() {
           <FadingWaveform />
         </Reveal>
         <Reveal delay={0.14}>
-          <p className="mx-auto mt-8 max-w-[34rem] text-lg font-medium leading-relaxed opacity-80 sm:text-xl">
+          <p className="mx-auto mt-10 max-w-2xl text-lg font-medium leading-relaxed opacity-80 sm:text-xl">
             Demo Day and your announcement put your name in front of buyers,
             hires and investors. Then the feed moves on. The founders who keep
             showing up get the warmer calls.
           </p>
         </Reveal>
 
-        {/* three reasons, stacked in one panel, read top to bottom */}
-        <div className="mx-auto mt-14 space-y-4 text-left sm:mt-16">
+        {/* three cards, with room around them: wide gaps and generous inner
+            padding keep them from crowding the paragraph above */}
+        <div className="mx-auto mt-20 grid max-w-5xl gap-6 text-left sm:mt-24 md:grid-cols-3 md:gap-8">
           {WINDOW_CARDS.map((c, i) => (
-            <Reveal key={c.title} delay={0.1 + i * 0.07}>
+            <Reveal key={c.title} delay={0.1 + i * 0.07} className="flex">
               <div
-                className="flex flex-col gap-2 rounded-3xl p-7 sm:flex-row sm:items-baseline sm:gap-8 sm:p-9"
+                className="flex w-full flex-col rounded-3xl p-8 sm:p-9"
                 style={{
                   background: "rgba(11,12,13,0.1)",
                   boxShadow:
                     "inset 0 1px 0 rgba(255,255,255,0.22), 0 18px 40px rgba(120,40,0,0.18)",
                 }}
               >
-                <h3 className="font-display shrink-0 text-2xl sm:w-40">{c.title}</h3>
-                <p className="text-[1.05rem] font-medium leading-relaxed opacity-80">
+                <h3 className="font-display text-2xl">{c.title}</h3>
+                <p className="mt-3 text-[1.02rem] font-medium leading-relaxed opacity-80">
                   {c.body}
                 </p>
               </div>
@@ -106,7 +107,7 @@ export default function Problem() {
         </div>
 
         <Reveal delay={0.2}>
-          <p className="mono-label mt-12 opacity-80">
+          <p className="mono-label mt-16 opacity-80">
             {`${KEY_DATE.label} is ${KEY_DATE.display}`}
           </p>
         </Reveal>

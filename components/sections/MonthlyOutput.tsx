@@ -1,35 +1,39 @@
 import Reveal from "../Reveal";
-import Section, { PANEL_STYLE } from "../Section";
-import { MONTHLY_TILES } from "@/lib/offer";
+import { MONTHLY_OUTPUT } from "@/lib/offer";
 
-/* What a founder gets every month: one panel, one row per item. The figure
-   sits large on the left, the plain words on the right. No lines, no
-   follower or revenue numbers. */
+/* what a founder gets every month, as a plain list read straight from
+   lib/offer.ts. On purpose: no dashboard, no follower or revenue numbers. */
 export default function MonthlyOutput() {
   return (
-    <Section
-      eyebrow="every month"
-      title="What do I get each month?"
-      lede="No promise on followers or revenue. Nobody controls those, so we don't sell them."
-    >
-      <Reveal>
-        <ul className="rounded-[2rem] px-6 py-4 text-left sm:px-12 sm:py-8" style={PANEL_STYLE}>
-          {MONTHLY_TILES.map((t) => (
-            <li key={t.label} className="flex items-baseline gap-5 py-5 sm:gap-10 sm:py-6">
-              <span
-                className="w-[5.5rem] shrink-0 font-mono text-2xl font-medium text-signal sm:w-36 sm:text-[2.1rem]"
-                style={{ letterSpacing: "-0.03em" }}
-              >
-                {t.figure}
-              </span>
-              <span>
-                <span className="font-display block text-xl text-paper sm:text-2xl">{t.label}</span>
-                <span className="mt-1 block text-fog">{t.detail}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
-    </Section>
+    <section className="bg-ink py-20 text-center sm:py-32">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+        <Reveal>
+          <p className="mono-label text-signal">every month</p>
+        </Reveal>
+        <Reveal delay={0.06}>
+          <h2 className="font-display text-section mx-auto mt-5 max-w-3xl text-balance text-paper">
+            What do I get each month?
+          </h2>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <ul className="card-surface mx-auto mt-14 max-w-2xl divide-y divide-white/5 rounded-3xl px-7 text-left sm:px-10">
+            {MONTHLY_OUTPUT.map((item) => (
+              <li key={item} className="flex items-baseline gap-4 py-5 text-lg text-paper">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 -translate-y-0.5 rounded-full bg-signal" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.14}>
+          <p className="measure mx-auto mt-8 text-fog">
+            No promise on followers or revenue. Nobody controls those, so we
+            don&rsquo;t sell them.
+          </p>
+        </Reveal>
+      </div>
+    </section>
   );
 }
