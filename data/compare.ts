@@ -26,7 +26,7 @@ export const OPTIONS: Record<Option["key"], Option> = {
     name: "Unmuted Studio",
     cost: `${PRICE_LINE}. Start with a ${PILOT_LINE}.`,
     founderTime: `About 70 minutes a week: one recorded hour and a ${FOUNDER_TIME.approvalMinutes}-minute approval.`,
-    output: `${MONTHLY_OUTPUT[0]}, ${MONTHLY_OUTPUT[1].toLowerCase()}, daily X posts and daily replies.`,
+    output: `${MONTHLY_OUTPUT[0]}, ${MONTHLY_OUTPUT[1]}, daily X posts and daily replies.`,
     bestFor: "YC founders who will go on camera once a week and want LinkedIn and X handled.",
   },
   ghostwriter: {

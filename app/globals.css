@@ -460,11 +460,20 @@ body {
   font-size: 1.075rem;
   line-height: 1.75;
 }
-.prose-u > * + * {
+.prose-u > * + *,
+.prose-u section > * + * {
   margin-top: 1.15em;
 }
+/* a wrapping <section> adds no gap of its own: its h2 already does */
+.prose-u > section {
+  margin-top: 0;
+}
+.prose-u h2 + *,
+.prose-u h3 + * {
+  margin-top: 0.6em;
+}
 .prose-u h2 {
-  margin-top: 2.6em;
+  margin-top: 1.9em;
   color: var(--text-hi);
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 600;
