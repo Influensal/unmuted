@@ -66,7 +66,7 @@ const CARDS = [
 export default function Guarantee() {
   return (
     <section className="bg-ink pb-24 pt-6 sm:pb-36">
-      <div className="mx-auto max-w-[1080px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[760px] px-5 sm:px-8">
         <Reveal>
           <div
             className="rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16"
@@ -84,21 +84,17 @@ export default function Guarantee() {
               </h3>
             </div>
 
-            <ul className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-5">
+            <ul className="mx-auto mt-12 max-w-[520px] space-y-9">
               {CARDS.map((c) => (
                 <li
                   key={c.title}
-                  className="flex flex-col rounded-2xl p-6 sm:p-7"
-                  style={{
-                    background: "color-mix(in srgb, var(--text-hi) 3.5%, transparent)",
-                    boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--text-hi) 8%, transparent)",
-                  }}
+                  className="flex items-start gap-5"
                 >
                   <span
-                    className="flex h-11 w-11 items-center justify-center rounded-xl text-signal"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-signal"
                     style={{
-                      background: "color-mix(in srgb, #E85D11 12%, transparent)",
-                      boxShadow: "inset 0 0 0 1px color-mix(in srgb, #E85D11 28%, transparent)",
+                      background: "linear-gradient(180deg, rgba(232,93,17,0.2), rgba(232,93,17,0.08))",
+                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.08), 0 0 20px rgba(232,93,17,0.15)",
                     }}
                   >
                     <svg
@@ -114,13 +110,15 @@ export default function Guarantee() {
                       {c.icon}
                     </svg>
                   </span>
-                  <p className="font-display mt-5 text-lg text-paper">{c.title}</p>
-                  <p className="mt-2 leading-relaxed text-fog">{c.body}</p>
+                  <div className="pt-0.5">
+                    <p className="font-display text-xl text-paper">{c.title}</p>
+                    <p className="mt-1.5 leading-relaxed text-fog">{c.body}</p>
+                  </div>
                 </li>
               ))}
             </ul>
 
-            <p className="mt-10 text-center text-[0.95rem] text-mist">
+            <p className="mt-12 text-center text-[0.95rem] text-mist">
               No promises on followers or revenue. We guarantee what we control.
             </p>
           </div>

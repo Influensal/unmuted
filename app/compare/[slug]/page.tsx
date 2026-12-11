@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
+import OptionCards from "@/components/OptionCards";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { COMPARE_PAGES, OPTIONS, COMPARE_READ_ON } from "@/data/compare";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
@@ -30,12 +31,6 @@ export async function generateMetadata({
   };
 }
 
-const ROWS: { label: string; key: "cost" | "founderTime" | "output" | "bestFor" }[] = [
-  { label: "Cost", key: "cost" },
-  { label: "Your time", key: "founderTime" },
-  { label: "What you get", key: "output" },
-  { label: "Best for", key: "bestFor" },
-];
 
 export default async function ComparePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -60,29 +55,12 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         <div className="prose-u px-5 sm:px-0">
           <p className="answer">{c.answer}</p>
 
-          <h2>Side by side</h2>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col"></th>
-                  <th scope="col">{us.name}</th>
-                  <th scope="col">{them.name}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((r) => (
-                  <tr key={r.key}>
-                    <td>{r.label}</td>
-                    <td>{us[r.key]}</td>
-                    <td>{them[r.key]}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm">Outside prices are published rates, read on {COMPARE_READ_ON}.</p>
-
+        </div>
+        <div className="mx-auto mt-14 max-w-[760px] px-5 sm:px-8">
+          <OptionCards options={[us, them]} rows={["cost", "founderTime", "output", "bestFor"]} />
+          <p className="mono-label mt-6 text-center text-steel">{`outside prices read on ${COMPARE_READ_ON}`}</p>
+        </div>
+        <div className="prose-u mt-4 px-5 sm:px-0">
           {c.points.map((p) => (
             <section key={p.h}>
               <h2>{p.h}</h2>

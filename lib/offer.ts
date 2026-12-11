@@ -82,6 +82,15 @@ export const MONTHLY_OUTPUT = [
   "A one-page report: what worked and what changes next month",
 ];
 
+/** the same five, as display tiles (keep in step with MONTHLY_OUTPUT) */
+export const MONTHLY_TILES = [
+  { figure: "16–20", label: "short videos", detail: "scripted, edited and captioned" },
+  { figure: "12–16", label: "LinkedIn posts", detail: "written in your voice" },
+  { figure: "daily", label: "X posts", detail: "every day of the week" },
+  { figure: "daily", label: "replies", detail: "comments handled for you" },
+  { figure: "1 page", label: "monthly report", detail: "what worked, what changes next" },
+];
+
 /** the four named bonuses */
 export const BONUSES = [
   {
@@ -133,25 +142,33 @@ export const KEY_DATE = {
 };
 
 /** the 4 steps of a normal week */
-export const WEEK_STEPS = [
+export const WEEK_STEPS: { when: string; title: string; who: "you" | "us"; short: string; body: string }[] = [
   {
     when: "by Thursday",
     title: "Your scripts arrive",
+    who: "us",
+    short: "Written from what you already say on calls.",
     body: "Scripts and talking points, written from what you already say on sales and investor calls.",
   },
   {
     when: "one hour",
     title: "You record",
+    who: "you",
+    short: "One hour on camera. We direct you live.",
     body: "One sitting, on the kit we send you. We direct you live for the first few weeks.",
   },
   {
     when: `${FOUNDER_TIME.approvalMinutes} minutes`,
     title: "You approve",
+    who: "you",
+    short: "The whole week in one link.",
     body: "The whole week in a single link. Nothing goes out unseen.",
   },
   {
     when: "all week",
     title: "We post and reply",
+    who: "us",
+    short: "LinkedIn and X, every day.",
     body: "Videos and posts go out on LinkedIn and X, and we handle replies every day.",
   },
 ];

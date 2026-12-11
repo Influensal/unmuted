@@ -30,10 +30,12 @@ const PROOF_TEXTS = [
   {
     src: "/Testimonial 2.png",
     alt: "Message screenshot from Nour (Vendo S26): Final video looks great, thanks Abhinav!",
+    from: "Nour, Vendo (YC S26)",
   },
   {
     src: "/Testimonial 9.png",
     alt: "Text message screenshot: Thank you Abhinav that looks SO GOOD! Unmuted is probably the easiest agency I've worked with so far!",
+    from: "A founder, after their first batch",
   },
 ];
 
@@ -104,17 +106,28 @@ export default function ClientStory() {
                 </blockquote>
               </Reveal>
             )}
-            {PROOF_TEXTS.map((shot, i) => (
-              <Reveal key={shot.src} delay={0.16 + i * 0.06}>
-                <div
-                  className="mx-auto max-w-[460px] overflow-hidden rounded-2xl lg:mx-0"
-                  style={{ boxShadow: "var(--card-shadow)" }}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot assets, arbitrary source sizes */}
-                  <img src={shot.src} alt={shot.alt} className="block w-full" loading="lazy" />
-                </div>
-              </Reveal>
-            ))}
+            <Reveal delay={0.16}>
+              <div
+                className="rounded-[28px] p-5 sm:p-7"
+                style={{ background: "var(--surface-grad)", boxShadow: "var(--card-shadow)" }}
+              >
+                <p className="mono-label text-mist">what founders text us</p>
+                <ul className="mt-5 space-y-6">
+                  {PROOF_TEXTS.map((shot) => (
+                    <li key={shot.src}>
+                      <div className="overflow-hidden rounded-2xl" style={{ boxShadow: "0 12px 30px rgba(0,0,0,0.35)" }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot assets, arbitrary source sizes */}
+                        <img src={shot.src} alt={shot.alt} className="block w-full" loading="lazy" />
+                      </div>
+                      <p className="mt-2.5 flex items-center gap-2 text-[0.9rem] text-fog">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
+                        {shot.from}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </div>
       </div>

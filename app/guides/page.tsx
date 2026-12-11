@@ -29,7 +29,7 @@ export default function GuidesIndex() {
       />
 
       <section className="bg-ink pb-20 sm:pb-28">
-        <ul className="mx-auto grid max-w-5xl gap-5 px-5 sm:grid-cols-2 sm:px-8">
+        <ul className="mx-auto max-w-[760px] space-y-4 px-5 sm:px-8">
           {GUIDES.map((g) => (
             <li key={g.slug}>
               <Link

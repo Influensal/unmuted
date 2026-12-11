@@ -79,7 +79,7 @@ export default function YCPage() {
       </PageHero>
 
       <section className="bg-ink pb-20 sm:pb-28">
-        <ol className="mx-auto grid max-w-5xl gap-5 px-5 sm:grid-cols-2 sm:px-8">
+        <ol className="mx-auto max-w-[760px] space-y-5 px-5 sm:px-8">
           {PHASES.map((ph, i) => (
             <li key={ph.when} className="card-surface rounded-3xl p-7 text-left sm:p-8">
               <span className="font-mono text-sm text-signal">{`0${i + 1}`}</span>

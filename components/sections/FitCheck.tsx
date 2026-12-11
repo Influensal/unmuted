@@ -1,9 +1,9 @@
 import Reveal from "../Reveal";
 
 const FOR = [
-  "you're in a YC batch, or raised in the last 12 months",
+  "you're in a YC batch, or just raised after Demo Day",
   "your buyers, hires or investors are on LinkedIn or X",
-  "you want to be known before Demo Day, not after it",
+  "you want to be known before Demo Day and after the raise",
   "you can give one hour a week on camera",
 ];
 
@@ -29,7 +29,7 @@ export default function FitCheck() {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           <Reveal delay={0.1} className="flex">
             <div
-              className="flex w-full flex-col items-center rounded-3xl p-8 sm:p-10"
+              className="flex w-full flex-col items-start rounded-3xl p-8 text-left sm:p-10"
               style={{
                 background:
                   "radial-gradient(120% 130% at 50% -30%, rgba(67,165,108,0.14), transparent 60%), var(--surface-grad)",
@@ -41,11 +41,11 @@ export default function FitCheck() {
                 {FOR.map((f) => (
                   <li
                     key={f}
-                    className="group -mx-1 flex items-center justify-center gap-3 rounded-xl px-3 py-2 text-lg text-paper transition-colors duration-200 hover:bg-white/[0.05]"
+                    className="group -mx-3 flex items-start gap-3 rounded-xl px-3 py-2 text-lg text-paper transition-colors duration-200 hover:bg-white/[0.05]"
                   >
                     <svg
                       viewBox="0 0 16 16"
-                      className="h-4 w-4 shrink-0 text-positive transition-transform duration-200 group-hover:scale-125"
+                      className="mt-[0.4em] h-4 w-4 shrink-0 text-positive transition-transform duration-200 group-hover:scale-125"
                       fill="none"
                       aria-hidden="true"
                     >
@@ -64,17 +64,17 @@ export default function FitCheck() {
             </div>
           </Reveal>
           <Reveal delay={0.16} className="flex">
-            <div className="card-surface flex w-full flex-col items-center rounded-3xl p-8 sm:p-10">
+            <div className="card-surface flex w-full flex-col items-start rounded-3xl p-8 text-left sm:p-10">
               <p className="mono-label text-steel">not yet, if</p>
               <ul className="mt-6 space-y-4">
                 {NOT.map((f) => (
                   <li
                     key={f}
-                    className="group -mx-1 flex items-center justify-center gap-3 rounded-xl px-3 py-2 text-lg text-mist transition-colors duration-200 hover:bg-white/[0.04]"
+                    className="group -mx-3 flex items-start gap-3 rounded-xl px-3 py-2 text-lg text-mist transition-colors duration-200 hover:bg-white/[0.04]"
                   >
                     <svg
                       viewBox="0 0 16 16"
-                      className="h-4 w-4 shrink-0 text-steel transition-transform duration-200 group-hover:scale-125"
+                      className="mt-[0.4em] h-4 w-4 shrink-0 text-steel transition-transform duration-200 group-hover:scale-125"
                       fill="none"
                       aria-hidden="true"
                     >

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import FAQAccordion from "@/components/FAQAccordion";
+import Timeline from "@/components/Timeline";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
@@ -50,22 +51,24 @@ export default function PilotPage() {
       </PageHero>
 
       {/* the two weeks */}
-      <section className="bg-ink py-20 sm:py-28">
-        <div className="mx-auto max-w-[760px] px-5 sm:px-8">
-          <h2 className="font-display text-section text-center text-paper">
+      <section className="ember-top grain relative py-20 sm:py-28">
+        <div className="relative z-[2] mx-auto max-w-[860px] px-5 sm:px-8">
+          <p className="mono-label text-center text-signal">day 1 to 14</p>
+          <h2 className="font-display text-section mt-4 text-center text-paper">
             What happens in the two weeks?
           </h2>
-          <ol className="mt-12 space-y-4">
-            {PILOT.timeline.map((step, i) => (
-              <li key={step.when} className="card-surface flex gap-5 rounded-3xl p-6 sm:p-7">
-                <span className="font-mono text-sm text-signal">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <p className="mono-label text-mist">{step.when}</p>
-                  <p className="mt-2 text-[1.05rem] text-paper">{step.what}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <p className="measure mx-auto mt-5 text-center text-lg text-fog">
+            Two recording hours, and you see real work go out before you commit to anything.
+          </p>
+          <div className="mt-14">
+            <Timeline
+              items={PILOT.timeline.map((step, i) => ({
+                label: step.when,
+                body: step.what,
+                accent: i === 0 || i === PILOT.timeline.length - 1,
+              }))}
+            />
+          </div>
         </div>
       </section>
 

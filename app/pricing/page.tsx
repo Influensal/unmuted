@@ -6,6 +6,7 @@ import Pricing from "@/components/sections/Pricing";
 import Guarantee from "@/components/sections/Guarantee";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import FAQAccordion from "@/components/FAQAccordion";
+import OptionCards from "@/components/OptionCards";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { OPTIONS, COMPARE_READ_ON } from "@/data/compare";
 import { JsonLd, breadcrumbs, faqPage, service } from "@/lib/jsonld";
@@ -68,38 +69,28 @@ export default function PricingPage() {
             ))}
           </ul>
 
-          <h2>How does it compare?</h2>
-          <p>
-            The same job, done three ways. Outside prices are published rates,
-            read on {COMPARE_READ_ON}.
+        </div>
+      </section>
+
+      <section className="ember-top grain relative py-20 sm:py-28">
+        <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
+          <p className="mono-label text-center text-signal">the alternatives</p>
+          <h2 className="font-display text-section mt-4 text-center text-paper">How does it compare?</h2>
+          <p className="measure mx-auto mt-5 text-center text-lg text-fog">
+            {`The same job, done three ways. Outside prices are published rates, read on ${COMPARE_READ_ON}.`}
           </p>
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Option</th>
-                  <th scope="col">Cost</th>
-                  <th scope="col">Your time</th>
-                  <th scope="col">What you get</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((o) => (
-                  <tr key={o.key}>
-                    <td>{o.name}</td>
-                    <td>{o.cost}</td>
-                    <td>{o.founderTime}</td>
-                    <td>{o.output}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mt-14">
+            <OptionCards options={ROWS} />
           </div>
-          <p>
-            More detail: <Link href="/compare/ghostwriter">vs a ghostwriter</Link>,{" "}
-            <Link href="/compare/in-house-hire">vs an in-house hire</Link>,{" "}
-            <Link href="/compare/diy">vs doing it yourself</Link>, and{" "}
-            <Link href="/best-content-agencies-for-yc-founders">the best content agencies for YC founders</Link>.
+          <p className="mt-10 text-center text-fog">
+            More detail:{" "}
+            <Link href="/compare/ghostwriter" className="link-orange text-paper">vs a ghostwriter</Link>
+            {" · "}
+            <Link href="/compare/in-house-hire" className="link-orange text-paper">vs an in-house hire</Link>
+            {" · "}
+            <Link href="/compare/diy" className="link-orange text-paper">vs doing it yourself</Link>
+            {" · "}
+            <Link href="/best-content-agencies-for-yc-founders" className="link-orange text-paper">best agencies for YC founders</Link>
           </p>
         </div>
       </section>
