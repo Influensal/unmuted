@@ -1,4 +1,5 @@
 import { SITE_URL, ONE_LINER } from "@/lib/site";
+import { CORE_PAGES, LEARN_PAGES, COMPARISON_PAGES, type SitePage } from "@/lib/pages";
 import {
   BRAND, PLAN, PILOT, FOUNDER_TIME, MONTHLY_OUTPUT, BONUSES, GUARANTEES,
   NOT_INCLUDED, CAPACITY, KEY_DATE, usd,
@@ -9,12 +10,8 @@ import {
    cheap to keep accurate; nobody should expect much from it.) */
 export const dynamic = "force-static";
 
-const PAGES = [
-  ["Home", "/", "who Unmuted Studio is for, how a week works, the plan and the pilot"],
-  ["Pricing", "/pricing", `${PLAN.name} and the pilot in full, what's left out, and pricing questions`],
-  ["FAQ", "/faq", "every question founders ask, each answered in its first line"],
-  ["Start", "/start", "start the pilot or book a 20-minute call"],
-] as const;
+
+const line = (p: SitePage) => `- [${p.name}](${SITE_URL}${p.path}): ${p.about}`;
 
 export function GET() {
   const lines = [
@@ -41,7 +38,15 @@ export function GET() {
     "",
     "## Pages",
     "",
-    ...PAGES.map(([name, path, what]) => `- [${name}](${SITE_URL}${path}): ${what}`),
+    ...CORE_PAGES.map(line),
+    "",
+    "## Guides",
+    "",
+    ...LEARN_PAGES.map(line),
+    "",
+    "## Comparisons",
+    "",
+    ...COMPARISON_PAGES.map(line),
     "",
   ];
   return new Response(lines.join("\n"), {

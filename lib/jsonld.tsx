@@ -117,3 +117,57 @@ export function breadcrumbs(trail: { name: string; path: string }[]): Json {
     })),
   };
 }
+
+/* an article (guides, the comparison list), dated, written by the company */
+export function article(opts: {
+  path: string;
+  headline: string;
+  description: string;
+  published: string;
+  modified: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${SITE_URL}${opts.path}#article`,
+    headline: opts.headline,
+    description: opts.description,
+    datePublished: opts.published,
+    dateModified: opts.modified,
+    mainEntityOfPage: `${SITE_URL}${opts.path}`,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/* the founder, on /about. Only fields that are actually known are included. */
+export function person(opts: { name: string; jobTitle: string; sameAs?: string[] }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: opts.name,
+    jobTitle: opts.jobTitle,
+    worksFor: { "@id": ORG_ID },
+    ...(opts.sameAs && opts.sameAs.length ? { sameAs: opts.sameAs } : {}),
+  };
+}
+
+/* a testimonial video that is on the page */
+export function videoObject(opts: {
+  name: string;
+  description: string;
+  contentPath: string;
+  thumbnailPath: string;
+  uploadDate: string;
+}): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: opts.name,
+    description: opts.description,
+    contentUrl: `${SITE_URL}${opts.contentPath}`,
+    thumbnailUrl: `${SITE_URL}${opts.thumbnailPath}`,
+    uploadDate: opts.uploadDate,
+    publisher: { "@id": ORG_ID },
+  };
+}

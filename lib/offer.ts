@@ -44,6 +44,26 @@ export const PILOT = {
   /** what happens on day 14 */
   rollover: "On day 14 it rolls into Unmuted 90 unless you say stop. The $1,000 comes off month one.",
   shipsFirst: "Your recording kit ships first.",
+  /** the two weeks, step by step (from the offer doc) */
+  timeline: [
+    { when: "Before day 1", what: "You pay the $1,000 and pick a Monday start. Your recording kit ships, and we set up one shared channel." },
+    { when: "Week 1", what: "A short call to set up your frame on the kit. Scripts arrive by Thursday. You record your first directed hour." },
+    { when: "Weeks 1 and 2", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
+    { when: "Week 2", what: "Your second recording hour, scripted and directed the same way." },
+    { when: "Day 10", what: "A one-page recap: what shipped, the best piece, and next month's plan." },
+    { when: "Day 14", what: "You decide. Stay, and it rolls into Unmuted 90 with the $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back." },
+  ],
+};
+
+/* who runs Unmuted Studio. TODO_FOUNDER_BIO: add the full name, a short bio,
+   where the team works from, and LinkedIn / X profile URLs. Empty fields are
+   simply not shown (and stay out of the structured data). */
+export const ABOUT = {
+  founderName: "Abhinav",
+  founderRole: "Founder",
+  bio: null as string | null,
+  basedIn: null as string | null,
+  profiles: [] as { label: string; href: string }[],
 };
 
 export const FOUNDER_TIME = {
@@ -146,7 +166,10 @@ export const CAPACITY_LINE = `Pilots start ${PILOT.startDay}s. We take ${CAPACIT
 
 /* ——— where the buttons go ——— */
 export const LINKS = {
-  pilot: TODO.pilotCheckoutUrl ?? "/start?path=pilot",
+  /** site-wide main button: the page that explains the pilot */
+  pilot: "/pilot",
+  /** where you actually start: checkout once set, else book the start date */
+  pilotStart: TODO.pilotCheckoutUrl ?? "/start?path=pilot",
   call: "/start?path=call",
 };
 

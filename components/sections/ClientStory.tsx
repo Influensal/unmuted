@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Reveal from "../Reveal";
 import { BRAND } from "@/lib/offer";
+import { JsonLd, videoObject } from "@/lib/jsonld";
 
 /* The proof strip, on the second screen: one real founder on camera, with
    two real founder texts beside him. Nothing here is made up.
@@ -17,6 +18,8 @@ const VIDEO = "/yousef-helal-testimonial.mp4";
 const POSTER = "/yousef-helal-poster.jpg";
 const CAPTIONS = "/yousef-helal-captions.vtt";
 const QUOTE = "";
+/* the day the video was recorded (from the original file) */
+const RECORDED = "2026-12-03";
 
 const NAME = "Yousef Helal";
 const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
@@ -44,6 +47,15 @@ export default function ClientStory() {
 
   return (
     <section id="client-story" className="scroll-mt-24 bg-ink py-20 text-center sm:py-28">
+      <JsonLd
+        data={videoObject({
+          name: `${NAME} on working with ${BRAND.name}`,
+          description: `${NAME}, ${COMPANIES}, talks about working with ${BRAND.name}.`,
+          contentPath: VIDEO,
+          thumbnailPath: poster ?? "/opengraph-image",
+          uploadDate: RECORDED,
+        })}
+      />
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
           <p className="mono-label text-signal">from the batch</p>

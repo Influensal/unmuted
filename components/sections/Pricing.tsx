@@ -29,25 +29,25 @@ function CheckList({ items }: { items: string[] }) {
   );
 }
 
-export default function Pricing({ standalone = false }: { standalone?: boolean }) {
-  // on its own page this is the document's main heading; embedded in the
-  // homepage it's just another section heading below Hero's h1
-  const Heading = standalone ? "h1" : "h2";
-
+/* `bare`: just the two cards, for /pricing, where the page's own H1 asks
+   "How much does Unmuted Studio cost?" and answers it first */
+export default function Pricing({ bare = false }: { bare?: boolean }) {
   return (
     <section
       id="pricing"
-      className={`ember-top grain relative scroll-mt-24 text-center ${standalone ? "pb-24 pt-32 sm:pb-28 sm:pt-44" : "py-24 sm:py-36"}`}
+      className={`grain relative scroll-mt-24 text-center ${bare ? "bg-ink pb-20 sm:pb-28" : "ember-top py-24 sm:py-36"}`}
     >
       <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
+        {!bare && (
+          <>
         <Reveal>
           <p className="mono-label text-signal">pricing</p>
         </Reveal>
         <Reveal delay={0.06}>
-          <Heading className="font-display text-section mx-auto mt-4 max-w-3xl text-balance text-paper">
+          <h2 className="font-display text-section mx-auto mt-4 max-w-3xl text-balance text-paper">
             One plan. No call needed to see the{" "}
             <span className="glow-word">price.</span>
-          </Heading>
+          </h2>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="measure mx-auto mt-6 text-lg text-fog">
@@ -56,8 +56,10 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
             post what we make, you get it back.
           </p>
         </Reveal>
+          </>
+        )}
 
-        <div className="mx-auto mt-14 grid max-w-5xl gap-6 text-left lg:grid-cols-[1.35fr_1fr] lg:items-stretch">
+        <div className={`mx-auto grid max-w-5xl gap-6 text-left lg:grid-cols-[1.35fr_1fr] lg:items-stretch ${bare ? "" : "mt-14"}`}>
           {/* the plan */}
           <Reveal delay={0.08} className="flex">
             <article
@@ -126,7 +128,7 @@ export default function Pricing({ standalone = false }: { standalone?: boolean }
               <p className="mt-3 text-[0.95rem] text-fog">{PILOT.rollover}</p>
               <div className="flex-1" />
               <Link
-                href={LINKS.pilot}
+                href={LINKS.pilotStart}
                 className="btn-signal mt-9 w-full rounded-full px-6 py-3.5 text-center font-semibold"
               >
                 {CTA.pilot}

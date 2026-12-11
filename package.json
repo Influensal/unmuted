@@ -6,10 +6,12 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postbuild": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
+    "@vercel/analytics": "^2.0.1",
     "lenis": "^1.3.25",
     "motion": "^12.42.2",
     "next": "16.2.10",

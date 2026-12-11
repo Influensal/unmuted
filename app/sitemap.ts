@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { ALL_PAGES } from "@/lib/pages";
 
-/* public pages only. The /for/<slug> plan pages are private and noindex,
-   so they are deliberately left out. */
+/* public pages only, from lib/pages.ts, each with the real date its content
+   last changed. The /for/<slug> plan pages are private and noindex, so they
+   are deliberately left out. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [
-    { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/faq`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE_URL}/start`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
-  ];
+  return ALL_PAGES.map((p) => ({
+    url: `${SITE_URL}${p.path === "/" ? "/" : p.path}`,
+    lastModified: new Date(`${p.updated}T00:00:00Z`),
+    priority: p.priority,
+  }));
 }

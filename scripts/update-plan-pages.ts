@@ -24,7 +24,8 @@ const DIR = join(import.meta.dirname, "..", "public", "for");
 const CHECK = process.argv.includes("--check");
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const pilot = esc(LINKS.pilot);
+// plan pages go straight to the start (their tracker counts /start clicks)
+const pilot = esc(LINKS.pilotStart);
 const price = usd(PLAN.monthlyPrice);
 const pilotPrice = usd(PILOT.price);
 

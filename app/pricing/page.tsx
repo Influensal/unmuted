@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import { pageOpenGraph } from "@/lib/site";
 import Link from "next/link";
+import { pageOpenGraph } from "@/lib/site";
+import PageHero from "@/components/PageHero";
 import Pricing from "@/components/sections/Pricing";
 import Guarantee from "@/components/sections/Guarantee";
-import ValueFraming from "@/components/sections/ValueFraming";
 import ClosingCTA from "@/components/sections/ClosingCTA";
-import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
 import { FAQ_CATEGORIES } from "@/data/faqData";
-import { JsonLd, breadcrumbs, service } from "@/lib/jsonld";
-import { PLAN, PILOT, NOT_INCLUDED, usd } from "@/lib/offer";
+import { OPTIONS, COMPARE_READ_ON } from "@/data/compare";
+import { JsonLd, breadcrumbs, faqPage, service } from "@/lib/jsonld";
+import { BRAND, PLAN, PILOT, NOT_INCLUDED, PRICE_LINE, PILOT_LINE, usd } from "@/lib/offer";
 
-const TITLE = `Pricing: ${PLAN.name}, ${usd(PLAN.monthlyPrice)} a month`;
-const DESC = `${PLAN.name} is ${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then month to month. Start with a ${PILOT.weeks}-week pilot for ${usd(PILOT.price)}, refunded if you wouldn't post the work. No setup fee.`;
+const TITLE = `How much does ${BRAND.name} cost? ${usd(PLAN.monthlyPrice)} a month`;
+const DESC = `${BRAND.name} costs ${PRICE_LINE}, with ${PLAN.noticeDays} days' notice and no setup fee. Start with a ${PILOT_LINE}, refunded if you wouldn't post the work.`;
+
+const PRICING_QA = FAQ_CATEGORIES.filter((c) => c.id === "pilot" || c.id === "money").flatMap(
+  (c) => c.items,
+);
+
+const ROWS = [OPTIONS.unmuted, OPTIONS.ghostwriter, OPTIONS["in-house-hire"]];
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -21,61 +27,96 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph("/pricing", TITLE, DESC),
 };
 
-const PRICING_QA = FAQ_CATEGORIES.filter((c) => c.id === "pilot" || c.id === "money").flatMap(
-  (c) => c.items,
-);
-
 export default function PricingPage() {
   return (
     <main id="main-content" tabIndex={-1}>
-      <JsonLd data={[service, breadcrumbs([{ name: "Pricing", path: "/pricing" }])]} />
-      <Pricing standalone />
+      <JsonLd
+        data={[
+          service,
+          faqPage(PRICING_QA, "/pricing"),
+          breadcrumbs([{ name: "Pricing", path: "/pricing" }]),
+        ]}
+      />
+      <PageHero
+        eyebrow="pricing"
+        title={<>How much does {BRAND.name} cost?</>}
+        lede={`${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice. No setup fee. Start with a ${PILOT_LINE}.`}
+      />
 
-      {/* what's left out, said plainly: it's part of the price */}
-      <section className="bg-ink pb-24 text-center sm:pb-36">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-          <Reveal>
-            <p className="mono-label text-signal">left out on purpose</p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <ul className="mx-auto mt-7 flex max-w-3xl flex-wrap items-center justify-center gap-x-8 gap-y-3 text-fog">
-              {NOT_INCLUDED.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="measure mx-auto mt-6 text-[0.95rem] text-mist">
-              Each one costs a lot to deliver or can&rsquo;t be promised honestly.
-            </p>
-          </Reveal>
+      <Pricing bare />
+
+      <section className="bg-ink pb-20 sm:pb-28">
+        <div className="prose-u px-5 sm:px-0">
+          <h2>Is there a cheaper way to try it?</h2>
+          <p className="answer">
+            {`Yes. The ${PILOT_LINE}. ${PILOT.refund}`}
+          </p>
+          <p>
+            {PILOT.rollover} Read exactly <Link href="/pilot">how the pilot works</Link>.
+          </p>
+
+          <h2>What if we have two founders?</h2>
+          <p className="answer">
+            {`Add a second founder for ${usd(PLAN.secondFounderMonthly)} a month on the same account.`}
+          </p>
+
+          <h2>What&rsquo;s not included?</h2>
+          <p>Left out on purpose, because each costs a lot to deliver or can&rsquo;t be promised honestly:</p>
+          <ul>
+            {NOT_INCLUDED.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+
+          <h2>How does it compare?</h2>
+          <p>
+            The same job, done three ways. Outside prices are published rates,
+            read on {COMPARE_READ_ON}.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Option</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Your time</th>
+                  <th scope="col">What you get</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ROWS.map((o) => (
+                  <tr key={o.key}>
+                    <td>{o.name}</td>
+                    <td>{o.cost}</td>
+                    <td>{o.founderTime}</td>
+                    <td>{o.output}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            More detail: <Link href="/compare/ghostwriter">vs a ghostwriter</Link>,{" "}
+            <Link href="/compare/in-house-hire">vs an in-house hire</Link>,{" "}
+            <Link href="/compare/diy">vs doing it yourself</Link>, and{" "}
+            <Link href="/best-content-agencies-for-yc-founders">the best content agencies for YC founders</Link>.
+          </p>
         </div>
       </section>
 
       <Guarantee />
-      <ValueFraming />
 
-      <section className="bg-ink pb-24 pt-24 text-center sm:pb-36 sm:pt-36">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-          <Reveal>
-            <p className="mono-label text-signal">before you start</p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h2 className="font-display text-section mx-auto mt-4 max-w-2xl text-paper">
-              Pricing questions, answered.
-            </h2>
-          </Reveal>
-          <div className="mx-auto mt-14 max-w-[760px] text-left">
+      <section className="bg-ink pb-20 pt-20 sm:pb-28 sm:pt-28">
+        <div className="mx-auto max-w-[760px] px-5 sm:px-8">
+          <h2 className="font-display text-section text-center text-paper">Pricing questions</h2>
+          <div className="mt-12">
             <FAQAccordion items={PRICING_QA} />
           </div>
-          <Reveal delay={0.1}>
-            <Link
-              href="/faq"
-              className="link-orange mt-10 inline-block text-fog transition-colors hover:text-paper"
-            >
+          <p className="mt-10 text-center">
+            <Link href="/faq" className="link-orange text-fog transition-colors hover:text-paper">
               See every question we get asked →
             </Link>
-          </Reveal>
+          </p>
         </div>
       </section>
 

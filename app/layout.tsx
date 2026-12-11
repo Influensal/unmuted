@@ -7,6 +7,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import MobileCTABar from "@/components/MobileCTABar";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import { JsonLd, organization, website } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { BRAND, PRICE_LINE, PILOT_LINE } from "@/lib/offer";
@@ -90,6 +91,7 @@ export default function RootLayout({
         <PageTransition>{children}</PageTransition>
         <Footer />
         <MobileCTABar />
+        <SiteAnalytics />
         <Cursor />
       </body>
     </html>

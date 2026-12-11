@@ -4,9 +4,13 @@ import { SOCIALS } from "@/data/socials";
 import { BRAND, CTA, LINKS } from "@/lib/offer";
 
 const EXPLORE = [
-  { label: "the work", href: "/#work" },
-  { label: "your week", href: "/#how" },
+  { label: "the pilot", href: "/pilot" },
   { label: "pricing", href: "/pricing" },
+  { label: "how it works", href: "/how-it-works" },
+  { label: "for yc founders", href: "/yc" },
+  { label: "the work", href: "/work" },
+  { label: "guides", href: "/guides" },
+  { label: "about", href: "/about" },
   { label: "faq", href: "/faq" },
 ];
 
@@ -48,7 +52,7 @@ export default function Footer() {
           {/* explore */}
           <div>
             <p className="mono-label text-steel">explore</p>
-            <nav className="mt-5 flex flex-col items-start gap-3" aria-label="Footer">
+            <nav className="mt-5 grid grid-cols-2 items-start gap-x-8 gap-y-3" aria-label="Footer">
               {EXPLORE.map((l) => (
                 <Link
                   key={l.href}
