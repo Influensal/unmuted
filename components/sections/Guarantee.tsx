@@ -65,7 +65,7 @@ const CARDS = [
 
 export default function Guarantee() {
   return (
-    <section className="bg-ink pb-24 pt-6 sm:pb-36">
+    <section className="bg-ink py-24 sm:py-32">
       <div className="mx-auto max-w-[760px] px-5 sm:px-8">
         <Reveal>
           <div
