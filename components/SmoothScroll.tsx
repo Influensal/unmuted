@@ -21,6 +21,13 @@ export default function SmoothScroll() {
     });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
+    /* Lenis watches <html> for size changes, but <html> is fixed at the
+       viewport height here and only <body> grows. Without this, after a
+       client-side navigation (or late images, accordions, reveals) Lenis
+       keeps the old page's scroll limit and stops short of the footer. */
+    const ro = new ResizeObserver(() => lenis.resize());
+    ro.observe(document.body);
+
     let raf = requestAnimationFrame(function loop(time) {
       lenis.raf(time);
       raf = requestAnimationFrame(loop);
@@ -28,6 +35,7 @@ export default function SmoothScroll() {
 
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       lenis.destroy();
     };
   }, []);
@@ -36,6 +44,7 @@ export default function SmoothScroll() {
   // regardless of where Next's own scroll restoration lands.
   useEffect(() => {
     const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+    lenis?.resize();
     lenis?.scrollTo(0, { immediate: true });
   }, [pathname]);
 
