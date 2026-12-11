@@ -1,7 +1,7 @@
 import { renderOgCard } from "@/lib/og-card";
 
 export const alt =
-  "Unmuted. You raised. Now get known. Content for B2B founders who just raised.";
+  "Unmuted Studio. Be known by Demo Day. A content team for YC founders.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

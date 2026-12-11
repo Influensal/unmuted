@@ -1,4 +1,5 @@
 import Reveal from "../Reveal";
+import { KEY_DATE } from "@/lib/offer";
 
 /* seeded so heights are stable across renders. The bars start tall and
    decay to almost nothing: the attention a raise brings, fading out. */
@@ -40,16 +41,16 @@ function FadingWaveform() {
 
 const WINDOW_CARDS = [
   {
-    title: "Pipeline.",
+    title: "Buyers.",
     body: "Buyers who've watched you for a month show up to the first call half-sold.",
   },
   {
-    title: "Hiring.",
-    body: "Your first 10 hires choose between founders. They pick the one they already know.",
+    title: "Hires.",
+    body: "Your first hires choose between founders. They pick the one they already know.",
   },
   {
     title: "Next round.",
-    body: "Your Series A starts before you send the deck. Investors who follow you are already warm.",
+    body: "Your next round starts before you send the deck. Investors who follow you are already warm.",
   },
 ];
 
@@ -69,8 +70,7 @@ export default function Problem() {
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mx-auto mt-6 max-w-4xl text-balance">
-            Your raise bought you a few weeks of attention. Most founders let it
-            fade.
+            Your batch and your raise buy you a few weeks of attention.
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
@@ -78,10 +78,9 @@ export default function Problem() {
         </Reveal>
         <Reveal delay={0.14}>
           <p className="mx-auto mt-10 max-w-2xl text-lg font-medium leading-relaxed opacity-80 sm:text-xl">
-            The announcement and Demo Day put your name in front of buyers,
-            candidates and investors for a moment. Then you go back to building
-            and the feed moves on. The founders who keep showing up get the
-            warmer sales calls, the better hires and an easier next round.
+            Demo Day and your announcement put your name in front of buyers,
+            hires and investors. Then the feed moves on. The founders who keep
+            showing up get the warmer calls.
           </p>
         </Reveal>
 
@@ -106,6 +105,12 @@ export default function Problem() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal delay={0.2}>
+          <p className="mono-label mt-16 opacity-80">
+            {`${KEY_DATE.label} is ${KEY_DATE.display}`}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -193,12 +193,11 @@ export default function HowItWorks() {
     <section id="how" className="ember-top grain relative scroll-mt-24 py-24 text-center sm:py-36">
       <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
-          <p className="mono-label text-signal">the weekly loop</p>
+          <p className="mono-label text-signal">your week</p>
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mx-auto mt-4 max-w-3xl text-paper">
-            One hour in.
-            <br />A week of <span className="glow-word">content</span> out.
+            How does my <span className="glow-word">week</span> work?
           </h2>
         </Reveal>
         <Reveal delay={0.1}>

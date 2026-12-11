@@ -1,9 +1,9 @@
 import Reveal from "../Reveal";
 
 const FOR = [
-  "you raised pre-seed, seed or Series A in the last 12 months",
-  "you sell to businesses, and your buyers are on LinkedIn or X",
-  "you're hiring and want candidates who already know you",
+  "you're in a YC batch, or raised in the last 12 months",
+  "your buyers, hires or investors are on LinkedIn or X",
+  "you want to be known before Demo Day, not after it",
   "you can give one hour a week on camera",
 ];
 
@@ -11,7 +11,7 @@ const NOT = [
   "you haven't launched and have nothing to show",
   "you won't go on camera",
   "you want an AI avatar or made-up stories",
-  "you care more about follower counts than pipeline",
+  "you want follower counts more than buyers and hires",
 ];
 
 export default function FitCheck() {
@@ -23,7 +23,7 @@ export default function FitCheck() {
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mt-4 text-paper">
-            Built for founders who just raised.
+            Is this for you?
           </h2>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-2">

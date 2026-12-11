@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { LogoLockup } from "./Logo";
 import { SOCIALS } from "@/data/socials";
-import { CTA, LINKS } from "@/lib/offer";
+import { BRAND, CTA, LINKS } from "@/lib/offer";
 
 const EXPLORE = [
   { label: "the work", href: "/#work" },
-  { label: "how it works", href: "/#how" },
+  { label: "your week", href: "/#how" },
   { label: "pricing", href: "/pricing" },
   { label: "faq", href: "/faq" },
 ];
@@ -20,8 +20,8 @@ export default function Footer() {
           <div>
             <LogoLockup />
             <p className="measure mt-5 text-fog">
-              The content team for B2B founders who just raised. One hour a
-              week, in your own voice.
+              {BRAND.name} is a done-for-you content team for YC founders. One
+              recorded hour a week, in your voice.
             </p>
             {SOCIALS.length > 0 && (
               <div className="mt-6 flex items-center gap-3">

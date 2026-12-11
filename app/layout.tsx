@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
-const SITE_TITLE = "Unmuted · Founder-led content team for B2B founders who just raised";
+const SITE_TITLE = `${BRAND.name}: content team for YC founders, before and after Demo Day`;
 const SITE_DESCRIPTION = `One recorded hour a week. ${BRAND.name} writes, edits, posts and replies on LinkedIn and X, in your voice. ${PRICE_LINE}, starting with a ${PILOT_LINE}.`;
 
 /* the og:image / twitter:image come from app/opengraph-image.tsx and
@@ -43,17 +43,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s · Unmuted",
+    template: `%s | ${BRAND.name}`,
   },
   description: SITE_DESCRIPTION,
-  applicationName: "Unmuted",
+  applicationName: BRAND.name,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: "/",
-    siteName: "Unmuted Studio",
+    siteName: BRAND.name,
     type: "website",
   },
   twitter: {

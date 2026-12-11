@@ -4,7 +4,7 @@
 import { BRAND, PLAN, PRICE_LINE, PILOT_LINE } from "./offer";
 
 export const SITE_URL = "https://www.unmutedstudio.com";
-export const SITE_NAME = "Unmuted";
+export const SITE_NAME = BRAND.name;
 export const CONTACT_EMAIL = BRAND.email;
 
 /* plain sentences answer engines can quote as-is, built from the offer
@@ -19,11 +19,11 @@ export function pageOpenGraph(path: string, title: string, description: string) 
     title,
     description,
     url: path,
-    siteName: "Unmuted Studio",
+    siteName: BRAND.name,
     type: "website" as const,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: OG_ALT }],
   };
 }
 
 /* same text as `alt` in app/opengraph-image.tsx */
-const OG_ALT = "Unmuted. You raised. Now get known. Content for B2B founders who just raised.";
+const OG_ALT = "Unmuted Studio. Be known by Demo Day. A content team for YC founders.";

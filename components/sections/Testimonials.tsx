@@ -1,23 +1,14 @@
 import Reveal from "../Reveal";
 import VideoTestimonials from "../VideoTestimonials";
 
-/* the six most readable real messages, shown as-is with no added captions
-   (the names already visible inside the screenshots stay; nothing is added).
-   Alt text transcribes each message for screen readers. The other four
-   screenshots stay in /public but are too small to read at this size.
-   Ordered in pairs of similar shape so each row of the grid sits level. */
+/* four real messages, shown as-is with no added captions. Alt text
+   transcribes each for screen readers. Two more (Nour's and the "easiest
+   agency" text) sit beside the Yousef video near the top (ClientStory.tsx),
+   so they aren't repeated here. */
 const SCREENSHOT_TESTIMONIALS = [
   {
     src: "/Testimonial 8.png",
     alt: "Message screenshot from Nate Curtiss: bangers, can u add to notion. Super premium, great lighting, very very clean.",
-  },
-  {
-    src: "/Testimonial 2.png",
-    alt: "Message screenshot from Nour (Vendo S26): Final video looks great, thanks Abhinav!",
-  },
-  {
-    src: "/Testimonial 9.png",
-    alt: "Text message screenshot: Thank you Abhinav that looks SO GOOD! Unmuted is probably the easiest agency I've worked with so far!",
   },
   {
     src: "/Testimonial 5.png",

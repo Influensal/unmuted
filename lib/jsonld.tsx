@@ -1,9 +1,9 @@
 import type { QAItem } from "@/components/FAQAccordion";
 import { CONTACT_EMAIL, ONE_LINER, SITE_NAME, SITE_URL } from "@/lib/site";
-import { PLAN, PILOT, MONTHLY_OUTPUT, PRICE_LINE } from "@/lib/offer";
+import { BRAND, PLAN, PILOT, MONTHLY_OUTPUT, PRICE_LINE } from "@/lib/offer";
 
 /* Structured data (schema.org JSON-LD). Google, Bing and AI answer engines
-   read these to understand who Unmuted is, what it sells and for how much.
+   read these to understand who Unmuted Studio is, what it sells and for how much.
    Every fact here must match what the visible page says. */
 
 type Json = Record<string, unknown>;
@@ -25,7 +25,7 @@ export const organization: Json = {
   "@type": "Organization",
   "@id": ORG_ID,
   name: SITE_NAME,
-  alternateName: "Unmuted Studio",
+  alternateName: [BRAND.formerName, BRAND.short],
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/logo.png`,
   email: CONTACT_EMAIL,

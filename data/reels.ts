@@ -11,6 +11,8 @@ export type Reel = {
   instagramId: string;
   url: string;
   label: string;
+  /** what the reel was for, shown under the tile */
+  purpose: string;
 };
 
 /* the "pov: you just got into YC" reel leads: it speaks directly to this
@@ -22,6 +24,7 @@ export const REELS: Reel[] = [
     instagramId: "Da6VKk5hXMQ",
     url: "https://www.instagram.com/reel/Da6VKk5hXMQ/",
     label: "“pov: you just got into YC” reel",
+    purpose: "Getting into YC",
   },
   {
     id: "meadow-update",
@@ -29,6 +32,7 @@ export const REELS: Reel[] = [
     instagramId: "Da3O-cqhQZl",
     url: "https://www.instagram.com/reel/Da3O-cqhQZl/",
     label: "Meadow July product update reel",
+    purpose: "Meadow product update",
   },
   {
     id: "vintage-desk",
@@ -36,6 +40,7 @@ export const REELS: Reel[] = [
     instagramId: "DaxkQqlzKPm",
     url: "https://www.instagram.com/reel/DaxkQqlzKPm/",
     label: "Founder desk-setup reel",
+    purpose: "Founder desk setup",
   },
   {
     id: "editing-timeline",
@@ -43,5 +48,6 @@ export const REELS: Reel[] = [
     instagramId: "DUvgu4AEzJ5",
     url: "https://www.instagram.com/reel/DUvgu4AEzJ5/",
     label: "Behind-the-scenes editing reel",
+    purpose: "How the edit gets made",
   },
 ];

@@ -57,6 +57,7 @@ export default function ReelGrid({ reels }: { reels: Reel[] }) {
                 </svg>
               </span>
             </button>
+            <p className="mono-label mt-4 text-mist">{reel.purpose}</p>
           </Reveal>
         ))}
       </div>

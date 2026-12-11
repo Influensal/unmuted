@@ -1,26 +1,38 @@
 import fs from "node:fs";
 import path from "node:path";
 import Reveal from "../Reveal";
+import { BRAND } from "@/lib/offer";
 
-/* One real founder on camera, in place of the old made-up case study.
+/* The proof strip, on the second screen: one real founder on camera, with
+   two real founder texts beside him. Nothing here is made up.
 
-   The section stays out of the page until the real video exists, so the site
-   never ships a placeholder or an invented result. To switch it on, drop
-   these into /public:
-
+   Files in /public:
      yousef-helal-testimonial.mp4   (required: the testimonial, self-hosted)
      yousef-helal-poster.jpg        (optional: a frame of his face)
      yousef-helal-captions.vtt      (optional: captions; most people start muted)
 
-   then set QUOTE below to his strongest line from the transcript, under 20
-   words, word for word. No result numbers, no disclaimer labels. */
+   QUOTE: his strongest line from the video, word for word, under 20 words.
+   Leave empty until confirmed. No result numbers, no disclaimer labels. */
 const VIDEO = "/yousef-helal-testimonial.mp4";
 const POSTER = "/yousef-helal-poster.jpg";
 const CAPTIONS = "/yousef-helal-captions.vtt";
 const QUOTE = "";
 
 const NAME = "Yousef Helal";
-const COMPANIES = "founder of Gradon (YC F26) and Vendo (YC S26)";
+const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
+
+/* two real messages, shown as-is (they no longer appear in the wall lower
+   down, so nothing is shown twice) */
+const PROOF_TEXTS = [
+  {
+    src: "/Testimonial 2.png",
+    alt: "Message screenshot from Nour (Vendo S26): Final video looks great, thanks Abhinav!",
+  },
+  {
+    src: "/Testimonial 9.png",
+    alt: "Text message screenshot: Thank you Abhinav that looks SO GOOD! Unmuted is probably the easiest agency I've worked with so far!",
+  },
+];
 
 const exists = (file: string) =>
   fs.existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")));
@@ -31,57 +43,67 @@ export default function ClientStory() {
   const captions = exists(CAPTIONS);
 
   return (
-    <section id="client-story" className="scroll-mt-24 bg-ink py-24 text-center sm:py-36">
+    <section id="client-story" className="scroll-mt-24 bg-ink py-20 text-center sm:py-28">
       <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
         <Reveal>
-          <p className="mono-label text-signal">client story</p>
+          <p className="mono-label text-signal">from the batch</p>
         </Reveal>
         <Reveal delay={0.06}>
           <h2 className="font-display text-section mx-auto mt-5 max-w-3xl text-balance text-paper">
-            A two-time YC founder on working with Unmuted Studio.
+            A two-time YC founder on working with {BRAND.name}.
           </h2>
         </Reveal>
 
         {/* the testimonial is a portrait (9:16) phone video, so it sits in a
-            fixed-width column beside the quote instead of filling a 16:9 frame */}
-        <div className="mx-auto mt-16 grid max-w-4xl items-center gap-12 text-left lg:grid-cols-[340px_1fr] lg:gap-20">
+            fixed-width column, with the two founder texts beside it */}
+        <div className="mx-auto mt-14 grid max-w-4xl items-center gap-12 text-left lg:grid-cols-[320px_1fr] lg:gap-16">
           <Reveal delay={0.1}>
-            {/* self-hosted, click to play with sound: no autoplay */}
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={poster}
-              className="mx-auto aspect-[478/850] w-full max-w-[340px] rounded-[28px] bg-black object-cover"
-              style={{ boxShadow: "var(--card-shadow)" }}
-              aria-label={`${NAME}, ${COMPANIES}, on working with Unmuted Studio`}
-            >
-              <source src={VIDEO} type="video/mp4" />
-              {captions && (
-                <track kind="captions" src={CAPTIONS} srcLang="en" label="English" default />
-              )}
-            </video>
-            <p className="mx-auto mt-5 max-w-[340px] text-center text-[0.95rem] text-fog lg:text-left">
-              <span className="font-semibold text-paper">{NAME}</span>, {COMPANIES}
-            </p>
+            <figure>
+              {/* self-hosted, click to play with sound: no autoplay, and no
+                  video bytes until a visitor presses play (the poster shows) */}
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={poster}
+                className="mx-auto aspect-[478/850] w-full max-w-[320px] rounded-[28px] bg-black object-cover"
+                style={{ boxShadow: "var(--card-shadow)" }}
+                aria-label={`${NAME}, ${COMPANIES}, on working with ${BRAND.name}`}
+              >
+                <source src={VIDEO} type="video/mp4" />
+                {captions && (
+                  <track kind="captions" src={CAPTIONS} srcLang="en" label="English" default />
+                )}
+              </video>
+              <figcaption className="mx-auto mt-5 max-w-[320px] text-center text-[0.95rem] text-fog">
+                <span className="font-semibold text-paper">{NAME}</span>, {COMPANIES}
+              </figcaption>
+            </figure>
           </Reveal>
 
-          <Reveal delay={0.16} className={QUOTE ? "" : "hidden lg:block"}>
-            <figure>
-              {QUOTE && (
+          <div className="flex flex-col gap-8">
+            {QUOTE && (
+              <Reveal delay={0.14}>
                 <blockquote
                   className="font-display text-paper"
                   style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.2rem)" }}
                 >
                   &ldquo;{QUOTE}&rdquo;
                 </blockquote>
-              )}
-              <figcaption className={QUOTE ? "mt-8" : ""}>
-                <p className="font-display text-2xl text-paper">{NAME}</p>
-                <p className="mt-2 text-lg text-fog">{COMPANIES}</p>
-              </figcaption>
-            </figure>
-          </Reveal>
+              </Reveal>
+            )}
+            {PROOF_TEXTS.map((shot, i) => (
+              <Reveal key={shot.src} delay={0.16 + i * 0.06}>
+                <div
+                  className="mx-auto max-w-[460px] overflow-hidden rounded-2xl lg:mx-0"
+                  style={{ boxShadow: "var(--card-shadow)" }}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot assets, arbitrary source sizes */}
+                  <img src={shot.src} alt={shot.alt} className="block w-full" loading="lazy" />
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

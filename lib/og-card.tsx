@@ -65,14 +65,13 @@ export async function renderOgCard(size: { width: number; height: number }) {
               color: "#f4f4f2",
             }}
           >
-            <div style={{ display: "flex" }}>You raised.</div>
-            <div style={{ display: "flex", gap: 24 }}>
-              <span>Now</span>
-              <span style={{ color: "#e85d11" }}>get known.</span>
+            <div style={{ display: "flex" }}>Be known by</div>
+            <div style={{ display: "flex" }}>
+              <span style={{ color: "#e85d11" }}>Demo Day.</span>
             </div>
           </div>
           <div style={{ display: "flex", fontSize: 28, color: "#b9bcc1" }}>
-            Content for B2B founders who just raised
+            Unmuted Studio · a content team for YC founders
           </div>
         </div>
         <div
