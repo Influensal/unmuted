@@ -1,25 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
+/* The sun/moon swap is pure CSS (.up-sun / .up-moon follow data-theme), so
+   the only state is the label, read lazily from what the pre-paint script
+   already put on <html>. */
 export default function ThemeToggle({ className = "" }: { className?: string }) {
-  const [light, setLight] = useState(false);
-
-  useEffect(() => {
-    // reads state a pre-hydration inline script already applied to <html>;
-    // must run post-mount to avoid a server/client hydration mismatch
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLight(document.documentElement.getAttribute("data-theme") === "light");
-  }, []);
+  const [light, setLight] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.getAttribute("data-theme") === "light",
+  );
 
   const toggle = () => {
     const next = !light;
     setLight(next);
-    if (next) {
-      document.documentElement.setAttribute("data-theme", "light");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
+    const root = document.documentElement;
+    if (next) root.setAttribute("data-theme", "light");
+    else root.removeAttribute("data-theme");
     try {
       localStorage.setItem("unmuted-theme", next ? "light" : "dark");
     } catch {}
@@ -27,35 +25,20 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
 
   return (
     <button
+      type="button"
       onClick={toggle}
       aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
-      className={`btn-ghost relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full text-paper ${className}`}
+      suppressHydrationWarning
+      className={`up-toggle flex h-10 w-10 items-center justify-center rounded-full ${className}`}
     >
-      {/* both icons stay mounted and cross-fade/rotate via CSS — no
-          AnimatePresence, per this codebase's rule that exit animations
-          are unreliable under this React canary (see Ident.tsx, Nav.tsx) */}
-      <svg
-        viewBox="0 0 20 20"
-        className={`absolute h-[18px] w-[18px] transition-[opacity,transform] duration-300 ease-out ${
-          light ? "rotate-0 opacity-100" : "-rotate-90 opacity-0"
-        }`}
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M17.3 12.6a7.4 7.4 0 0 1-9.9-9.9A7.8 7.8 0 1 0 17.3 12.6Z" />
-      </svg>
-      <svg
-        viewBox="0 0 20 20"
-        className={`absolute h-[18px] w-[18px] transition-[opacity,transform] duration-300 ease-out ${
-          light ? "rotate-90 opacity-0" : "rotate-0 opacity-100"
-        }`}
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <circle cx="10" cy="10" r="4" />
+      <svg viewBox="0 0 20 20" className="up-sun h-[17px] w-[17px]" fill="currentColor" aria-hidden="true">
+        <circle cx="10" cy="10" r="3.6" />
         <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M3.9 3.9l1.4 1.4M14.7 14.7l1.4 1.4M16.1 3.9l-1.4 1.4M5.3 14.7l-1.4 1.4" />
+          <path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" />
         </g>
+      </svg>
+      <svg viewBox="0 0 20 20" className="up-moon h-[17px] w-[17px]" fill="currentColor" aria-hidden="true">
+        <path d="M17.3 12.6a7.4 7.4 0 0 1-9.9-9.9A7.8 7.8 0 1 0 17.3 12.6Z" />
       </svg>
     </button>
   );

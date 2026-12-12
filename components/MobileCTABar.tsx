@@ -41,8 +41,8 @@ export default function MobileCTABar() {
     >
       <Link
         href={LINKS.pilot}
-        className="btn-signal block w-full rounded-full py-3.5 text-center text-[0.95rem] font-semibold backdrop-blur-xl"
-        style={{ boxShadow: "0 16px 40px rgba(0,0,0,0.5), 0 0 30px rgba(232,93,17,0.35)" }}
+        className="up-btn up-btn-light w-full justify-center py-3.5 text-[0.95rem]"
+        style={{ boxShadow: "0 16px 40px -8px rgba(0,0,0,0.45)" }}
       >
         {CTA.pilot}
       </Link>

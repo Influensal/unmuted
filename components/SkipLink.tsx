@@ -15,7 +15,7 @@ export default function SkipLink() {
         el.focus();
         el.scrollIntoView();
       }}
-      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[#0B0C0D]"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[color:var(--btn-bg)] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-[color:var(--btn-fg)]"
     >
       Skip to main content
     </a>

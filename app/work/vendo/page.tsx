@@ -42,7 +42,7 @@ export default function VendoPage() {
         eyebrow="case study"
         title={
           <>
-            Vendo, <span className="text-signal">YC S26.</span>
+            Vendo, <span className="up-serif up-metal">YC S26.</span>
           </>
         }
         lede="Two founders in the same YC batch, one shared voice for the company. Here is what they say about working with us."

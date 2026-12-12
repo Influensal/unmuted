@@ -1,71 +1,37 @@
-import Reveal from "../Reveal";
 import VideoTestimonials from "../VideoTestimonials";
+import { SHOTS } from "@/data/proof";
+import { Eyebrow, H2, Shot, em } from "../premium";
 
-/* four real messages, shown as-is with no added captions. Alt text
-   transcribes each for screen readers. Two more (Nour's and the "easiest
-   agency" text) sit beside the Yousef video near the top (ClientStory.tsx),
-   so they aren't repeated here. */
-const SCREENSHOT_TESTIMONIALS = [
-  {
-    src: "/Testimonial 8.png",
-    alt: "Message screenshot from Nate Curtiss: bangers, can u add to notion. Super premium, great lighting, very very clean.",
-  },
-  {
-    src: "/Testimonial 5.png",
-    alt: "Text message screenshot: That looks fire dude, proud to put up this sort of stuff on my page.",
-  },
-  {
-    // the original is a 1000px-wide screenshot with a small bubble; this is the
-    // same message cropped tight so its text is as large as the others
-    src: "/testimonial-chat-newsletter-lead.png",
-    alt: "Text message screenshot: literally just closed a deal from a newsletter lead, legend.",
-  },
-  {
-    src: "/Testimonial 3.png",
-    alt: "Text message screenshot: Abh, you're cooking with these, great going man!",
-  },
-];
-
-export default function Testimonials() {
+/* real messages, shown as-is. Two more (Nour's and the "easiest agency"
+   text) sit beside the Yousef video near the top, so they aren't repeated.
+   `videos` adds the clip testimonials, for /work. */
+export default function Testimonials({ videos = false }: { videos?: boolean }) {
   return (
-    <section className="bg-ink pb-24 text-center sm:pb-36">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <Reveal>
-          <p className="mono-label text-signal">in their words</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 className="font-display text-section mx-auto mt-6 max-w-3xl text-balance text-paper">
-            What founders text us after the first batch.
-          </h2>
-        </Reveal>
-
-        {/* real founder video testimonials */}
-        <div className="mt-20">
-          <VideoTestimonials />
+    <section className="px-5 pb-24 sm:pb-36">
+      <div className="mx-auto max-w-[1200px]">
+        <div data-reveal className="max-w-[760px]">
+          <Eyebrow n="06">In their words</Eyebrow>
+          <H2 className="mt-5">What founders text us {em("after the first batch.")}</H2>
         </div>
-        <Reveal delay={0.1}>
-          <p className="mt-8 text-sm text-mist">
-            These founders mention Weffex Studios. That was Unmuted
-            Studio&rsquo;s name before the rebrand.
-          </p>
-        </Reveal>
 
-        {/* real reaction screenshots: two columns so each one is big enough to
-            read, level rows so it reads as a grid, not a collage */}
-        <Reveal delay={0.14}>
-          <div className="mx-auto mt-24 grid max-w-[1000px] grid-cols-1 items-center gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-12">
-            {SCREENSHOT_TESTIMONIALS.map((shot) => (
-              <div
-                key={shot.src}
-                className="overflow-hidden rounded-2xl"
-                style={{ boxShadow: "var(--card-shadow)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot assets, arbitrary source sizes */}
-                <img src={shot.src} alt={shot.alt} className="block w-full" loading="lazy" />
-              </div>
-            ))}
+        {videos && (
+          <div className="mt-16">
+            <VideoTestimonials />
+            <p className="mt-6 text-[0.88rem]" style={{ color: "var(--mute)" }}>
+              These founders mention Weffex Studios. That was Unmuted Studio&rsquo;s name before the rebrand.
+            </p>
           </div>
-        </Reveal>
+        )}
+
+        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:gap-6">
+          {SHOTS.slice(2).map((s, i) => (
+            <div key={s.src} data-reveal style={{ ["--d" as string]: `${(i % 2) * 120}ms` }} className="flex">
+              <div className="flex w-full flex-col">
+                <Shot s={s} lazy minH="min-h-[260px]" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

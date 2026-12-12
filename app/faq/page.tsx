@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/site";
-import Reveal from "@/components/Reveal";
 import FAQAccordion from "@/components/FAQAccordion";
+import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
@@ -26,30 +26,16 @@ export default function FAQPage() {
           breadcrumbs([{ name: "FAQ", path: "/faq" }]),
         ]}
       />
-      <section className="ember-glow grain vignette relative overflow-hidden pb-16 pt-28 text-center sm:pb-28 sm:pt-40">
-        <div className="relative z-[2] mx-auto max-w-3xl px-5 sm:px-8">
-          <Reveal>
-            <p className="mono-label text-signal">frequently asked</p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="font-display text-hero mt-4 text-paper">
-              Every question, <span className="text-signal">answered.</span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="measure mx-auto mt-6 text-lg text-fog">
-              Each answer starts with yes, no or the number. The offer, the
-              pilot, your time, the work, results, money and terms.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="frequently asked"
+        title={<>Every question, <span className="up-serif up-metal">answered.</span></>}
+        lede="Each answer starts with yes, no or the number. The offer, the pilot, your time, the work, results, money and terms."
+      />
 
-      <section className="bg-ink pb-24 sm:pb-36">
-        <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
+      <section className="px-5 pb-24 sm:pb-36">
+        <div className="mx-auto max-w-[1160px]">
           {/* jump nav — this page is long, let people skip straight to a category */}
-          <Reveal>
-            <nav
+          <nav
               aria-label="FAQ categories"
               className="mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-2"
             >
@@ -57,23 +43,17 @@ export default function FAQPage() {
                 <a
                   key={c.id}
                   href={`#${c.id}`}
-                  className="link-orange rounded-full px-4 py-2 text-sm text-fog transition-colors hover:text-paper"
-                  style={{ background: "var(--surface-grad)" }}
+                  className="up-btn up-btn-ghost px-4 py-2 text-sm"
                 >
                   {c.label}
                 </a>
               ))}
             </nav>
-          </Reveal>
 
           <div className="mx-auto mt-12 max-w-[760px] space-y-14 sm:mt-16 sm:space-y-20">
             {FAQ_CATEGORIES.map((cat, ci) => (
               <div key={cat.id} id={cat.id} className="scroll-mt-28 text-left">
-                <Reveal>
-                  <h2 className="font-display text-2xl text-paper sm:text-3xl">
-                    {cat.label}
-                  </h2>
-                </Reveal>
+                <h2 className="up-display text-[1.8rem] sm:text-[2.2rem]">{cat.label}</h2>
                 <div className="mt-6">
                   {/* one numbering across the whole page, not 01 again per group */}
                   <FAQAccordion

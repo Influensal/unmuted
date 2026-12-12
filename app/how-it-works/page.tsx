@@ -38,7 +38,7 @@ export default function HowItWorksPage() {
         lede={`About 70 minutes a week: one recorded hour, plus a ${FOUNDER_TIME.approvalMinutes}-minute approval. ${FOUNDER_TIME.async}`}
       />
 
-      <HowItWorks />
+      <HowItWorks full />
 
       <section className="bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8">
@@ -47,7 +47,7 @@ export default function HowItWorksPage() {
             What does a real week look like?
           </h2>
           <p className="measure mx-auto mt-5 text-center text-lg text-fog">
-            The two orange steps are the only ones that need you.
+            The two highlighted steps are the only ones that need you.
           </p>
           <div className="mt-14">
             <Timeline items={EXAMPLE_WEEK} />

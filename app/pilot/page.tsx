@@ -34,7 +34,7 @@ export default function PilotPage() {
         eyebrow="the pilot"
         title={
           <>
-            Try {BRAND.name} for <span className="text-signal">two weeks.</span>
+            Try {BRAND.name} for <span className="up-serif up-metal">two weeks.</span>
           </>
         }
         lede={`${usd(PILOT.price)}, once. ${PILOT.recordingHours} recording hours and about two weeks of content, made and posted. ${PILOT.refund}`}

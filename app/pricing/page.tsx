@@ -3,7 +3,6 @@ import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import Pricing from "@/components/sections/Pricing";
-import Guarantee from "@/components/sections/Guarantee";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import FAQAccordion from "@/components/FAQAccordion";
 import OptionCards from "@/components/OptionCards";
@@ -95,7 +94,6 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <Guarantee />
 
       <section className="bg-ink pb-20 pt-20 sm:pb-28 sm:pt-28">
         <div className="mx-auto max-w-[760px] px-5 sm:px-8">

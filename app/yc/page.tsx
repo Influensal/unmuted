@@ -70,7 +70,7 @@ export default function YCPage() {
         title={
           <>
             Content for YC founders, from batch day to{" "}
-            <span className="text-signal">Demo Day.</span>
+            <span className="up-serif up-metal">Demo Day.</span>
           </>
         }
         lede="Start in the first weeks of the batch. By Demo Day, investors, buyers and hires should already know who you are."

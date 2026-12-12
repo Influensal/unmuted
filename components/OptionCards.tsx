@@ -1,8 +1,8 @@
 import type { Option } from "@/data/compare";
 
 /* Side-by-side option cards: the readable way to compare two or three ways
-   of getting content done. Unmuted Studio's card is lit orange; the others
-   are plain solids. Each fact has a small mono label, so the cards line up
+   of getting content done. Unmuted Studio's card is lit gold; the others
+   are plain. Each fact has a small label, so the cards line up
    row by row without a table or a single hairline. */
 const ROWS: { label: string; key: "cost" | "founderTime" | "output" | "bestFor" }[] = [
   { label: "cost", key: "cost" },
@@ -27,24 +27,23 @@ export default function OptionCards({
         return (
           <li
             key={o.key}
-            className="relative rounded-3xl p-7 sm:p-9"
+            className={`${us ? "" : "up-card "}relative rounded-[28px] p-7 sm:p-10`}
             style={
               us
                 ? {
-                    background:
-                      "radial-gradient(120% 80% at 50% -10%, rgba(232,93,17,0.2), rgba(232,93,17,0.04) 60%, transparent), var(--surface-grad-2)",
-                    boxShadow: "var(--card-shadow), var(--glow-signal)",
+                    background: "radial-gradient(120% 80% at 50% 0%, var(--accent-soft), transparent 60%), linear-gradient(180deg, var(--plan-a), var(--plan-b))",
+                    boxShadow: "inset 0 0 0 1px var(--accent-line)",
                   }
-                : { background: "var(--surface-grad)", boxShadow: "var(--card-shadow)" }
+                : undefined
             }
           >
-            <p className={`mono-label ${us ? "text-signal" : "text-mist"}`}>{us ? "us" : "the alternative"}</p>
-            <h3 className="font-display mt-3 text-2xl text-paper">{o.name}</h3>
+            <p className="text-[0.85rem]" style={{ color: us ? "var(--accent)" : "var(--mute)" }}>{us ? "Us" : "The alternative"}</p>
+            <h3 className="up-display mt-3 text-[1.8rem]">{o.name}</h3>
             <dl className="mt-6 space-y-4">
               {shown.map((r) => (
                 <div key={r.key} className="sm:flex sm:gap-6">
-                  <dt className="mono-label shrink-0 pt-1 text-steel sm:w-32">{r.label}</dt>
-                  <dd className={`mt-1.5 leading-relaxed sm:mt-0 ${us ? "text-paper" : "text-fog"}`}>{o[r.key]}</dd>
+                  <dt className="shrink-0 pt-1 text-[0.85rem] first-letter:uppercase sm:w-32" style={{ color: "var(--mute)" }}>{r.label}</dt>
+                  <dd className="mt-1.5 leading-relaxed sm:mt-0" style={us ? undefined : { color: "var(--fg-2)" }}>{o[r.key]}</dd>
                 </div>
               ))}
             </dl>

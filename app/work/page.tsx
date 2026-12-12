@@ -44,7 +44,7 @@ export default function WorkPage() {
         </Link>
       </section>
 
-      <Testimonials />
+      <Testimonials videos />
       <ClosingCTA />
     </main>
   );

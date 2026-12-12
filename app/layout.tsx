@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import Cursor from "@/components/Cursor";
+import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
 import SkipLink from "@/components/SkipLink";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
@@ -8,28 +7,33 @@ import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import MobileCTABar from "@/components/MobileCTABar";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import RevealFX from "@/components/RevealFX";
 import { JsonLd, organization, website } from "@/lib/jsonld";
 import { SITE_URL } from "@/lib/site";
 import { BRAND, PRICE_LINE, PILOT_LINE } from "@/lib/offer";
 import "./globals.css";
 
-/* the ONLY two typefaces on this site — both self-hosted by Next.js,
-   zero external requests, zero fallback-font flicker.
-   Inter: every headline and every line of body copy.
-   JetBrains Mono: labels, eyebrows, and metrics only. */
+/* three typefaces, each with one job, all self-hosted by Next.js:
+   Inter Tight: headlines and big numbers (500, tight tracking).
+   Instrument Serif (italic): the one elegant phrase inside a headline.
+   Inter: body copy and small labels. */
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  /* 800 is loaded only for the "unmuted." wordmark itself — a brand
-     logotype stays bold by design even though every headline was
-     dialed back to 600 */
-  weight: ["400", "500", "600", "800"],
+  weight: ["400", "500", "600"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jbm",
+const interTight = Inter_Tight({
+  variable: "--font-tight",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const SITE_TITLE = `${BRAND.name}: content team for YC founders, before and after Demo Day`;
@@ -72,7 +76,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${inter.variable} ${interTight.variable} ${instrument.variable} h-full`}
       suppressHydrationWarning
     >
       <head>
@@ -86,14 +90,15 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <SkipLink />
+        <div className="up-grain" aria-hidden="true" />
         <SmoothScroll />
         <Nav />
         <PageTransition>{children}</PageTransition>
         <Footer />
         <MobileCTABar />
         <SiteAnalytics />
-        <Cursor />
-      </body>
+        <RevealFX />
+              </body>
     </html>
   );
 }

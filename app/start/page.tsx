@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageOpenGraph } from "@/lib/site";
 import { preconnect, prefetchDNS } from "react-dom";
-import Reveal from "@/components/Reveal";
+import PageHero from "@/components/PageHero";
 import StartPaths from "@/components/StartPaths";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { PILOT, BRAND, usd } from "@/lib/offer";
@@ -23,40 +23,25 @@ export default function StartPage() {
   preconnect("https://app.cal.com");
 
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="ember-glow grain vignette relative overflow-hidden text-center"
-    >
+    <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbs([{ name: "Start", path: "/start" }])} />
-      <div className="relative z-[2] mx-auto max-w-3xl px-5 pt-28 sm:px-8 sm:pt-40">
-        <Reveal>
-          <h1
-            className="font-display text-paper"
-            style={{ fontSize: "clamp(1.9rem, 6vw, 4.4rem)", lineHeight: 1.05 }}
-          >
-            Two ways to <span className="text-signal">start.</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <p className="measure mx-auto mt-6 text-lg text-fog">
-            Try the work for two weeks, or talk to us first. Both take a
-            minute to book.
-          </p>
-        </Reveal>
-      </div>
+      <PageHero
+        eyebrow="start"
+        title={<>Two ways to <span className="up-serif up-metal">start.</span></>}
+        lede="Try the work for two weeks, or talk to us first. Both take a minute to book."
+      />
 
-      <div className="relative z-[2] mx-auto max-w-6xl px-5 pb-20 pt-14 sm:px-8 sm:pb-28">
+      <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-32">
         <StartPaths />
 
-        <Reveal delay={0.2} className="mt-12 flex flex-col items-center gap-4">
+        <div className="mt-12 flex flex-col items-center gap-4">
           <a
             href={`mailto:${BRAND.email}`}
-            className="link-orange text-fog transition-colors hover:text-paper"
+            className="up-link"
           >
             {BRAND.email}
           </a>
-        </Reveal>
+        </div>
       </div>
     </main>
   );

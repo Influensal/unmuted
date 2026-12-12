@@ -1,6 +1,5 @@
 "use client";
 
-import Reveal from "./Reveal";
 import { Lightbox, useLightbox } from "./Lightbox";
 
 /* the thumbnails are clean crops of the real testimonial videos: no logo,
@@ -36,47 +35,35 @@ export default function VideoTestimonials() {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-10">
+      <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6">
         {VIDEOS.map((v, i) => (
-          <Reveal key={v.youtubeId} delay={i * 0.07}>
+          <div key={v.youtubeId} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
             <button
               type="button"
               onClick={() => show(v)}
-              className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[28px]"
-              style={{ boxShadow: "var(--card-shadow)" }}
+              className="up-card up-lift group relative block aspect-[4/3] w-full overflow-hidden rounded-[28px] p-2"
               aria-label={`Play video: ${v.name}, founder testimonial`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local cropped video frame, fixed size */}
               <img
                 src={v.thumb}
                 alt={`${v.name}, founder testimonial video`}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-[20px] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 loading="lazy"
               />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(115% 95% at 50% 60%, transparent 45%, rgba(4,5,6,0.5) 100%)",
-                }}
-              />
+              <div className="absolute inset-2 rounded-[20px]" style={{ background: "radial-gradient(115% 95% at 50% 60%, transparent 45%, rgba(4,5,6,0.45) 100%)" }} />
               <span
-                className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-sm transition-all duration-300 group-hover:shadow-[0_0_48px_rgba(232,93,17,0.65)]"
-                style={{ background: "rgba(11,12,13,0.55)" }}
+                className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-md transition-transform duration-500 group-hover:scale-110"
+                style={{ background: "rgba(244,241,234,0.92)", color: "#0A0A09" }}
               >
-                <span className="absolute inset-0 rounded-full bg-signal opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <svg
-                  viewBox="0 0 24 24"
-                  className="relative ml-1 h-6 w-6 fill-[#F4F4F2] transition-colors group-hover:fill-[#0B0C0D]"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M7 4.5 19 12 7 19.5z" />
                 </svg>
               </span>
             </button>
-            <p className="font-display mt-5 text-lg text-paper">{v.name}</p>
-            <p className="mono-label mt-1 text-steel">founder testimonial</p>
-          </Reveal>
+            <p className="mt-4 px-1 font-medium">{v.name}</p>
+            <p className="px-1 text-[0.85rem]" style={{ color: "var(--mute)" }}>Founder testimonial</p>
+          </div>
         ))}
       </div>
 
@@ -89,7 +76,7 @@ export default function VideoTestimonials() {
           externalLabel="Open this video on YouTube"
         >
           <div
-            className="aspect-video overflow-hidden rounded-2xl bg-[#0B0C0D]"
+            className="aspect-video overflow-hidden rounded-2xl bg-black"
             style={{ width: "min(92vw, 960px)" }}
           >
             <iframe

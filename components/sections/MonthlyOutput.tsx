@@ -1,38 +1,37 @@
-import Reveal from "../Reveal";
-import { MONTHLY_OUTPUT } from "@/lib/offer";
+import { MONTHLY_TILES } from "@/lib/offer";
+import { Eyebrow, H2, em } from "../premium";
 
-/* what a founder gets every month, as a plain list read straight from
+/* what a founder gets every month, in plain numbers, read straight from
    lib/offer.ts. On purpose: no dashboard, no follower or revenue numbers. */
 export default function MonthlyOutput() {
   return (
-    <section className="bg-ink py-20 text-center sm:py-32">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <Reveal>
-          <p className="mono-label text-signal">every month</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 className="font-display text-section mx-auto mt-5 max-w-3xl text-balance text-paper">
-            What do I get each month?
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <ul className="card-surface mx-auto mt-14 max-w-2xl divide-y divide-white/5 rounded-3xl px-7 text-left sm:px-10">
-            {MONTHLY_OUTPUT.map((item) => (
-              <li key={item} className="flex items-baseline gap-4 py-5 text-lg text-paper">
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 -translate-y-0.5 rounded-full bg-signal" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={0.14}>
-          <p className="measure mx-auto mt-8 text-fog">
-            No promise on followers or revenue. Nobody controls those, so we
-            don&rsquo;t sell them.
+    <section className="px-5 pb-24 sm:pb-36">
+      <div className="mx-auto grid max-w-[1200px] gap-14 lg:grid-cols-[1fr_1.25fr] lg:gap-20">
+        <div data-reveal className="lg:sticky lg:top-32 lg:self-start">
+          <Eyebrow n="04">Every month</Eyebrow>
+          <H2 className="mt-5">What you get, {em("in plain numbers.")}</H2>
+          <p className="mt-6 max-w-[26rem] leading-relaxed" style={{ color: "var(--mute)" }}>
+            No follower or revenue promises. Nobody controls those, so we don&rsquo;t sell them.
           </p>
-        </Reveal>
+        </div>
+        <ul>
+          {MONTHLY_TILES.map((t, i) => (
+            <li
+              key={t.label}
+              data-reveal
+              style={{ ["--d" as string]: `${i * 70}ms`, boxShadow: "inset 0 -1px 0 var(--line)" }}
+              className="group grid grid-cols-[7.5rem_1fr] items-baseline gap-6 py-7 sm:grid-cols-[10rem_1fr]"
+            >
+              <span className="up-serif text-[2.4rem] transition-colors duration-500 group-hover:text-[color:var(--accent)] sm:text-[3rem]" style={{ lineHeight: 1 }}>
+                {t.figure}
+              </span>
+              <span>
+                <span className="block text-[1.15rem] font-medium first-letter:uppercase">{t.label}</span>
+                <span className="mt-1 block first-letter:uppercase" style={{ color: "var(--mute)" }}>{t.detail}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

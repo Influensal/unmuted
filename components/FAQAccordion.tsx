@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Reveal from "./Reveal";
 
 export type QAItem = { q: string; a: string };
 
@@ -17,46 +16,41 @@ function Item({
   index: number;
 }) {
   return (
-    <div
-      className="card-surface rounded-2xl px-6 text-left transition-shadow duration-300 sm:px-8"
-      style={open ? { boxShadow: "var(--card-shadow-hover)" } : undefined}
-    >
+    <div className="text-left" style={{ boxShadow: "inset 0 -1px 0 var(--line)" }}>
       <h3>
         <button
+          type="button"
           onClick={onToggle}
           aria-expanded={open}
           aria-controls={`faq-a-${index}`}
-          className="group relative flex w-full items-center justify-start py-6 pr-10 text-left"
+          className="group flex w-full items-center justify-between gap-6 py-6 text-left"
         >
-          <span className="flex items-baseline justify-start gap-3">
-            <span className="mono-label text-steel">
+          <span className="flex items-baseline gap-4">
+            <span className="up-serif w-7 shrink-0 text-[1.05rem]" style={{ color: "var(--mute)" }}>
               {index + 1 < 10 ? `0${index + 1}` : index + 1}
             </span>
-            <span className="font-display text-lg text-paper transition-colors group-hover:text-signal sm:text-xl">
-              {qa.q}
-            </span>
+            <span className="text-[1.1rem] font-medium">{qa.q}</span>
           </span>
           <span
-            className={`absolute right-0 top-1/2 h-5 w-5 -translate-y-1/2 text-signal transition-transform duration-300 ${open ? "rotate-45" : ""}`}
+            className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[1.1rem] transition duration-300 group-hover:bg-[color:var(--ghost-line)] ${open ? "rotate-45" : ""}`}
+            style={{ background: "var(--ghost)" }}
             aria-hidden="true"
           >
-            <span className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 rounded-full bg-current" />
-            <span className="absolute left-0 top-1/2 h-0.5 w-full -translate-y-1/2 rounded-full bg-current" />
+            +
           </span>
         </button>
       </h3>
-      {/* pure CSS collapse: grid-rows trick — reliable everywhere */}
+      {/* pure CSS collapse: grid-rows trick, reliable everywhere */}
       <div
         id={`faq-a-${index}`}
         className="grid transition-[grid-template-rows,opacity] duration-300 ease-out"
-        style={{
-          gridTemplateRows: open ? "1fr" : "0fr",
-          opacity: open ? 1 : 0,
-        }}
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", opacity: open ? 1 : 0 }}
         aria-hidden={!open}
       >
         <div className="overflow-hidden">
-          <p className="measure pb-7 text-fog">{qa.a}</p>
+          <p className="max-w-[40rem] pb-7 pl-11 leading-relaxed" style={{ color: "var(--mute)" }}>
+            {qa.a}
+          </p>
         </div>
       </div>
     </div>
@@ -72,38 +66,25 @@ function Item({
 export default function FAQAccordion({
   items,
   defaultOpen = null,
-  reveal = true,
   start = 0,
 }: {
   items: QAItem[];
   defaultOpen?: number | null;
-  reveal?: boolean;
   start?: number;
 }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
 
   return (
-    <div className="space-y-4">
-      {items.map((qa, i) =>
-        reveal ? (
-          <Reveal key={qa.q} delay={Math.min(i * 0.04, 0.3)}>
-            <Item
-              qa={qa}
-              index={start + i}
-              open={open === i}
-              onToggle={() => setOpen(open === i ? null : i)}
-            />
-          </Reveal>
-        ) : (
-          <Item
-            key={qa.q}
-            qa={qa}
-            index={start + i}
-            open={open === i}
-            onToggle={() => setOpen(open === i ? null : i)}
-          />
-        ),
-      )}
+    <div style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+      {items.map((qa, i) => (
+        <Item
+          key={qa.q}
+          qa={qa}
+          index={start + i}
+          open={open === i}
+          onToggle={() => setOpen(open === i ? null : i)}
+        />
+      ))}
     </div>
   );
 }

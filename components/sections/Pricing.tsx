@@ -1,151 +1,87 @@
 import Link from "next/link";
-import Reveal from "../Reveal";
-import {
-  PLAN, PILOT, MONTHLY_OUTPUT, BONUSES, LINKS, CTA, usd,
-} from "@/lib/offer";
+import { PLAN, PILOT, MONTHLY_TILES, BONUSES, GUARANTEES, LINKS, usd } from "@/lib/offer";
+import { Chevron, Eyebrow, H2, em } from "../premium";
 
-/* one plan and one way in. Every number comes from lib/offer.ts. */
-
-function Check() {
+/* one plan, one way in, and what we guarantee. Every number comes from
+   lib/offer.ts. `bare`: just the cards, for /pricing, where the page's own
+   H1 already asks "How much does Unmuted Studio cost?". */
+export default function Pricing({ bare = false }: { bare?: boolean }) {
   return (
-    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0 text-signal" fill="none" aria-hidden="true">
-      <path d="M2.5 8.5 6 12l7.5-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+    <section id="pricing" className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:py-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+  <div className="pointer-events-none absolute left-1/2 top-[30%] h-[600px] w-[1000px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(30px)" }} />
+  <div className="relative mx-auto max-w-[1200px]">
+    {!bare && (
+          <div data-reveal className="mx-auto max-w-[760px] text-center">
+            <div className="flex justify-center"><Eyebrow n="05">Pricing</Eyebrow></div>
+            <H2 className="mt-5">One plan. {em("No call needed to see the price.")}</H2>
+          </div>
+        )}
 
-function CheckList({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-3 text-left">
-      {items.map((f) => (
-        <li key={f} className="flex items-start gap-2.5 text-[0.95rem]">
-          <span className="mt-[0.4em]">
-            <Check />
+    <div className={`${bare ? "" : "mt-16 "}grid gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-6`}>
+      <div data-reveal className="up-plan">
+        <article className="relative overflow-hidden p-8 sm:p-11">
+          <div className="flex items-center justify-between">
+            <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>The plan</p>
+            <span className="rounded-full px-3 py-1 text-[0.75rem]" style={{ background: "var(--accent-soft)", color: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }}>
+              {`${PLAN.termDays} days, then ${PLAN.afterTerm}`}
+            </span>
+          </div>
+          <h3 className="up-display mt-3 text-[1.8rem]">{PLAN.name}</h3>
+          <p className="mt-6 flex items-baseline gap-2">
+            <span className="up-display text-[3.6rem] sm:text-[4.4rem]" style={{ lineHeight: 1 }}>{usd(PLAN.monthlyPrice)}</span>
+            <span style={{ color: "var(--mute)" }}>/ month</span>
+          </p>
+          <p className="mt-3" style={{ color: "var(--mute)" }}>{`${PLAN.noticeDays} days’ notice to stop. No setup fee.`}</p>
+          <div className="my-9 h-px" style={{ background: "var(--line)" }} />
+          <ul className="grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+            {MONTHLY_TILES.map((t) => (
+              <li key={t.label} className="flex gap-3 text-[0.95rem]">
+                <span style={{ color: "var(--accent)" }}>✓</span>
+                <span><span className="font-medium">{t.figure}</span> <span style={{ color: "var(--mute)" }}>{t.label}</span></span>
+              </li>
+            ))}
+            {BONUSES.map((b) => (
+              <li key={b.name} className="flex gap-3 text-[0.95rem]">
+                <span style={{ color: "var(--accent)" }}>✓</span>
+                <span style={{ color: "var(--mute)" }}>{b.name}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-9 text-[0.92rem]" style={{ color: "var(--mute)" }}>{`Second founder: +${usd(PLAN.secondFounderMonthly)} a month.`}</p>
+        </article>
+      </div>
+
+      <article data-reveal style={{ ["--d" as string]: "120ms" }} className="up-card flex flex-col rounded-[28px] p-8 sm:p-11">
+        <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>The way in</p>
+        <h3 className="up-display mt-3 text-[1.8rem]">{`The ${PILOT.weeks}-week pilot`}</h3>
+        <p className="mt-6 flex items-baseline gap-2">
+          <span className="up-display text-[3.6rem] sm:text-[4.4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</span>
+          <span style={{ color: "var(--mute)" }}>once</span>
+        </p>
+        <p className="mt-3" style={{ color: "var(--mute)" }}>{`${PILOT.recordingHours} recording hours. Your kit ships first.`}</p>
+        <div className="my-9 h-px" style={{ background: "var(--line)" }} />
+        <p className="leading-relaxed">{PILOT.refund}</p>
+        <p className="mt-3 leading-relaxed" style={{ color: "var(--mute)" }}>{PILOT.rollover}</p>
+        <div className="flex-1" />
+        <Link href={LINKS.pilotStart} className="up-btn up-btn-light mt-10 justify-center px-6 py-4">Start the pilot <Chevron /></Link>
+        <Link href={LINKS.call} className="up-link mt-4 text-center text-[0.92rem]">or book a 20-min call</Link>
+      </article>
+    </div>
+
+    <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:gap-6">
+      {GUARANTEES.map((g, i) => (
+        <li key={g.name} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }} className="up-card flex items-start gap-4 rounded-[22px] px-7 py-6">
+          <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: "var(--accent-soft)", color: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }}>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </span>
-          <span className="text-fog">{f}</span>
+          <span>
+            <span className="block font-medium">{g.name}</span>
+            <span className="mt-1.5 block text-[0.95rem]" style={{ color: "var(--mute)" }}>{g.detail}</span>
+          </span>
         </li>
       ))}
     </ul>
-  );
-}
-
-/* `bare`: just the two cards, for /pricing, where the page's own H1 asks
-   "How much does Unmuted Studio cost?" and answers it first */
-export default function Pricing({ bare = false }: { bare?: boolean }) {
-  return (
-    <section
-      id="pricing"
-      className={`grain relative scroll-mt-24 text-center ${bare ? "bg-ink pb-20 sm:pb-28" : "ember-top py-24 sm:py-36"}`}
-    >
-      <div className="relative z-[2] mx-auto max-w-[1160px] px-5 sm:px-8">
-        {!bare && (
-          <>
-        <Reveal>
-          <p className="mono-label text-signal">pricing</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 className="font-display text-section mx-auto mt-4 max-w-3xl text-balance text-paper">
-            One plan. No call needed to see the{" "}
-            <span className="glow-word">price.</span>
-          </h2>
-        </Reveal>
-        <Reveal delay={0.12}>
-          <p className="measure mx-auto mt-6 text-lg text-fog">
-            {PLAN.name} is {usd(PLAN.monthlyPrice)} a month. Start with a{" "}
-            {PILOT.weeks}-week pilot for {usd(PILOT.price)}. If you wouldn&rsquo;t
-            post what we make, you get it back.
-          </p>
-        </Reveal>
-          </>
-        )}
-
-        <div className={`mx-auto grid max-w-5xl gap-6 text-left lg:grid-cols-[1.35fr_1fr] lg:items-stretch ${bare ? "" : "mt-14"}`}>
-          {/* the plan */}
-          <Reveal delay={0.08} className="flex">
-            <article
-              className="flex w-full flex-col rounded-3xl p-8 sm:p-10"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(232,93,17,0.12), rgba(232,93,17,0) 40%), var(--surface-grad-2)",
-                boxShadow: "var(--card-shadow-hover), var(--glow-signal)",
-              }}
-            >
-              <h3 className="font-display text-2xl text-paper">
-                {PLAN.name.toLowerCase()}
-                <span className="text-signal">.</span>
-              </h3>
-              <p className="mt-5 flex items-baseline gap-2.5">
-                <span className="font-mono text-4xl font-medium text-paper">{usd(PLAN.monthlyPrice)}</span>
-                <span className="text-sm text-mist">a month</span>
-              </p>
-              <p className="mt-2 text-[0.95rem] text-fog">
-                {`For ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days’ notice. No setup fee.`}
-              </p>
-
-              <p className="mono-label mt-8 text-mist">every month</p>
-              <div className="mt-4">
-                <CheckList items={MONTHLY_OUTPUT} />
-              </div>
-
-              <p className="mono-label mt-8 text-mist">plus, included</p>
-              <ul className="mt-4 space-y-3">
-                {BONUSES.map((b) => (
-                  <li key={b.name} className="text-[0.95rem]">
-                    <span className="font-semibold text-paper">{b.name}.</span>{" "}
-                    <span className="text-fog">{b.detail}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <p className="mt-8 text-[0.95rem] text-fog">
-                <span className="font-semibold text-paper">Second founder:</span>{" "}
-                +{usd(PLAN.secondFounderMonthly)} a month on the same account.
-              </p>
-            </article>
-          </Reveal>
-
-          {/* the way in */}
-          <Reveal delay={0.14} className="flex">
-            <article className="card-surface flex w-full flex-col rounded-3xl p-8 sm:p-10">
-              <p className="mono-label text-signal">the way in</p>
-              <h3 className="font-display mt-3 text-2xl text-paper">
-                The {PILOT.weeks}-week pilot
-              </h3>
-              <p className="mt-5 flex items-baseline gap-2.5">
-                <span className="font-mono text-4xl font-medium text-paper">{usd(PILOT.price)}</span>
-                <span className="text-sm text-mist">once</span>
-              </p>
-              <div className="mt-7">
-                <CheckList
-                  items={[
-                    `${PILOT.recordingHours} recording hours`,
-                    PILOT.shipsFirst.replace(/\.$/, ""),
-                    "About two weeks of content, made and posted",
-                  ]}
-                />
-              </div>
-              <p className="mt-7 text-[0.95rem] text-fog">{PILOT.refund}</p>
-              <p className="mt-3 text-[0.95rem] text-fog">{PILOT.rollover}</p>
-              <div className="flex-1" />
-              <Link
-                href={LINKS.pilotStart}
-                className="btn-signal mt-9 w-full rounded-full px-6 py-3.5 text-center font-semibold"
-              >
-                {CTA.pilot}
-              </Link>
-              <Link
-                href={LINKS.call}
-                className="link-orange mx-auto mt-4 text-sm text-fog transition-colors hover:text-paper"
-              >
-                or book a 20-min call
-              </Link>
-              <p className="mono-label mt-5 text-center text-steel">
-                pilots start {PILOT.startDay.toLowerCase()}s
-              </p>
-            </article>
-          </Reveal>
-        </div>
-      </div>
-    </section>
+  </div>
+</section>
   );
 }

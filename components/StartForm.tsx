@@ -33,7 +33,7 @@ function BookingSkeleton() {
           {Array.from({ length: 35 }, (_, i) => (
             <div
               key={i}
-              className="aspect-square animate-pulse rounded-lg bg-white/[0.07] motion-reduce:animate-none"
+              className="aspect-square animate-pulse rounded-lg bg-[color:var(--ghost-line)] motion-reduce:animate-none"
             />
           ))}
         </div>
@@ -42,7 +42,7 @@ function BookingSkeleton() {
         {Array.from({ length: 6 }, (_, i) => (
           <div
             key={i}
-            className="h-9 animate-pulse rounded-lg bg-white/[0.07] motion-reduce:animate-none"
+            className="h-9 animate-pulse rounded-lg bg-[color:var(--ghost-line)] motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -87,7 +87,7 @@ export default function StartForm({ note }: { note?: string }) {
       cal("on", { action: "linkReady", callback: () => setReady(true) });
       cal("ui", {
         theme,
-        styles: { branding: { brandColor: "#e85d11" } },
+        styles: { branding: { brandColor: "#c98a4b" } },
         layout: "month_view",
       });
     })();

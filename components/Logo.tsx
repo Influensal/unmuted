@@ -45,17 +45,17 @@ export function LogoMark({
 
 export function LogoLockup({
   className = "",
-  textClass = "text-[1.35rem]",
+  textClass = "text-[1.25rem]",
 }: {
   className?: string;
   textClass?: string;
 }) {
   return (
     <span
-      className={`font-display tracking-tight leading-none ${textClass} ${className}`}
-      style={{ fontWeight: 800 }}
+      className={`font-display leading-none ${textClass} ${className}`}
+      style={{ fontWeight: 600, letterSpacing: "-0.05em" }}
     >
-      unmuted<span className="text-signal">.</span>
+      unmuted<span style={{ color: "var(--dot)" }}>.</span>
     </span>
   );
 }

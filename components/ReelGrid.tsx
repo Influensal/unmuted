@@ -1,6 +1,5 @@
 "use client";
 
-import Reveal from "./Reveal";
 import { Lightbox, useLightbox } from "./Lightbox";
 import type { Reel } from "@/data/reels";
 
@@ -12,53 +11,34 @@ export default function ReelGrid({ reels }: { reels: Reel[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-5">
         {reels.map((reel, i) => (
-          <Reveal
-            key={reel.id}
-            delay={i * 0.07}
-            className={i % 2 === 1 ? "lg:translate-y-10" : ""}
-          >
+          <div key={reel.id} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
             <button
               type="button"
               onClick={() => show(reel)}
-              className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-2"
-              style={{
-                boxShadow:
-                  "inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px rgba(0,0,0,0.5)",
-              }}
+              className="up-card up-lift group relative block aspect-[9/16] w-full overflow-hidden rounded-[24px] p-2"
               aria-label={`Play: ${reel.label}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- real reel thumbnails, arbitrary source sizes */}
               <img
                 src={reel.thumb}
                 alt={reel.label}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-[18px] object-cover transition-transform duration-[1200ms] group-hover:scale-105"
                 loading="lazy"
               />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(120% 95% at 50% 100%, rgba(5,5,6,0.55) 0%, transparent 55%)",
-                }}
-              />
+              <div className="absolute inset-2 rounded-[18px]" style={{ background: "radial-gradient(120% 95% at 50% 100%, rgba(5,5,6,0.5) 0%, transparent 55%)" }} />
               <span
-                className="absolute left-1/2 top-1/2 z-[2] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-sm transition-all duration-300 group-hover:shadow-[0_0_40px_rgba(232,93,17,0.7)]"
-                style={{ background: "rgba(11,12,13,0.55)" }}
+                className="absolute left-1/2 top-1/2 z-[2] flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full backdrop-blur-md transition-transform duration-500 group-hover:scale-110"
+                style={{ background: "rgba(244,241,234,0.92)", color: "#0A0A09" }}
               >
-                <span className="absolute inset-0 rounded-full bg-signal opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <svg
-                  viewBox="0 0 24 24"
-                  className="relative ml-0.5 h-5 w-5 fill-[#F4F4F2] transition-colors group-hover:fill-[#0B0C0D]"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5 fill-current" aria-hidden="true">
                   <path d="M7 4.5 19 12 7 19.5z" />
                 </svg>
               </span>
             </button>
-            <p className="mono-label mt-4 text-mist">{reel.purpose}</p>
-          </Reveal>
+            <p className="mt-4 px-1 text-[0.95rem]">{reel.purpose}</p>
+          </div>
         ))}
       </div>
 
@@ -73,7 +53,7 @@ export default function ReelGrid({ reels }: { reels: Reel[] }) {
           <iframe
             src={`https://www.instagram.com/reel/${item.instagramId}/embed/`}
             title={item.label}
-            className="rounded-2xl bg-[#0B0C0D]"
+            className="rounded-2xl bg-black"
             style={{ width: "min(92vw, 400px)", height: "min(76vh, 720px)" }}
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen

@@ -1,96 +1,66 @@
-import Reveal from "../Reveal";
+import { Eyebrow, H2, em } from "../premium";
 
 const FOR = [
-  "you're in a YC batch, or raised in the last 12 months",
-  "your buyers, hires or investors are on LinkedIn or X",
-  "you want to be known before Demo Day, not after it",
-  "you can give one hour a week on camera",
+  "You're in a YC batch, or raised in the last 12 months",
+  "Your buyers, hires or investors are on LinkedIn or X",
+  "You want to be known before Demo Day, not after it",
+  "You can give one hour a week on camera",
 ];
 
 const NOT = [
-  "you haven't launched and have nothing to show",
-  "you won't go on camera",
-  "you want an AI avatar or made-up stories",
-  "you want follower counts more than buyers and hires",
+  "You haven't launched and have nothing to show",
+  "You won't go on camera",
+  "You want an AI avatar or made-up stories",
+  "You want follower counts more than buyers and hires",
 ];
+
+function List({ items, yes }: { items: string[]; yes: boolean }) {
+  return (
+    <ul className="mt-7 grid gap-4">
+      {items.map((t) => (
+        <li key={t} className="flex gap-3.5 leading-snug">
+          <span
+            className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full"
+            style={
+              yes
+                ? { background: "var(--accent-soft)", color: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }
+                : { background: "var(--ghost)", color: "var(--mute)" }
+            }
+          >
+            <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" aria-hidden="true">
+              <path
+                d={yes ? "m3.5 8.5 3 3 6-7" : "M4.5 4.5l7 7M11.5 4.5l-7 7"}
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span style={yes ? undefined : { color: "var(--mute)" }}>{t}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function FitCheck() {
   return (
-    <section className="bg-ink pb-24 text-center sm:pb-36">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-        <Reveal>
-          <p className="mono-label text-signal">fit check</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h2 className="font-display text-section mt-4 text-paper">
-            Is this for you?
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <Reveal delay={0.1} className="flex">
-            <div
-              className="flex w-full flex-col items-center rounded-3xl p-8 sm:p-10"
-              style={{
-                background:
-                  "radial-gradient(120% 130% at 50% -30%, rgba(67,165,108,0.14), transparent 60%), var(--surface-grad)",
-                boxShadow: "var(--card-shadow)",
-              }}
-            >
-              <p className="mono-label text-positive">this is for you if</p>
-              <ul className="mt-6 space-y-4">
-                {FOR.map((f) => (
-                  <li
-                    key={f}
-                    className="group -mx-1 flex items-center justify-center gap-3 rounded-xl px-3 py-2 text-lg text-paper transition-colors duration-200 hover:bg-white/[0.05]"
-                  >
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="h-4 w-4 shrink-0 text-positive transition-transform duration-200 group-hover:scale-125"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M2.5 8.5 6 12l7.5-8"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={0.16} className="flex">
-            <div className="card-surface flex w-full flex-col items-center rounded-3xl p-8 sm:p-10">
-              <p className="mono-label text-steel">not yet, if</p>
-              <ul className="mt-6 space-y-4">
-                {NOT.map((f) => (
-                  <li
-                    key={f}
-                    className="group -mx-1 flex items-center justify-center gap-3 rounded-xl px-3 py-2 text-lg text-mist transition-colors duration-200 hover:bg-white/[0.04]"
-                  >
-                    <svg
-                      viewBox="0 0 16 16"
-                      className="h-4 w-4 shrink-0 text-steel transition-transform duration-200 group-hover:scale-125"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="m3 3 10 10M13 3 3 13"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+    <section className="px-5 pb-24 sm:pb-36">
+      <div className="mx-auto max-w-[1200px]">
+        <div data-reveal className="max-w-[760px]">
+          <Eyebrow>Fit check</Eyebrow>
+          <H2 className="mt-5">Is this {em("for you?")}</H2>
+        </div>
+        <div data-reveal className="up-card mt-14 grid overflow-hidden rounded-[28px] md:grid-cols-2">
+          <div className="p-8 sm:p-12">
+            <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>This is for you if</p>
+            <List items={FOR} yes />
+          </div>
+          <div className="p-8 sm:p-12" style={{ boxShadow: "inset 1px 0 0 var(--line)" }}>
+            <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>Not yet, if</p>
+            <List items={NOT} yes={false} />
+          </div>
         </div>
       </div>
     </section>
