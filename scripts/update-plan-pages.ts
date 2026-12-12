@@ -11,6 +11,12 @@
    runs re-render those blocks, so a change in lib/offer.ts reaches every
    page. New pages from the agent are picked up the same way.
 
+   It also gives every page the site's premium look: the shared stylesheet in
+   scripts/plan-style.css replaces the page's embedded <style>, the fonts link
+   and a pre-paint theme script (so it follows the dark/light choice made on
+   unmutedstudio.com) are swapped in, and the Cal embed follows the theme.
+   Markup, copy, URLs, noindex and the view tracker are not touched.
+
    The pilot buttons link to /start, which public/t.js already records as a
    "book_click" (its detail field is the button text, e.g. "Start your
    pilot"), so tracking needs no change. */
@@ -20,6 +26,7 @@ import {
   PLAN, PILOT, FOUNDER_TIME, LINKS, CTA, CAPACITY_LINE, usd,
 } from "../lib/offer.ts";
 
+import { readFileSync as rd } from "node:fs";
 const DIR = join(import.meta.dirname, "..", "public", "for");
 const CHECK = process.argv.includes("--check");
 
@@ -103,6 +110,20 @@ const SWAPS: [RegExp, string][] = [
   [/>Pick a time, <span class="glow-word">/, '>Your next step, <span class="glow-word">'],
 ];
 
+/* ——— the premium look ——— */
+const STYLE = rd(join(import.meta.dirname, "plan-style.css"), "utf8");
+const FONTS = `<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">`;
+const THEME = `<script data-plan-theme>try{var t=localStorage.getItem("unmuted-theme");if(t==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>`;
+function restyle(html: string): string {
+  let out = html;
+  out = out.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*rel="stylesheet">/, () => FONTS);
+  out = out.replace(/<style[^>]*>[\s\S]*?<\/style>/, () => `<style data-plan-style>\n${STYLE}\n</style>`);
+  if (!out.includes("data-plan-theme")) out = out.replace("</head>", () => `${THEME}\n</head>`);
+  out = out.replace(/theme: "dark"/g, `theme: (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark")`);
+  out = out.replace(/brandColor: "#e85d11"/g, `brandColor: "#c98a4b"`);
+  return out;
+}
+
 const marked = (name: string, html: string) => `<!--offer:${name}-->${html}<!--/offer:${name}-->`;
 
 let updated = 0;
@@ -130,11 +151,12 @@ for (const slug of readdirSync(DIR).sort()) {
     }
   }
   if (touched === 0) {
-    // a page from a different template, with no offer block to update
+    // a page from a different template (own stylesheet, own markup): left exactly as it is
     skipped.push(slug);
     continue;
   }
   for (const [from, to] of SWAPS) html = html.replace(from, to);
+  html = restyle(html);
   if (missing.length) partial.push({ slug, missing });
   if (html !== before) {
     updated++;
@@ -143,7 +165,7 @@ for (const slug of readdirSync(DIR).sort()) {
 }
 
 console.log(`${CHECK ? "[check] would update" : "updated"} ${updated} page(s)`);
-if (skipped.length) console.log(`no offer block (left untouched): ${skipped.join(", ")}`);
+if (skipped.length) console.log(`different template (left untouched): ${skipped.join(", ")}`);
 if (partial.length) {
   console.log("pages missing some slots (review these by hand):");
   for (const p of partial) console.log(`  ${p.slug}: ${p.missing.join(", ")}`);
