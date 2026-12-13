@@ -102,6 +102,9 @@
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 30px;margin-top:44px}
   .terms{display:flex;flex-wrap:wrap;align-items:center;margin-top:64px;font-size:14.5px;color:var(--mute)}
   .terms span{display:inline-flex;align-items:center}
+  .paid{margin-top:34px;padding:16px 20px;border-radius:16px;max-width:620px;color:var(--fg-2);background:color-mix(in srgb,var(--positive) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--positive) 24%,transparent)}
+  .paid b{color:var(--fg);font-weight:500}
+  .paid a{color:var(--fg);font-weight:500}
   .terms span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--mute);opacity:.7;margin:0 16px}
   .terms .pos{color:var(--positive)}
 
@@ -153,6 +156,19 @@
   .topics .n{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:2rem;line-height:1;color:var(--accent)}
   .topics h3{font-size:clamp(21px,2.4vw,26px);letter-spacing:-.03em;margin-top:2px}
   .topics p{margin-top:10px;max-width:56ch;color:var(--fg-2)}
+  .topics-label{margin-top:72px}
+  .topics-label+.topics{margin-top:22px}
+  .from{margin:18px 0 0;padding:0 0 0 18px;border-left:1px solid var(--accent-line);max-width:60ch}
+  .from p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--fg)}
+  .from a,.from span{display:inline-block;margin-top:8px;font-size:13.5px;color:var(--mute);text-decoration:none}
+  .from a:hover{color:var(--accent)}
+  .reach{margin-top:64px}
+  .reach ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+  .reach li{padding:30px 30px 30px 0;border-bottom:1px solid var(--line)}
+  .reach li+li{padding-left:30px;border-left:1px solid var(--line)}
+  .reach h3{font-size:20px;letter-spacing:-.025em}
+  .reach p{margin-top:8px;color:var(--fg-2);font-size:16px;line-height:1.55}
+  .reach .where{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--accent)}
   .cadence{margin-top:34px;color:var(--mute);font-size:15.5px}
   .cadence b{color:var(--fg-2);font-weight:500}
 
@@ -179,7 +195,7 @@
   .who{margin-top:18px;font-size:15px}
   .who b{display:block;color:var(--fg);font-family:"Inter Tight",Inter,sans-serif;font-weight:500;font-size:18px;letter-spacing:-.02em}
   .shots{display:grid;gap:20px;align-content:start;max-width:540px}
-  .shots img{display:block;width:100%;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 24px 50px -18px rgba(0,0,0,.45)}
+  .shots img{display:block;width:auto;max-width:100%;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 24px 50px -18px rgba(0,0,0,.45)}
 
   /* the pilot: what you get on the left, the price and the button on the right */
   .pilot{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:88px;align-items:start}
@@ -254,6 +270,8 @@
     .panel-foot .next{margin-left:0;width:100%}
     .panel-foot .btn{flex:1 1 auto}
     .topics li{grid-template-columns:48px 1fr;padding:26px 0}
+    .reach ul{grid-template-columns:1fr}
+    .reach li,.reach li+li{padding:24px 0;border-left:0}
     .tl{margin-top:44px}
     .tl-row{grid-template-columns:22px 1fr;column-gap:14px}
     .tl-rail{grid-row:1/span 2;grid-column:1}
@@ -286,8 +304,8 @@
   <div class="pill" id="pill">
     <a class="wordmark" href="https://www.unmutedstudio.com">unmuted<span>.</span></a>
     <nav aria-label="On this page">
-      <a href="#content">Content</a>
       <a href="#strategy">Plan</a>
+      <a href="#content">Content</a>
       <a href="#weeks">Two weeks</a>
       <a href="#pilot">Pilot</a>
     </nav>
@@ -304,15 +322,58 @@
     <h1>{{ first_name }}, your first two weeks with <em>Unmuted</em></h1>
     {% if known_for %}<p class="lede">What you'd be known for: <b>{{ known_for }}</b></p>{% elif headline %}<p class="lede"><b>{{ headline }}</b></p>{% endif %}
     <div class="actions">
-      <a class="btn btn-primary" href="{{ start_url }}">Start my pilot on {{ start_short }}</a>
-      <a class="tlink" href="#content">See what we wrote</a>
+      <a class="btn btn-primary" href="{{ start_url }}"><span>Start my pilot on <span data-start="short">{{ start_short }}</span></span></a>
+      <a class="tlink" href="#strategy">See your plan</a>
     </div>
+    <p class="paid" id="paid" hidden><b>You're in.</b> Your pilot starts <span data-start="long">{{ start_long }}</span>. <a href="{{ booking_url }}">Pick your first recording time</a></p>
     <p class="terms"><span>1 hour a week from you</span><span>$1,000 for 2 weeks</span><span class="pos">Full refund if you wouldn't post it</span></p>
   </div>
 </section>
 
-<!-- 2. what we wrote, one piece at a time -->
-<section class="sec" id="content">
+<!-- 2. the plan: one idea, who it reaches, three topics -->
+<section class="sec" id="strategy">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Your plan</p>
+      <h2 class="reveal">The plan for <em>{{ company or first_name }}</em></h2>
+    </div>
+
+    {% set lk = presence.get('linkedin') or {} %}{% set xx = presence.get('x') or {} %}
+    {% set pos = known_for or headline %}
+    {% if pos %}
+    <div class="idea reveal">
+      <p class="eyebrow">The one idea you own</p>
+      <p class="own">{{ pos }}</p>
+    </div>
+    {% endif %}
+
+    <p class="today reveal">Where you are now: <b>{{ lk.get('posts_found', 0) }} LinkedIn posts</b>{% if lk.get('posts_found') %} ({{ lk.get('posts_last_90_days', 0) }} in the last 90 days){% endif %}, <b>{{ xx.get('posts_found', 0) }} on X</b> and <b>{{ 'some video' if has_video else 'no video' }}</b>. That is from public search, so the real numbers may be a little higher. Either way, people who look you up find very little.</p>
+
+    {% if audiences %}
+    <div class="reach reveal">
+      <p class="eyebrow">Who it reaches</p>
+      <ul>
+        {% for a in audiences %}
+        <li><h3>{{ a.who }}</h3>{% if a.needs %}<p>{{ a.needs }}</p>{% endif %}{% if a.where %}<span class="where">Mostly on {{ {'linkedin': 'LinkedIn', 'x': 'X', 'both': 'LinkedIn and X'}.get(a.where, a.where) }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if topics %}
+    <p class="eyebrow reveal topics-label">What you'd be known for</p>
+    <ol class="topics reveal">
+      {% for t in topics %}
+      <li><span class="n">0{{ loop.index }}</span><div><h3>{{ t.name }}</h3>{% if t.what %}<p>{{ t.what }}</p>{% endif %}{% if t.quote %}<blockquote class="from"><p>&ldquo;{{ t.quote.text }}&rdquo;</p>{% if t.quote.url %}<a href="{{ t.quote.url }}" target="_blank" rel="noopener">Where you said it</a>{% else %}<span>In your words</span>{% endif %}</blockquote>{% endif %}</div></li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    <p class="cadence reveal">Every week: <b>4 to 5 short videos</b>, <b>3 to 4 LinkedIn posts</b>, and X posts and replies <b>every day</b>.</p>
+  </div>
+</section>
+
+<!-- 3. what we wrote, one piece at a time -->
+<section class="sec alt" id="content">
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow reveal">Your content</p>
@@ -371,36 +432,6 @@
   </div>
 </section>
 
-<!-- 3. the plan: one idea, three topics -->
-<section class="sec alt" id="strategy">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow reveal">Your plan</p>
-      <h2 class="reveal">The plan for <em>{{ company or first_name }}</em></h2>
-    </div>
-
-    {% set lk = presence.get('linkedin') or {} %}{% set xx = presence.get('x') or {} %}
-    {% set pos = known_for or headline %}
-    {% if pos %}
-    <div class="idea reveal">
-      <p class="eyebrow">The one idea you own</p>
-      <p class="own">{{ pos }}</p>
-    </div>
-    {% endif %}
-
-    <p class="today reveal">Where you are now: <b>{{ lk.get('posts_found', 0) }} LinkedIn posts</b>{% if lk.get('posts_found') %} ({{ lk.get('posts_last_90_days', 0) }} in the last 90 days){% endif %}, <b>{{ xx.get('posts_found', 0) }} on X</b> and <b>{{ 'some video' if has_video else 'no video' }}</b>. That is from public search, so the real numbers may be a little higher. Either way, people who look you up find very little.</p>
-
-    {% if topics %}
-    <ol class="topics reveal">
-      {% for t in topics %}
-      <li><span class="n">0{{ loop.index }}</span><div><h3>{{ t.name }}</h3><p>{{ t.what }}</p></div></li>
-      {% endfor %}
-    </ol>
-    {% endif %}
-    <p class="cadence reveal">Every week: <b>4 to 5 short videos</b>, <b>3 to 4 LinkedIn posts</b>, and X posts and replies <b>every day</b>.</p>
-  </div>
-</section>
-
 <!-- 4. your two weeks -->
 <section class="sec" id="weeks">
   <div class="wrap">
@@ -412,7 +443,7 @@
     <ol class="tl reveal">
       {% for step in timeline %}
       <li class="tl-row{{ ' you' if loop.index == 2 }}">
-        <div class="tl-when"><b>{{ step.weekday[:3] }}, {{ step.date }}</b><span>Day {{ step.day }}</span></div>
+        <div class="tl-when"><b data-off="{{ step.off }}">{{ step.weekday[:3] }}, {{ step.date }}</b><span>Day {{ step.day }}</span></div>
         <div class="tl-rail"><i></i></div>
         <div class="tl-what"><h3>{{ step.title }}</h3><p>{{ step.what }}</p></div>
       </li>
@@ -434,7 +465,7 @@
         <p class="who"><b>Yousef Helal</b>Founder of Gradon (YC F26) and Vendo (YC S26)</p>
       </div>
       <div class="shots reveal">
-        {% for shot in proof.shots[:2] %}<img src="{{ shot.src }}" alt="{{ shot.alt }}" loading="lazy">{% endfor %}
+        {% for shot in proof.shots[:3] %}<img src="{{ shot.src }}" alt="{{ shot.alt }}" loading="lazy">{% endfor %}
       </div>
     </div>
   </div>
@@ -453,7 +484,7 @@
         <li><b>Daily</b><span>X posts, for all 14 days</span></li>
         <li><b>Daily</b><span>replies on your posts</span></li>
       </ul>
-      <p class="also reveal"><b>Also included:</b> a recording kit, a profile rebuild, a Demo Day kit and an investor update draft.</p>
+      <p class="also reveal"><b>Also included:</b> {% if w27 %}a recording kit, a profile rebuild, a Demo Day kit and an investor update draft.{% else %}a recording kit and a profile rebuild.{% endif %}</p>
     </div>
 
     <aside class="deal reveal" aria-label="The pilot price">
@@ -461,7 +492,7 @@
       <p class="price">$1,000</p>
       <p class="sub">for the two weeks. Your time: 1 hour a week.</p>
       <div class="safe"><i aria-hidden="true">✓</i><p><b>Full refund</b>If you wouldn't post what we make, you get the whole $1,000 back.</p></div>
-      <a class="btn btn-primary" href="{{ start_url }}">Start my pilot on {{ start_short }}</a>
+      <a class="btn btn-primary" href="{{ start_url }}"><span>Start my pilot on <span data-start="short">{{ start_short }}</span></span></a>
       <div class="after">
         <p class="eyebrow">After two weeks</p>
         <p><b>Say stop on day 14</b> and it ends there. Stay and it becomes <b>Unmuted 90</b>: $4,000 a month for 90 days, with your $1,000 taken off the first month. After that it is month to month, with 30 days' notice.</p>
@@ -499,9 +530,9 @@
 <section class="final grain" id="start">
   <div class="wrap">
     <p class="eyebrow reveal">Next step</p>
-    <h2 class="reveal">Start on <em>{{ start_long }}</em></h2>
+    <h2 class="reveal">Start on <em data-start="long">{{ start_long }}</em></h2>
     <p class="sub reveal">Pilots start on Mondays. Your kit ships that day and you record that Thursday.</p>
-    <a class="btn btn-primary reveal" href="{{ start_url }}">Start my pilot on {{ start_short }}</a>
+    <a class="btn btn-primary reveal" href="{{ start_url }}"><span>Start my pilot on <span data-start="short">{{ start_short }}</span></span></a>
     <p class="micro reveal">Questions first? Reply to my email or <a href="{{ booking_url }}">pick 15 minutes</a>.</p>
   </div>
 </section>
@@ -510,10 +541,37 @@
 
 <footer>Made for {{ first_name }} by unmuted. · unmutedstudio.com</footer>
 
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="{{ start_url }}">Start my pilot on {{ start_short }}</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="{{ start_url }}"><span>Start my pilot on <span data-start="short">{{ start_short }}</span></span></a></div>
 
 <script>
 (function () {
+  // start dates never go stale: the page ships with the date it was made on, then works out
+  // the next free Monday now, and asks the site, which knows which weeks are already full.
+  var START = {{ start_iso|tojson }}, BLOCKED = {{ blocked_mondays|tojson }}, LEAD = 3;
+  var M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var W = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function localStart() {
+    var d = add(new Date(), LEAD); d.setHours(0, 0, 0, 0);
+    d = add(d, (8 - d.getDay()) % 7);
+    while (BLOCKED.indexOf(iso(d)) > -1) d = add(d, 7);
+    return d;
+  }
+  function setStart(d) {
+    document.querySelectorAll('[data-start="short"]').forEach(function (e) { e.textContent = M[d.getMonth()] + ' ' + d.getDate(); });
+    document.querySelectorAll('[data-start="long"]').forEach(function (e) { e.textContent = W[d.getDay()] + ', ' + M[d.getMonth()] + ' ' + d.getDate(); });
+    document.querySelectorAll('[data-off]').forEach(function (e) {
+      var x = add(d, +e.getAttribute('data-off')); e.textContent = W[x.getDay()].slice(0, 3) + ', ' + M[x.getMonth()] + ' ' + x.getDate();
+    });
+  }
+  var mine = localStart();
+  if (iso(mine) > START) setStart(mine);
+  if (window.fetch) fetch('/api/pilot-checkout?peek=1').then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && /^\d{4}-\d{2}-\d{2}$/.test(j.start)) setStart(parse(j.start)); }).catch(function () {});
+  if (/[?&]pilot=paid/.test(location.search)) document.getElementById('paid').hidden = false;
+
   var pill = document.getElementById('pill');
   var mbar = document.getElementById('mbar');
   var hero = document.querySelector('.hero');

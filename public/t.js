@@ -71,7 +71,7 @@
       if (!el) return;
       var href = el.getAttribute("href") || "";
       var text = (el.textContent || "").trim().slice(0, 60);
-      if (/#book|\/start|cal\.com/.test(href) || /book a/i.test(text)) {
+      if (/#book|\/start|cal\.com|pilot-checkout/.test(href) || /book a|start my pilot/i.test(text)) {
         send("book_click", { detail: text });
       } else if (el.classList.contains("copy-btn")) {
         send("copy", { detail: el.getAttribute("data-copy") || text });
