@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight, Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import SkipLink from "@/components/SkipLink";
 import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
@@ -13,27 +13,36 @@ import { SITE_URL } from "@/lib/site";
 import { BRAND, PRICE_LINE, PILOT_LINE } from "@/lib/offer";
 import "./globals.css";
 
-/* three typefaces, each with one job, all self-hosted by Next.js:
+/* three typefaces, each with one job, all self-hosted from app/fonts:
    Inter Tight: headlines and big numbers (500, tight tracking).
    Instrument Serif (italic): the one elegant phrase inside a headline.
    Inter: body copy and small labels. */
-const inter = Inter({
+/* the .woff2 files are the exact latin files Google Fonts served, copied
+   into app/fonts so no build or visitor ever fetches Google. Inter and Inter
+   Tight are variable fonts; the 400 600 range keeps 700 and up clamped to 600,
+   as before. Fallback metrics match the old Google setup (Arial / Times). */
+const inter = localFont({
+  src: [{ path: "./fonts/Inter-latin-variable.woff2", weight: "400 600", style: "normal" }],
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const interTight = Inter_Tight({
+const interTight = localFont({
+  src: [{ path: "./fonts/InterTight-latin-variable.woff2", weight: "400 600", style: "normal" }],
   variable: "--font-tight",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const instrument = Instrument_Serif({
+const instrument = localFont({
+  src: [
+    { path: "./fonts/InstrumentSerif-latin-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/InstrumentSerif-latin-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const SITE_TITLE = `${BRAND.name}: content team for YC founders, before and after Demo Day`;
