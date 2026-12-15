@@ -55,7 +55,7 @@ export const PILOT = {
   /** what happens in the minutes after paying */
   afterPay: [
     "Your pilot page opens straight away, with your start date and receipt.",
-    "You book your Thursday recording hour on it, and answer four short questions.",
+    "You book your onboarding call on it, and answer four short questions.",
     "Abhinav emails you within a minute. Everything after that comes by email.",
   ],
   /** how recording works: no kit, no shipping */
@@ -74,7 +74,7 @@ export const PILOT = {
   ],
   /** the same two weeks in short steps, for pages without real dates */
   timeline: [
-    { when: "Before day 1", what: "You pay the $1,000 and get your Monday start. You book your Thursday recording hour and answer four short questions." },
+    { when: "Before day 1", what: "You pay the $1,000 and get your Monday start. You book your onboarding call and answer four short questions." },
     { when: "Week 1", what: "Your profile rebuild and your scripts. On Thursday you record for one hour on your own phone or laptop while we direct you live." },
     { when: "Weeks 1 and 2", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
     { when: "Week 2", what: "Your second recording hour, scripted and directed the same way." },

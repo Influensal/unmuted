@@ -3,7 +3,7 @@
    Stripe sends founders here straight after paying, and every pilot email links back to it,
    so it is never lost. It is theirs for the whole two weeks:
    - "You're in": payment received, the start Monday, the receipt.
-   - Step 1: book the Thursday recording hour. The Cal.com calendar is on the page, opened on
+   - Step 1: book the onboarding call (Thursday, the first recording). The Cal.com calendar is on the page, opened on
      the right Thursday, with their name and email filled in.
    - Step 2: four short questions, pre-filled from their plan page when there is one.
    - The two weeks with real dates, and once the pilot runs, "Today" at the top.
@@ -252,7 +252,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   }
 
   const timeline = [
-    { date: weekdayDate(paidAt), title: "You paid", what: "Done. Book Thursday and answer the questions below, and you're set.", you: true, done: true },
+    { date: weekdayDate(paidAt), title: "You paid", what: "Done. Book your onboarding call and answer the questions below, and you're set.", you: true, done: true },
     { date: weekdayDate(addDays(start, -3)), title: "Your week-one plan", what: "An email with your first week, day by day, and your Thursday time.", you: false },
     ...PILOT.days.map((d) => ({ date: weekdayDate(addDays(start, d.day)), title: d.title, what: d.what, you: d.you, done: running ? d.day < offset : over })),
   ];
@@ -286,7 +286,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
         ? `<p class="lede">This page follows your pilot day by day. The links in Abhinav's emails all lead back here.</p>`
         : `<p class="lede">Two things left, about five minutes in all. Then the rest is on us.</p>
     <ol class="checklist" aria-label="What's left">
-      <li id="chk-book" class="${bookedAt ? "done" : ""}"><a href="#book"><i aria-hidden="true"></i><span>Book your recording hour</span></a></li>
+      <li id="chk-book" class="${bookedAt ? "done" : ""}"><a href="#book"><i aria-hidden="true"></i><span>Book your onboarding call</span></a></li>
       <li id="chk-intake" class="${answered ? "done" : ""}"><a href="#intake"><i aria-hidden="true"></i><span>Four short questions</span></a></li>
     </ol>`
     }
@@ -304,12 +304,12 @@ ${
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow reveal">Step 1</p>
-      <h2 class="reveal">Book your hour for <em>${esc(longDate(thursday))}.</em></h2>
+      <h2 class="reveal">Book your onboarding call <em>for ${esc(longDate(thursday))}.</em></h2>
       <p class="lede reveal">One hour, on your own phone or laptop. No kit, no studio. We send the scripts the day before and direct you live. The first 10 minutes we set up your frame and sound together.</p>
     </div>
     <div class="booked reveal" id="booked" ${bookedAt ? "" : "hidden"}>
       <i aria-hidden="true">✓</i>
-      <div><p><b>You're booked</b><span id="booked-when"></span>.</p><p class="note">The calendar invite is in your inbox. To move it, use the link in that email.</p></div>
+      <div><p><b>Your onboarding call is booked</b><span id="booked-when"></span>.</p><p class="note">The calendar invite is in your inbox. To move it, use the link in that email.</p></div>
     </div>
     <div class="calbox reveal" id="calbox" ${bookedAt ? "hidden" : ""}>
       <div id="cal-inline" class="cal-inline"><p class="cal-wait">Opening the calendar…</p></div>

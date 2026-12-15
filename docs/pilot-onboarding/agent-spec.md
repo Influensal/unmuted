@@ -62,7 +62,7 @@ Hi {first},
 Thanks, your $1,000 came through. Your pilot starts Monday, {start}.
 
 Two things on your page, about five minutes:
-1. Book your first recording hour (Thursday, {thursday})
+1. Book your onboarding call (Thursday, {thursday})
 2. Four short questions, so the first scripts sound like you
 
 {page}
@@ -80,7 +80,7 @@ Holiday version (paid Dec 21 to Jan 1): add before the sign-off:
 
 ### Email 2
 ```
-One thing left: pick your Thursday hour for {thursday}, so your scripts are ready for it.
+One thing left: book your onboarding call for {thursday}, so your scripts are ready for it.
 {page}
 
 Abhinav

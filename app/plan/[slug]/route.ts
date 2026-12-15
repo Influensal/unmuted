@@ -341,7 +341,7 @@ ${pieces.length ? `<section class="sec alt" id="content">
       <div class="after">
         <p class="eyebrow">After you pay</p>
         <ol class="steps">
-          <li><span><b>Book your Thursday hour</b> and answer four short questions, on your own pilot page. About five minutes.</span></li>
+          <li><span><b>Book your onboarding call</b> and answer four short questions, on your own pilot page. About five minutes.</span></li>
           <li><span><b>Your scripts arrive ${esc(long(addDays(start, 2)))}.</b> You record the next day.</span></li>
           <li><span><b>Your first posts go out ${esc(long(addDays(start, 4)))}</b>, after you approve them.</span></li>
         </ol>
