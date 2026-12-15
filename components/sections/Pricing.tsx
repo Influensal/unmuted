@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { PLAN, PILOT, MONTHLY_TILES, BONUSES, GUARANTEES, LINKS, usd } from "@/lib/offer";
-import { Chevron, Eyebrow, H2, em } from "../premium";
+import { PLAN, PILOT, MONTHLY_TILES, BONUSES, GUARANTEES, LINKS, CTA, usd } from "@/lib/offer";
+import { Eyebrow, H2, em } from "../premium";
+import PilotButton from "../PilotButton";
 
 /* one plan, one way in, and what we guarantee. Every number comes from
    lib/offer.ts. `bare`: just the cards, for /pricing, where the page's own
@@ -58,13 +59,13 @@ export default function Pricing({ bare = false }: { bare?: boolean }) {
           <span className="up-display text-[3.6rem] sm:text-[4.4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</span>
           <span style={{ color: "var(--mute)" }}>once</span>
         </p>
-        <p className="mt-3" style={{ color: "var(--mute)" }}>{`${PILOT.recordingHours} recording hours. Your kit ships first.`}</p>
+        <p className="mt-3" style={{ color: "var(--mute)" }}>{`${PILOT.recordingHours} recording hours, on your own phone or laptop.`}</p>
         <div className="my-9 h-px" style={{ background: "var(--line)" }} />
         <p className="leading-relaxed">{PILOT.refund}</p>
         <p className="mt-3 leading-relaxed" style={{ color: "var(--mute)" }}>{PILOT.rollover}</p>
         <div className="flex-1" />
-        <Link href={LINKS.pilotStart} className="up-btn up-btn-light mt-10 justify-center px-6 py-4">Start the pilot <Chevron /></Link>
-        <Link href={LINKS.call} className="up-link mt-4 text-center text-[0.92rem]">or book a 20-min call</Link>
+        <PilotButton className="mt-10 py-4" />
+        <Link href={LINKS.call} className="up-link mt-4 text-center text-[0.92rem]">or {CTA.call.toLowerCase()}</Link>
       </article>
     </div>
 

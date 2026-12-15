@@ -9,40 +9,16 @@ export const em = (s: string) => <em className="up-serif">{s}</em>;
 export { default as Chevron } from "./Chevron";
 
 /* the signature: a sound wave drawn in fine lines. Homepage hero + close only,
-   never behind text. */
-export function Waveform({ id, lines = 64, height = 560 }: { id: string; lines?: number; height?: number }) {
-  const W = 1600;
-  const cy = height / 2;
-  const paths: { d: string; o: number }[] = [];
-  for (let i = 0; i < lines; i++) {
-    const t = i / (lines - 1);
-    const offset = (t - 0.5) * 70;
-    const phase = t * Math.PI * 2.4;
-    const freq = 0.0085 + 0.0018 * Math.sin(t * 5);
-    let d = "";
-    for (let x = 0; x <= W; x += 10) {
-      const env = Math.exp(-Math.pow((x - W * 0.52) / 430, 2));
-      const amp = (40 + 150 * env) * (0.55 + 0.45 * Math.sin(t * Math.PI));
-      const y = cy + offset * (1 - env * 0.6) + amp * Math.sin(x * freq + phase) * env;
-      d += `${x === 0 ? "M" : "L"}${x},${y.toFixed(1)}`;
-    }
-    paths.push({ d, o: 0.12 + 0.5 * Math.sin(t * Math.PI) });
-  }
+   never behind text. The lines are drawn once into public/waves/ (by
+   scripts/make-waveforms.mjs), one file per theme, so pages carry a small
+   cached image instead of ~100 KB of inline paths. Only the file for the
+   current theme loads (the other one is display:none and lazy). */
+export function Waveform({ name }: { name: "hero" | "close" }) {
   return (
-    <svg viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="xMidYMid slice" className="up-wave absolute inset-0 h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}-g`} x1="0" x2="1">
-          <stop offset="0" style={{ stopColor: "var(--w1)", stopOpacity: 0 }} />
-          <stop offset="0.35" style={{ stopColor: "var(--w2)" }} />
-          <stop offset="0.55" style={{ stopColor: "var(--w3)" }} />
-          <stop offset="0.75" style={{ stopColor: "var(--w2)" }} />
-          <stop offset="1" style={{ stopColor: "var(--w1)", stopOpacity: 0 }} />
-        </linearGradient>
-      </defs>
-      {paths.map((p, i) => (
-        <path key={i} d={p.d} fill="none" stroke={`url(#${id}-g)`} strokeWidth="0.7" strokeOpacity={p.o} />
-      ))}
-    </svg>
+    <>
+      <img src={`/waves/${name}-dark.svg`} alt="" aria-hidden="true" loading="lazy" decoding="async" className="up-wave up-wave-dark absolute inset-0 h-full w-full object-cover" />
+      <img src={`/waves/${name}-light.svg`} alt="" aria-hidden="true" loading="lazy" decoding="async" className="up-wave up-wave-light absolute inset-0 h-full w-full object-cover" />
+    </>
   );
 }
 

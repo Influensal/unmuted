@@ -7,7 +7,7 @@ import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { PILOT, BRAND, usd } from "@/lib/offer";
 
 const TITLE = "Start the pilot or book a call";
-const DESC = `Two ways to start with ${BRAND.name}: a ${PILOT.weeks}-week pilot for ${usd(PILOT.price)}, refunded if you wouldn't post the work, or a 20-minute call first.`;
+const DESC = `Two ways to start with ${BRAND.name}: a ${PILOT.weeks}-week pilot for ${usd(PILOT.price)}, refunded if you wouldn't post the work, or a 15-minute call first.`;
 
 export const metadata: Metadata = {
   title: TITLE,

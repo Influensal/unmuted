@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import PilotButton from "./PilotButton";
 import { usePathname } from "next/navigation";
 import { CTA, LINKS } from "@/lib/offer";
 
@@ -39,6 +40,10 @@ export default function MobileCTABar() {
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
       }`}
     >
+      {pathname === "/pilot" ? (
+        // on the pilot page itself, the bar opens checkout
+        <PilotButton className="w-full py-3.5 text-[0.95rem]" />
+      ) : (
       <Link
         href={LINKS.pilot}
         className="up-btn up-btn-light w-full justify-center py-3.5 text-[0.95rem]"
@@ -46,6 +51,7 @@ export default function MobileCTABar() {
       >
         {CTA.pilot}
       </Link>
+      )}
     </div>
   );
 }

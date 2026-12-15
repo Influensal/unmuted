@@ -41,7 +41,7 @@ const COPY = {
   time: `One recorded hour a week, plus a ${FOUNDER_TIME.approvalMinutes}-minute approval. Scripts arrive by ${FOUNDER_TIME.scriptsBy}. ${FOUNDER_TIME.async}`,
   cost: `${price} a month for ${PLAN.termDays} days, then month to month with ${PLAN.noticeDays} days' notice. No setup fee. You can start with a ${PILOT.weeks}-week pilot for ${pilotPrice}. If you wouldn't post what we make, you get it back. If you stay, it comes off month one.`,
   locked: `For ${PLAN.termDays} days, then it's month to month with ${PLAN.noticeDays} days' notice. You own everything we make, even if you stop.`,
-  about: `You record one hour a week, on a kit we send you. We write, edit, post and reply on LinkedIn and X, in your voice. You approve each week in ${FOUNDER_TIME.approvalMinutes} minutes. Everything else is async.`,
+  about: `You record one hour a week, on your own phone or laptop. We write, edit, post and reply on LinkedIn and X, in your voice. You approve each week in ${FOUNDER_TIME.approvalMinutes} minutes. Everything else is async.`,
 };
 
 const faq = (q: string, a: string) =>

@@ -541,6 +541,9 @@ a:hover > .up-chev {
   animation: up-breathe 9s ease-in-out infinite;
   transform-origin: 50% 50%;
 }
+.up-wave-light { display: none; }
+[data-theme="light"] .up-wave-dark { display: none; }
+[data-theme="light"] .up-wave-light { display: block; }
 @keyframes up-breathe {
   0%, 100% { transform: scaleY(1) translateX(0); }
   50% { transform: scaleY(1.08) translateX(-1.2%); }

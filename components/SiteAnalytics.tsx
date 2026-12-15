@@ -8,7 +8,8 @@ import { track } from "@vercel/analytics";
    events the rebuild plan asks for. One listener on the document covers
    every pilot and call button on every page, so no button needs wiring:
 
-     pilot_click   any link to /pilot or /start?path=pilot (or checkout)
+     pilot_click     any link to /pilot or /start?path=pilot
+     checkout_click  any link that opens the pilot's Stripe checkout
      call_click    any link to /start?path=call
      video_play    the Yousef Helal testimonial starts playing */
 export default function SiteAnalytics() {
@@ -18,7 +19,9 @@ export default function SiteAnalytics() {
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
       const where = window.location.pathname;
-      if (href === "/pilot" || href.includes("path=pilot")) {
+      if (href.includes("/api/pilot-checkout")) {
+        track("checkout_click", { from: where, label: a.textContent?.trim().slice(0, 60) ?? "" });
+      } else if (href === "/pilot" || href.includes("path=pilot")) {
         track("pilot_click", { from: where, label: a.textContent?.trim().slice(0, 60) ?? "" });
       } else if (href.includes("path=call")) {
         track("call_click", { from: where });

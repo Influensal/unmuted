@@ -9,8 +9,8 @@
 
 /* ——— open TODOs: fill these in and every page picks them up ——— */
 export const TODO = {
-  /** TODO_PILOT_CHECKOUT_URL: where "Start the pilot" pays. Until set, the
-      pilot button goes to /start?path=pilot (book the pilot start date). */
+  /** Override for where "Start the pilot" pays. Null = our own Stripe checkout
+      at /api/pilot-checkout?src=site. */
   pilotCheckoutUrl: null as string | null,
 };
 
@@ -39,19 +39,47 @@ export const PILOT = {
   weeks: 2,
   recordingHours: 2,
   startDay: "Monday",
+  /** how many pilots start each week (the agent's database enforces the same number) */
+  perWeek: 2,
   /** refund rule, in plain words */
   refund: "If you wouldn't post what we make, you get the full $1,000 back.",
-  /** what happens on day 14 */
-  rollover: "On day 14 it rolls into Unmuted 90 unless you say stop. The $1,000 comes off month one.",
-  shipsFirst: "Your recording kit ships first.",
-  /** the two weeks, step by step (from the offer doc) */
+  /** what happens on day 14 (nothing is ever charged automatically) */
+  rollover: "On day 14 you decide. Stay, and it becomes Unmuted 90 with the $1,000 off month one. Stop, and that's it.",
+  /** what goes out under the founder's name in the two weeks (same as the plan pages) */
+  gets: [
+    { figure: "8 to 10", label: "short videos, edited and captioned" },
+    { figure: "6 to 8", label: "LinkedIn posts" },
+    { figure: "Daily", label: "X posts, all 14 days" },
+    { figure: "Daily", label: "replies on your posts" },
+  ],
+  /** what happens in the minutes after paying */
+  afterPay: [
+    "Your pilot page opens straight away, with your start date and receipt.",
+    "You book your Thursday recording hour on it, and answer four short questions.",
+    "Abhinav emails you within a minute. Everything after that comes by email.",
+  ],
+  /** how recording works: no kit, no shipping */
+  recording: "You record on your own phone or laptop, on a video call where we direct you live.",
+  /** the two weeks, day by day. `day` counts from the start Monday (0 = Monday of week 1).
+      Every page (/pilot, the plan pages, the founder's pilot page) reads this list. */
+  days: [
+    { day: 1, title: "Your profile rebuild", what: "New LinkedIn headline, About and banner, and your X bio, ready to approve.", you: false },
+    { day: 2, title: "Your scripts arrive", what: "Scripts and talking points for tomorrow, written from what you already say.", you: false },
+    { day: 3, title: "You record for one hour", what: "On your phone or laptop, on a call where we direct you live. The first 10 minutes we set up your frame and sound together.", you: true },
+    { day: 4, title: "Your first posts", what: "Written posts go out after you approve them in one link, about 10 minutes.", you: false },
+    { day: 7, title: "Your first videos", what: "Edited, captioned videos to approve. Posting and replies run every day from here.", you: false },
+    { day: 10, title: "Your second recording hour", what: "Scripted and directed the same way.", you: true },
+    { day: 11, title: "One-page recap", what: "What went out, what people responded to, and what we'd do next.", you: false },
+    { day: 13, title: "You decide", what: "Stay, and it becomes Unmuted 90 with your $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back.", you: true },
+  ],
+  /** the same two weeks in short steps, for pages without real dates */
   timeline: [
-    { when: "Before day 1", what: "You pay the $1,000 and pick a Monday start. Your recording kit ships, and we set up one shared channel." },
-    { when: "Week 1", what: "A short call to set up your frame on the kit. Scripts arrive by Thursday. You record your first directed hour." },
+    { when: "Before day 1", what: "You pay the $1,000 and get your Monday start. You book your Thursday recording hour and answer four short questions." },
+    { when: "Week 1", what: "Your profile rebuild and your scripts. On Thursday you record for one hour on your own phone or laptop while we direct you live." },
     { when: "Weeks 1 and 2", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
     { when: "Week 2", what: "Your second recording hour, scripted and directed the same way." },
-    { when: "Day 10", what: "A one-page recap: what shipped, the best piece, and next month's plan." },
-    { when: "Day 14", what: "You decide. Stay, and it rolls into Unmuted 90 with the $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back." },
+    { when: "Day 12", what: "A one-page recap: what shipped, the best piece, and next month's plan." },
+    { when: "Day 14", what: "You decide. Stay, and it becomes Unmuted 90 with the $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back." },
   ],
 };
 
@@ -68,7 +96,7 @@ export const ABOUT = {
 
 export const FOUNDER_TIME = {
   recordingHoursPerWeek: 1,
-  scriptsBy: "Thursday",
+  scriptsBy: "Wednesday",
   approvalMinutes: 10,
   async: "Everything else is async, in one shared channel and by voice note.",
 };
@@ -91,12 +119,8 @@ export const MONTHLY_TILES = [
   { figure: "1 page", label: "monthly report", detail: "what worked, what changes next" },
 ];
 
-/** the four named bonuses */
+/** the named bonuses */
 export const BONUSES = [
-  {
-    name: "Recording kit",
-    detail: "A mic, a light and a phone mount, shipped in week one, plus a short call to set up your frame.",
-  },
   {
     name: "Profile rebuild",
     detail: "Your LinkedIn headline, About and banner, and your X bio, done in week one.",
@@ -122,7 +146,8 @@ export const GUARANTEES = [
   },
 ];
 
-export const CAPACITY = { min: 3, max: 4 };
+/** pilots that can start in one week (kept in step with PILOT.perWeek) */
+export const CAPACITY = { perWeek: 2 };
 
 /** left out on purpose (each costs a lot to deliver or can't be promised honestly) */
 export const NOT_INCLUDED = [
@@ -144,7 +169,7 @@ export const KEY_DATE = {
 /** the 4 steps of a normal week */
 export const WEEK_STEPS: { when: string; title: string; who: "you" | "us"; short: string; body: string }[] = [
   {
-    when: "by Thursday",
+    when: "by Wednesday",
     title: "Your scripts arrive",
     who: "us",
     short: "Written from what you already say on calls.",
@@ -155,7 +180,7 @@ export const WEEK_STEPS: { when: string; title: string; who: "you" | "us"; short
     title: "You record",
     who: "you",
     short: "One hour on camera. We direct you live.",
-    body: "One sitting, on the kit we send you. We direct you live for the first few weeks.",
+    body: "One sitting, on your own phone or laptop. We direct you live on a video call.",
   },
   {
     when: `${FOUNDER_TIME.approvalMinutes} minutes`,
@@ -179,19 +204,30 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const PRICE_LINE = `${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm}`;
 export const TERMS_LINE = `${PRICE_LINE} with ${PLAN.noticeDays} days' notice.`;
 export const PILOT_LINE = `${PILOT.weeks}-week pilot for ${usd(PILOT.price)}`;
-export const CAPACITY_LINE = `Pilots start ${PILOT.startDay}s. We take ${CAPACITY.min} to ${CAPACITY.max} new founders a month.`;
+export const CAPACITY_LINE = `Pilots start ${PILOT.startDay}s. We start ${CAPACITY.perWeek} founders a week.`;
+
+/* ——— Cal.com (all on the unmuted account) ——— */
+export const CAL = {
+  /** the short "talk first" call */
+  call: "unmuted/unmuted",
+  callMinutes: 15,
+  /** the pilot's recording hour. Swap for a Thursdays-only "pilot-recording" event
+      once it exists on Cal.com (or set CAL_RECORDING_LINK on Vercel). */
+  recording: "unmuted/60-min-meeting",
+};
 
 /* ——— where the buttons go ——— */
 export const LINKS = {
   /** site-wide main button: the page that explains the pilot */
   pilot: "/pilot",
-  /** where you actually start: checkout once set, else book the start date */
-  pilotStart: TODO.pilotCheckoutUrl ?? "/start?path=pilot",
+  /** where you actually start: Stripe checkout for the pilot (falls back to /start
+      on the server if Stripe isn't set up) */
+  pilotStart: TODO.pilotCheckoutUrl ?? "/api/pilot-checkout?src=site",
   call: "/start?path=call",
 };
 
 export const CTA = {
   pilot: `Start the ${PILOT.weeks}-week pilot (${usd(PILOT.price)})`,
   pilotShort: "Start your pilot",
-  call: "Book a 20-min call",
+  call: `Book a ${CAL.callMinutes}-min call`,
 };

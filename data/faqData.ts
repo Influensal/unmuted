@@ -84,20 +84,28 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
     items: [
       TRIAL,
       {
+        q: "What happens right after I pay?",
+        a: PILOT.afterPay.join(" "),
+      },
+      {
+        q: "Do I need any equipment?",
+        a: `No. ${PILOT.recording} A quiet room and a window in front of you is enough. We set up your frame and sound together in the first 10 minutes.`,
+      },
+      {
         q: "What if I don't like what you make?",
         a: `You get your money back. ${PILOT.refund}`,
       },
       {
         q: "What happens after the pilot?",
-        a: PILOT.rollover.replace(/^On day 14 it/, `On day 14 the pilot`),
+        a: `${PILOT.rollover} Nothing is charged automatically.`,
       },
       {
         q: "When can I start?",
-        a: `On a ${PILOT.startDay}. Pilots start every ${PILOT.startDay}, and ${lower(PILOT.shipsFirst)}`,
+        a: `On a ${PILOT.startDay}. Pilots start every ${PILOT.startDay}, and you record that Thursday. The next free ${PILOT.startDay} is shown on the pilot button.`,
       },
       {
         q: "How many founders do you take?",
-        a: `${CAPACITY.min} to ${CAPACITY.max} new founders a month. Each one gets a directed recording hour every week, so that's our real limit.`,
+        a: `${CAPACITY.perWeek} new founders a week. Each one gets a directed recording hour every week, so that's our real limit.`,
       },
     ],
   },
@@ -108,7 +116,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       TIME,
       {
         q: "Do I really have to be on camera?",
-        a: "Yes. Founder video is what builds trust, so we don't use AI avatars. It's one hour, on the kit we send you, reading scripts we write.",
+        a: "Yes. Founder video is what builds trust, so we don't use AI avatars. It's one hour on your own phone or laptop, reading scripts we write, while we direct you live.",
       },
       {
         q: "When do my scripts arrive?",

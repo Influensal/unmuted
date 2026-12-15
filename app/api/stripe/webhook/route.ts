@@ -1,16 +1,27 @@
-/* Stripe webhook: a paid $1,000 pilot from a plan page.
+/* Stripe webhook for the $1,000 pilot.
 
-   On checkout.session.completed (paid), records the pilot in the agent's database through
-   record_pilot: the pilot row, the slot taken, the founder set to pilot_paid, their remaining
-   outreach cancelled and a payment alert queued. Then it asks the agent to send that alert to
-   Telegram straight away (the agent's hourly check sends it if that call fails).
+   checkout.session.completed / async_payment_succeeded (paid)
+     Records the pilot through record_pilot: the pilot row, the week's slot, the founder set to
+     pilot_paid, their outreach cancelled and a loud payment alert. A pilot bought on the
+     website's own /pilot page has no slug and is recorded by email. If the start Monday is
+     missing, the next free one is used, so a paid pilot is never dropped. Then the extra
+     details (name, company, country) go in through pilot_event, and the agent is asked to
+     send the alert to Telegram straight away.
+   checkout.session.expired             an abandoned checkout: quiet alert (and the agent's
+                                         optional "anything I can answer?" email)
+   checkout.session.async_payment_failed  quiet alert
+   charge.refunded                       marks the pilot refunded, which frees its slot
+   charge.dispute.created                loud alert
 
-   Needs STRIPE_WEBHOOK_SECRET (to check the call really came from Stripe) and
-   PILOT_WRITER_TOKEN (to write the pilot). AGENT_ALERT_URL and AGENT_ALERT_SECRET are
-   optional. The signature is checked by hand with Node's crypto: no extra package. */
+   Only our own payments are handled (metadata kind=pilot, or a slug from older checkouts);
+   anything else on the Stripe account is ignored. record_pilot failing returns 500 so Stripe
+   retries; the other events never block Stripe.
+
+   Needs STRIPE_WEBHOOK_SECRET and PILOT_WRITER_TOKEN. AGENT_ALERT_URL and AGENT_ALERT_SECRET
+   are optional. The signature is checked by hand with Node's crypto: no extra package. */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import { SLUG, isMonday, pingAgent, recordPilot } from "../../_pilot/shared";
+import { SLUG, isMonday, nextStart, pilotRpc, pingAgent, recordPilot, stripeGet } from "../../_pilot/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +42,49 @@ function verified(body: string, header: string | null, secret: string): boolean 
 
 type Session = {
   id: string;
+  object: "checkout.session";
   payment_status?: string;
   amount_total?: number | null;
   client_reference_id?: string | null;
   metadata?: Record<string, string>;
-  customer_details?: { email?: string | null } | null;
+  customer_details?: { email?: string | null; name?: string | null; address?: { country?: string | null } | null } | null;
+  custom_fields?: { key: string; text?: { value?: string | null } | null }[];
 };
+type Charge = { id: string; object: "charge"; payment_intent?: string | null; amount?: number; amount_refunded?: number; refunded?: boolean };
+type Dispute = { id: string; object: "dispute"; payment_intent?: string | null; amount?: number; reason?: string | null };
+
+const isOurs = (s: Session) => s.metadata?.kind === "pilot" || SLUG.test(s.metadata?.slug || s.client_reference_id || "");
+
+/** The checkout session behind a payment, so refunds and disputes find their pilot. */
+async function sessionFor(paymentIntent: string | null | undefined): Promise<Session | null> {
+  if (!paymentIntent) return null;
+  const list = await stripeGet<{ data: Session[] }>(`checkout/sessions?payment_intent=${encodeURIComponent(paymentIntent)}&limit=1`);
+  const s = list?.data?.[0];
+  return s && isOurs(s) ? s : null;
+}
+
+async function paid(s: Session, test: boolean): Promise<Response> {
+  const raw = s.metadata?.slug || s.client_reference_id || "";
+  const slug = SLUG.test(raw) ? raw : null;
+  const start = isMonday(s.metadata?.pilot_start || "") ? s.metadata!.pilot_start : await nextStart();
+  try {
+    await recordPilot({ session: s.id, slug, start, email: s.customer_details?.email ?? null, test });
+  } catch {
+    return new Response("could not store", { status: 500 }); // Stripe retries
+  }
+  await pilotRpc("pilot_event", {
+    p_payment_id: s.id,
+    p_kind: "details",
+    p_data: {
+      name: s.customer_details?.name ?? null,
+      company: s.custom_fields?.find((f) => f.key === "company")?.text?.value ?? null,
+      country: s.customer_details?.address?.country ?? null,
+      source: s.metadata?.source ?? (slug ? "plan" : "site"),
+    },
+  });
+  await pingAgent();
+  return new Response("ok", { status: 200 });
+}
 
 export async function POST(req: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -47,29 +95,50 @@ export async function POST(req: Request) {
     return new Response("bad signature", { status: 400 });
   }
 
-  const event = JSON.parse(body) as { type: string; livemode?: boolean; data: { object: Session } };
-  if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
-    return new Response("ignored", { status: 200 });
-  }
+  const event = JSON.parse(body) as { type: string; livemode?: boolean; data: { object: Session | Charge | Dispute } };
+  const test = event.livemode === false;
+  const o = event.data.object;
 
-  const s = event.data.object;
-  const slug = s.metadata?.slug || s.client_reference_id || "";
-  const start = s.metadata?.pilot_start || "";
-  if (s.payment_status !== "paid" || !SLUG.test(slug) || !isMonday(start)) {
-    return new Response("ignored", { status: 200 });
+  switch (event.type) {
+    case "checkout.session.completed":
+    case "checkout.session.async_payment_succeeded": {
+      const s = o as Session;
+      if (!isOurs(s) || s.payment_status !== "paid") return new Response("ignored", { status: 200 });
+      return paid(s, test);
+    }
+    case "checkout.session.expired":
+    case "checkout.session.async_payment_failed": {
+      const s = o as Session;
+      if (!isOurs(s)) return new Response("ignored", { status: 200 });
+      await pilotRpc("pilot_event", {
+        p_payment_id: s.id,
+        p_kind: event.type === "checkout.session.expired" ? "abandoned" : "payment_failed",
+        p_data: { slug: s.metadata?.slug ?? null, email: s.customer_details?.email ?? null, name: s.customer_details?.name ?? null, test },
+      });
+      await pingAgent();
+      return new Response("ok", { status: 200 });
+    }
+    case "charge.refunded": {
+      const c = o as Charge;
+      const s = await sessionFor(c.payment_intent);
+      if (!s) return new Response("ignored", { status: 200 });
+      await pilotRpc("pilot_event", {
+        p_payment_id: s.id,
+        p_kind: "refunded",
+        p_data: { amount_refunded: c.amount_refunded ?? null, full: !!c.refunded },
+      });
+      await pingAgent();
+      return new Response("ok", { status: 200 });
+    }
+    case "charge.dispute.created": {
+      const d = o as Dispute;
+      const s = await sessionFor(d.payment_intent);
+      if (!s) return new Response("ignored", { status: 200 });
+      await pilotRpc("pilot_event", { p_payment_id: s.id, p_kind: "dispute", p_data: { amount: d.amount ?? null, reason: d.reason ?? null } });
+      await pingAgent();
+      return new Response("ok", { status: 200 });
+    }
+    default:
+      return new Response("ignored", { status: 200 });
   }
-
-  try {
-    await recordPilot({
-      session: s.id,
-      slug,
-      start,
-      email: s.customer_details?.email ?? null,
-      test: event.livemode === false,
-    });
-  } catch {
-    return new Response("could not store", { status: 500 }); // Stripe retries
-  }
-  await pingAgent();
-  return new Response("ok", { status: 200 });
 }

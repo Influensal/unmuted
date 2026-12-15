@@ -70,9 +70,9 @@ export default function HowItWorksPage() {
           <h2>How is the recording directed?</h2>
           <p className="answer">Live, on a call, for the first few weeks.</p>
           <p>
-            You record on the kit we ship: a mic, a light and a phone mount.
-            We set up your frame on a short call, then direct each take until
-            it sounds like you on a good day.
+            You record on your own phone or laptop. No kit, no studio. We
+            spend the first 10 minutes setting up your frame and sound with
+            you, then direct each take until it sounds like you on a good day.
           </p>
 
           <h2>What happens between recordings?</h2>

@@ -2,12 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
+import { CAL } from "@/lib/offer";
 
 const CAL_NAMESPACE = "unmuted";
-/* the Cal username/event slug. The account name and logo people see on the
-   booking page, and the event length (20 min), are set in Cal itself, not
-   here. If the Cal username is ever renamed, update this to match. */
-const CAL_LINK = "influensal/unmuted";
+/* the Cal username/event slug lives in lib/offer.ts (CAL.call). The account
+   name, logo and event length are set in Cal itself. */
+const CAL_LINK = CAL.call;
 
 
 

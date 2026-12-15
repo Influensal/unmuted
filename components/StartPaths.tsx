@@ -3,20 +3,17 @@
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import StartForm from "./StartForm";
-import { PILOT, TODO, CTA, usd } from "@/lib/offer";
+import PilotButton from "./PilotButton";
+import { PILOT, CTA, usd } from "@/lib/offer";
 
 type Path = "pilot" | "call";
+/* only the call opens a calendar here; the pilot card goes straight to checkout */
 
 const ON_THE_CALL = [
   "We look at what you're posting today, if anything.",
   "We map your first month: topics, formats, channels.",
   "You decide. No follow-up emails if it's a no.",
 ];
-
-const NOTES: Record<Path, string> = {
-  pilot: `Wants to start the ${PILOT.weeks}-week pilot (${usd(PILOT.price)}).`,
-  call: "",
-};
 
 function Card({
   active,
@@ -51,6 +48,7 @@ function Paths() {
   const [path, setPath] = useState<Path | null>(
     fromUrl === "pilot" || fromUrl === "call" ? fromUrl : null,
   );
+  const showCal = path === "call";
 
   const pick = (p: Path) => {
     setPath(p);
@@ -71,28 +69,13 @@ function Paths() {
           </p>
           <p className="mt-4 text-fog">
             {PILOT.recordingHours} recording hours and about two weeks of content,
-            made and posted. {PILOT.shipsFirst}
+            made and posted. You record on your own phone or laptop.
           </p>
           <p className="mt-3 text-fog">{PILOT.refund}</p>
           <div className="flex-1" />
-          {TODO.pilotCheckoutUrl ? (
-            <a
-              href={TODO.pilotCheckoutUrl}
-              className="up-btn up-btn-light mt-8 justify-center px-6 py-3.5"
-            >
-              {CTA.pilot}
-            </a>
-          ) : (
-            <button
-              type="button"
-              onClick={() => pick("pilot")}
-              className="up-btn up-btn-light mt-8 justify-center px-6 py-3.5"
-            >
-              Pick your {PILOT.startDay} start
-            </button>
-          )}
+          <PilotButton className="mt-8" />
           <p className="mt-4 text-center text-[0.8rem]" style={{ color: "var(--mute)" }}>
-            pilots start {PILOT.startDay.toLowerCase()}s
+            Secure checkout with Stripe. Pilots start {PILOT.startDay}s.
           </p>
         </Card>
 
@@ -119,15 +102,12 @@ function Paths() {
       </div>
 
       <div id="booking" className="mx-auto mt-12 max-w-6xl scroll-mt-28">
-        {path && (
+        {showCal && (
           <>
             <p className="mb-5 text-center text-[0.9rem]" style={{ color: "var(--mute)" }}>
-              {path === "pilot"
-                ? `pick a time to confirm your ${PILOT.startDay} start`
-                : "pick a time for your 20-min call"}
+              Pick a time for your {CTA.call.replace(/^Book an? /, "")}
             </p>
-            {/* keyed on the path so switching cards re-mounts with the right note */}
-            <StartForm key={path} note={NOTES[path] || undefined} />
+            <StartForm />
           </>
         )}
       </div>

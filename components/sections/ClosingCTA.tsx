@@ -16,7 +16,7 @@ export default function ClosingCTA() {
           className="pointer-events-none absolute inset-0"
           style={{ WebkitMaskImage: "radial-gradient(55% 70% at 50% 55%, #000 25%, transparent 80%)", maskImage: "radial-gradient(55% 70% at 50% 55%, #000 25%, transparent 80%)" }}
         >
-          <Waveform id="close" lines={48} />
+          <Waveform name="close" />
         </div>
         <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(34% 30% at 50% 50%, var(--scrim-a), var(--scrim-b) 55%, transparent 100%)" }} />
         <div className="relative">

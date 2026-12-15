@@ -13,6 +13,7 @@
      left out; anything else that fails stops the page and alerts Abhinav. */
 import { CSS } from "./styles";
 import { PLAN_DB, PLAN_KEY, SLUG } from "../../api/_pilot/shared";
+import { CAL, PILOT } from "../../../lib/offer";
 
 export const dynamic = "force-dynamic";
 
@@ -140,20 +141,16 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
   const start = p.start;
   const startD = addDays(start, 0);
   const checkout = `/api/pilot-checkout?slug=${encodeURIComponent(slug)}&p=plan`;
-  const booking = p.booking_link || "https://cal.com/unmuted/unmuted";
+  // the short "questions first" call (the recording hour is booked after paying)
+  const booking = `https://cal.com/${CAL.call}`;
   const startBtn = `Start my pilot on ${esc(short(startD))}`;
 
   // h1: put the "by Demo Day" / "over the next 90 days" part in the serif turn
   const hm = header.match(/^(.*?known for )(.+)$/i);
   const h1 = hm ? `${esc(hm[1])}<em>${esc(hm[2])}</em>` : esc(header);
 
-  const timeline = [
-    { off: 0, when: "Week 1", title: "Your kit ships", what: "The recording kit goes out and we rebuild your profile. You get the scripts for Thursday." },
-    { off: 3, when: "Week 1", title: "You record for one hour", what: "Thursday, at a time you pick. You read from our scripts and we direct you live.", you: true },
-    { off: 7, when: "Week 2", title: "Your first posts go live", what: "Videos, posts and replies start going out under your name, after you approve them in one link." },
-    { off: 11, when: "Week 2", title: "One-page recap", what: "What went out, what people responded to, and what we'd do next." },
-    { off: 14, when: "After two weeks", title: "Stay or stop", what: "Say stop and it ends there. Stay and it becomes Unmuted 90, with your $1,000 taken off the first month." },
-  ];
+  // the two weeks, from lib/offer.ts (the same list the founder's pilot page uses)
+  const timeline = PILOT.days.map((d) => ({ off: d.day, when: d.day < 7 ? "Week 1" : "Week 2", title: d.title, what: d.what, you: d.you }));
 
   // Posts: the first paragraph is the title, the rest is the body; Copy copies the whole post.
   const pieces: { tab: string; panel: string }[] = [];
@@ -198,9 +195,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
 
   const qa: [string, string][] = [
     ["How much of my time does it take?", "One recording hour a week, at a time you pick, plus a 10-minute approval of the week's content in one link. Scripts arrive before you record. Everything else is on us."],
-    ["What if I'm not comfortable on camera?", "Most founders aren't at first. You read from our scripts on your phone with the kit we send, and Abhinav directs you live for the first few weeks. We cut the misses."],
+    ["What if I'm not comfortable on camera?", "Most founders aren't at first. You read from our scripts on your own phone or laptop, and Abhinav directs you live on a video call. We cut the misses."],
     ["Will it sound like me?", "It's built from your own words: your posts, talks and interviews. Nothing goes out without your approval, and every piece is rewritten until it sounds like you."],
-    ["What happens after two weeks?", "You get a one-page recap at the end of week two. Then it rolls into Unmuted 90 at $4,000 a month for 90 days, with your $1,000 taken off month one, unless you tell us to stop. If you wouldn't post what we made, you get the $1,000 back."],
+    ["What happens after two weeks?", "You get a one-page recap at the end of week two, then you decide. Stay, and it becomes Unmuted 90 at $4,000 a month for 90 days, with your $1,000 taken off month one. Stop, and that's it. Nothing is charged automatically. If you wouldn't post what we made, you get the $1,000 back."],
   ];
 
   const html = `<!doctype html>
@@ -248,7 +245,6 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
       <a class="btn btn-primary" href="${checkout}" data-track="start_pilot_hero" data-cta><span>${startBtn}</span></a>
       <a class="tlink" href="#strategy">See your plan</a>
     </div>
-    <p class="paid" id="paid" hidden><b>You're in.</b> Your pilot starts ${esc(long(startD))}. <a href="${esc(booking)}" data-track="book_recording">Pick your first recording time</a></p>
     <p class="terms"><span>1 hour a week from you</span><span>$1,000 for 2 weeks</span><span class="pos">Full refund if you wouldn't post it</span></p>
   </div>
 </section>
@@ -333,7 +329,7 @@ ${pieces.length ? `<section class="sec alt" id="content">
         <li><b>Daily</b><span>X posts, for all 14 days</span></li>
         <li><b>Daily</b><span>replies on your posts</span></li>
       </ul>
-      <p class="also reveal"><b>Also included:</b> ${w27 ? "a recording kit, a profile rebuild, a Demo Day kit and an investor update draft." : "a recording kit and a profile rebuild."}</p>
+      <p class="also reveal"><b>Also included:</b> ${w27 ? "a profile rebuild, a Demo Day kit and an investor update draft." : "a profile rebuild."} Nothing to ship or set up: you record on your own phone or laptop.</p>
     </div>
     <aside class="deal reveal" aria-label="The pilot price">
       <p class="eyebrow">You pay</p>
@@ -345,9 +341,9 @@ ${pieces.length ? `<section class="sec alt" id="content">
       <div class="after">
         <p class="eyebrow">After you pay</p>
         <ol class="steps">
-          <li><span><b>Pick your recording hour.</b> The booking page opens straight after checkout.</span></li>
-          <li><span><b>Your kit ships ${esc(long(startD))}.</b> The scripts for Thursday come with it.</span></li>
-          <li><span><b>Your first posts go live</b> the Monday after.</span></li>
+          <li><span><b>Book your Thursday hour</b> and answer four short questions, on your own pilot page. About five minutes.</span></li>
+          <li><span><b>Your scripts arrive ${esc(long(addDays(start, 2)))}.</b> You record the next day.</span></li>
+          <li><span><b>Your first posts go out ${esc(long(addDays(start, 4)))}</b>, after you approve them.</span></li>
         </ol>
       </div>
       <div class="after">
@@ -375,7 +371,7 @@ ${pieces.length ? `<section class="sec alt" id="content">
   <div class="wrap">
     <p class="eyebrow reveal">Next step</p>
     <h2 class="reveal">Start on <em>${esc(long(startD))}</em></h2>
-    <p class="sub reveal">Pilots start on Mondays. Your kit ships that day and you record that Thursday.</p>
+    <p class="sub reveal">Pilots start on Mondays and you record that Thursday, on your own phone or laptop.</p>
     <a class="btn btn-primary reveal" href="${checkout}" data-track="start_pilot_final" data-cta><span>${startBtn}</span></a>
     <p class="micro reveal">Questions first? Reply to my email or <a href="${esc(booking)}" data-track="book_15">pick 15 minutes</a>.</p>
   </div>
@@ -389,8 +385,6 @@ ${pieces.length ? `<section class="sec alt" id="content">
 
 <script>
 (function () {
-  if (/[?&]pilot=paid/.test(location.search)) document.getElementById('paid').hidden = false;
-
   var pill = document.getElementById('pill'), mbar = document.getElementById('mbar');
   var hero = document.querySelector('.hero'), fin = document.getElementById('start');
   // The phone bar steps aside whenever another pilot button is already on screen.

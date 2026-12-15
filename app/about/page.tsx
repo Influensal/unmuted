@@ -72,7 +72,7 @@ export default function AboutPage() {
 
           <h2>How many founders do you take on?</h2>
           <p className="answer">
-            {CAPACITY.min} to {CAPACITY.max} new founders a month.
+            We start {CAPACITY.perWeek} new founders a week.
           </p>
           <p>
             Every founder gets a directed recording hour each week, so the cap

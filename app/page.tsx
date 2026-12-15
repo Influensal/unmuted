@@ -30,7 +30,7 @@ export default function Home() {
         className="pointer-events-none absolute inset-x-0 -bottom-[210px] h-[520px] sm:-bottom-[250px] sm:h-[600px]"
         style={{ WebkitMaskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)", maskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)" }}
       >
-        <Waveform id="hero" />
+        <Waveform name="hero" />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40" style={{ background: "linear-gradient(180deg, transparent, var(--bg))" }} />
 
