@@ -127,7 +127,7 @@ export default function YCPage() {
 
           <h2>Can I start in the middle of the batch?</h2>
           <p className="answer">
-            Yes. Pilots start on {PILOT.startDay}s.
+            Yes. Start any day: your two weeks begin at your onboarding call.
           </p>
           <p>
             Try it for two weeks with <Link href="/pilot">the pilot</Link>. More

@@ -32,7 +32,6 @@ type Page = {
   audience: Audience[] | null;
   video_ideas: Idea[] | null;
   posts: Post[] | null;
-  start: string;
   booking_link: string | null;
 };
 
@@ -56,17 +55,6 @@ async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T | nu
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const W = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-function addDays(iso: string, n: number) {
-  const d = new Date(iso + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() + n);
-  return d;
-}
-const short = (d: Date) => `${M[d.getUTCMonth()]} ${d.getUTCDate()}`;
-const long = (d: Date) => `${W[d.getUTCDay()]}, ${short(d)}`;
-const wk = (d: Date) => `${W[d.getUTCDay()].slice(0, 3)}, ${short(d)}`;
 
 const WHERE: Record<string, string> = { linkedin: "LinkedIn", x: "X", both: "LinkedIn and X" };
 
@@ -138,19 +126,17 @@ export async function GET(req: Request, ctx: { params: Promise<{ slug: string }>
     }
   }
 
-  const start = p.start;
-  const startD = addDays(start, 0);
   const checkout = `/api/pilot-checkout?slug=${encodeURIComponent(slug)}&p=plan`;
   // the short "questions first" call (the recording hour is booked after paying)
   const booking = `https://cal.com/${CAL.call}`;
-  const startBtn = `Start my pilot on ${esc(short(startD))}`;
+  const startBtn = "Start my pilot";
 
   // h1: put the "by Demo Day" / "over the next 90 days" part in the serif turn
   const hm = header.match(/^(.*?known for )(.+)$/i);
   const h1 = hm ? `${esc(hm[1])}<em>${esc(hm[2])}</em>` : esc(header);
 
   // the two weeks, from lib/offer.ts (the same list the founder's pilot page uses)
-  const timeline = PILOT.days.map((d) => ({ off: d.day, when: d.day < 7 ? "Week 1" : "Week 2", title: d.title, what: d.what, you: d.you }));
+  const timeline = PILOT.days.map((d) => ({ day: `Day ${d.day + 1}`, when: d.day < 7 ? "Week 1" : "Week 2", title: d.title, what: d.what, you: d.you }));
 
   // Posts: the first paragraph is the title, the rest is the body; Copy copies the whole post.
   const pieces: { tab: string; panel: string }[] = [];
@@ -279,7 +265,7 @@ ${pieces.length ? `<section class="sec alt" id="content">
     </div>
     <div class="tabs reveal" role="tablist" aria-label="Your posts and video ideas">${pieces.map((x) => x.tab).join("")}</div>
     ${pieces.map((x) => x.panel).join("")}
-    <div class="nudge reveal"><p>That's how week one starts. <span>We make the rest with you from ${esc(short(startD))}.</span></p><a class="btn btn-primary" href="${checkout}" data-track="start_pilot_content" data-cta><span>${startBtn}</span></a></div>
+    <div class="nudge reveal"><p>That's how week one starts. <span>We make the rest with you, starting any day you pick.</span></p><a class="btn btn-primary" href="${checkout}" data-track="start_pilot_content" data-cta><span>${startBtn}</span></a></div>
   </div>
 </section>` : ""}
 
@@ -288,10 +274,10 @@ ${pieces.length ? `<section class="sec alt" id="content">
     <div class="sec-head">
       <p class="eyebrow reveal">Your two weeks</p>
       <h2 class="reveal">One hour a week from you. <em>Everything else</em> is on us.</h2>
-      <p class="lede reveal">Starting ${esc(long(startD))}. You record for an hour on Thursday and approve the week in 10 minutes. We write, edit and post everything else.</p>
+      <p class="lede reveal">Start any day: your two weeks begin at your onboarding call. You record for an hour a week and approve each batch in 10 minutes. We write, edit and post everything else.</p>
     </div>
     <ol class="tl reveal">
-      ${timeline.map((s) => `<li class="tl-row${s.you ? " you" : ""}"><div class="tl-when"><b>${esc(wk(addDays(start, s.off)))}</b><span>${s.when}</span></div><div class="tl-rail"><i></i></div><div class="tl-what"><h3>${esc(s.title)}</h3><p>${esc(s.what)}</p></div></li>`).join("")}
+      ${timeline.map((s) => `<li class="tl-row${s.you ? " you" : ""}"><div class="tl-when"><b>${s.day}</b><span>${s.when}</span></div><div class="tl-rail"><i></i></div><div class="tl-what"><h3>${esc(s.title)}</h3><p>${esc(s.what)}</p></div></li>`).join("")}
     </ol>
   </div>
 </section>
@@ -342,15 +328,14 @@ ${pieces.length ? `<section class="sec alt" id="content">
         <p class="eyebrow">After you pay</p>
         <ol class="steps">
           <li><span><b>Book your onboarding call</b> and answer four short questions, on your own pilot page. About five minutes.</span></li>
-          <li><span><b>Your scripts arrive ${esc(long(addDays(start, 2)))}.</b> You record the next day.</span></li>
-          <li><span><b>Your first posts go out ${esc(long(addDays(start, 4)))}</b>, after you approve them.</span></li>
+          <li><span><b>Your onboarding call</b>, any day you pick. We record your first videos with you on it.</span></li>
+          <li><span><b>Your first posts go out two days later</b>, after you approve them.</span></li>
         </ol>
       </div>
       <div class="after">
         <p class="eyebrow">After two weeks</p>
         <p><b>Say stop</b> and it ends there. Stay and it becomes <b>Unmuted 90</b>: $4,000 a month for 90 days, with your $1,000 taken off the first month. After that it is month to month, with 30 days' notice.</p>
       </div>
-      <p class="note">We take on 2 new founders a week.</p>
     </aside>
   </div>
 </section>
@@ -370,8 +355,8 @@ ${pieces.length ? `<section class="sec alt" id="content">
 <section class="final grain" id="start">
   <div class="wrap">
     <p class="eyebrow reveal">Next step</p>
-    <h2 class="reveal">Start on <em>${esc(long(startD))}</em></h2>
-    <p class="sub reveal">Pilots start on Mondays and you record that Thursday, on your own phone or laptop.</p>
+    <h2 class="reveal">Start <em>any day.</em></h2>
+    <p class="sub reveal">Pay, then book your onboarding call at a time that suits you. Your two weeks start from that call, on your own phone or laptop.</p>
     <a class="btn btn-primary reveal" href="${checkout}" data-track="start_pilot_final" data-cta><span>${startBtn}</span></a>
     <p class="micro reveal">Questions first? Reply to my email or <a href="${esc(booking)}" data-track="book_15">pick 15 minutes</a>.</p>
   </div>

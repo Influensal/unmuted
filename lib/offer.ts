@@ -38,9 +38,9 @@ export const PILOT = {
   price: 1000,
   weeks: 2,
   recordingHours: 2,
-  startDay: "Monday",
-  /** how many pilots start each week (the agent's database enforces the same number) */
-  perWeek: 2,
+  /** when a pilot starts: any day. The two weeks count from the onboarding call,
+      which the founder books right after paying. No start dates, no weekly cap. */
+  start: "Start any day. Your two weeks begin at your onboarding call, which you book right after paying.",
   /** refund rule, in plain words */
   refund: "If you wouldn't post what we make, you get the full $1,000 back.",
   /** what happens on day 14 (nothing is ever charged automatically) */
@@ -54,29 +54,29 @@ export const PILOT = {
   ],
   /** what happens in the minutes after paying */
   afterPay: [
-    "Your pilot page opens straight away, with your start date and receipt.",
-    "You book your onboarding call on it, and answer four short questions.",
+    "Your pilot page opens straight away, with your receipt.",
+    "You book your onboarding call on it, any day that suits you, and answer four short questions.",
     "Abhinav emails you within a minute. Everything after that comes by email.",
   ],
   /** how recording works: no kit, no shipping */
   recording: "You record on your own phone or laptop, on a video call where we direct you live.",
-  /** the two weeks, day by day. `day` counts from the start Monday (0 = Monday of week 1).
+  /** the two weeks, day by day. `day` counts from the onboarding call (0 = the call itself).
       Every page (/pilot, the plan pages, the founder's pilot page) reads this list. */
   days: [
+    { day: 0, title: "Your onboarding call", what: "One hour on a video call. We set up your frame and sound on your own phone or laptop, talk through what you want to be known for, and record your first videos with you.", you: true },
     { day: 1, title: "Your profile rebuild", what: "New LinkedIn headline, About and banner, and your X bio, ready to approve.", you: false },
-    { day: 2, title: "Your scripts arrive", what: "Scripts and talking points for tomorrow, written from what you already say.", you: false },
-    { day: 3, title: "You record for one hour", what: "On your phone or laptop, on a call where we direct you live. The first 10 minutes we set up your frame and sound together.", you: true },
-    { day: 4, title: "Your first posts", what: "Written posts go out after you approve them in one link, about 10 minutes.", you: false },
-    { day: 7, title: "Your first videos", what: "Edited, captioned videos to approve. Posting and replies run every day from here.", you: false },
-    { day: 10, title: "Your second recording hour", what: "Scripted and directed the same way.", you: true },
+    { day: 2, title: "Your first posts", what: "Written posts to approve in one link, about 10 minutes. They go out the same day.", you: false },
+    { day: 4, title: "Your first videos", what: "Edited, captioned videos to approve. Posting and replies run every day from here.", you: false },
+    { day: 6, title: "Your scripts arrive", what: "Scripts and talking points for your second recording, written from what you already say.", you: false },
+    { day: 7, title: "Your second recording", what: "One hour, scripted and directed the same way, at a time you pick.", you: true },
     { day: 11, title: "One-page recap", what: "What went out, what people responded to, and what we'd do next.", you: false },
     { day: 13, title: "You decide", what: "Stay, and it becomes Unmuted 90 with your $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back.", you: true },
   ],
-  /** the same two weeks in short steps, for pages without real dates */
+  /** the same two weeks in short steps */
   timeline: [
-    { when: "Before day 1", what: "You pay the $1,000 and get your Monday start. You book your onboarding call and answer four short questions." },
-    { when: "Week 1", what: "Your profile rebuild and your scripts. On Thursday you record for one hour on your own phone or laptop while we direct you live." },
-    { when: "Weeks 1 and 2", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
+    { when: "Right after paying", what: "You book your onboarding call, any day that suits you, and answer four short questions." },
+    { when: "Day 1", what: "Your onboarding call: one hour on your own phone or laptop. We set up your frame and record your first videos with you." },
+    { when: "Days 2 to 14", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
     { when: "Week 2", what: "Your second recording hour, scripted and directed the same way." },
     { when: "Day 12", what: "A one-page recap: what shipped, the best piece, and next month's plan." },
     { when: "Day 14", what: "You decide. Stay, and it becomes Unmuted 90 with the $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back." },
@@ -96,7 +96,7 @@ export const ABOUT = {
 
 export const FOUNDER_TIME = {
   recordingHoursPerWeek: 1,
-  scriptsBy: "Wednesday",
+  scriptsBy: "the day before you record",
   approvalMinutes: 10,
   async: "Everything else is async, in one shared channel and by voice note.",
 };
@@ -146,9 +146,6 @@ export const GUARANTEES = [
   },
 ];
 
-/** pilots that can start in one week (kept in step with PILOT.perWeek) */
-export const CAPACITY = { perWeek: 2 };
-
 /** left out on purpose (each costs a lot to deliver or can't be promised honestly) */
 export const NOT_INCLUDED = [
   "Long-form video",
@@ -169,7 +166,7 @@ export const KEY_DATE = {
 /** the 4 steps of a normal week */
 export const WEEK_STEPS: { when: string; title: string; who: "you" | "us"; short: string; body: string }[] = [
   {
-    when: "by Wednesday",
+    when: "the day before",
     title: "Your scripts arrive",
     who: "us",
     short: "Written from what you already say on calls.",
@@ -204,15 +201,15 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const PRICE_LINE = `${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm}`;
 export const TERMS_LINE = `${PRICE_LINE} with ${PLAN.noticeDays} days' notice.`;
 export const PILOT_LINE = `${PILOT.weeks}-week pilot for ${usd(PILOT.price)}`;
-export const CAPACITY_LINE = `Pilots start ${PILOT.startDay}s. We start ${CAPACITY.perWeek} founders a week.`;
+export const START_LINE = "Start any day. You pick the time of your onboarding call.";
 
 /* ——— Cal.com (all on the unmuted account) ——— */
 export const CAL = {
   /** the short "talk first" call */
   call: "unmuted/unmuted",
   callMinutes: 15,
-  /** the pilot's recording hour. Swap for a Thursdays-only "pilot-recording" event
-      once it exists on Cal.com (or set CAL_RECORDING_LINK on Vercel). */
+  /** the pilot's onboarding call (one hour, the first recording). Swap for a
+      "pilot-onboarding" event once it exists on Cal.com (or set CAL_RECORDING_LINK on Vercel). */
   recording: "unmuted/60-min-meeting",
 };
 

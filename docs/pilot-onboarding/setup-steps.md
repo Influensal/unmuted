@@ -20,8 +20,9 @@ look at the new pages; it's needed before real founders use them.
 
 ## Cal.com (cal.com, the unmuted account)
 
-1. **Recording hour.** Event types > New: title `Pilot recording hour`, URL `pilot-recording`,
-   60 minutes, Google Meet. Availability: Thursdays only, the hours you can record. Save.
+1. **Onboarding call.** Event types > New: title `Pilot onboarding call`, URL `pilot-onboarding`,
+   60 minutes, Google Meet. Availability: any day and hours you can record. To keep the holiday
+   break, add Dec 21 to Jan 1 as a date override with no hours. No weekly limit. Save.
    (Until then the site uses your existing `60 Min Meeting`.)
 2. **Webhook.** Settings > Developer > Webhooks > New. URL:
    `https://www.unmutedstudio.com/api/cal/webhook`. Events: Booking created, Booking rescheduled,
@@ -31,7 +32,7 @@ look at the new pages; it's needed before real founders use them.
 
 Settings > Environment Variables, Production:
 - `CAL_WEBHOOK_SECRET` = the Cal secret above
-- `CAL_RECORDING_LINK` = `unmuted/pilot-recording` (once step Cal 1 is done)
+- `CAL_RECORDING_LINK` = `unmuted/pilot-onboarding` (once step Cal 1 is done)
 - `STRIPE_INVOICES` = `1` (only if Stripe step 4 worked)
 
 Then Deployments > the latest > "..." > Redeploy.

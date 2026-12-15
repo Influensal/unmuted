@@ -2,11 +2,12 @@
 
    Stripe sends founders here straight after paying, and every pilot email links back to it,
    so it is never lost. It is theirs for the whole two weeks:
-   - "You're in": payment received, the start Monday, the receipt.
-   - Step 1: book the onboarding call (Thursday, the first recording). The Cal.com calendar is on the page, opened on
-     the right Thursday, with their name and email filled in.
+   - "You're in": payment received and the receipt. There is no start date: the pilot starts
+     at the onboarding call, any day they pick.
+   - Step 1: book the onboarding call. The Cal.com calendar is on the page, with their name
+     and email filled in. Once booked, "We start <that day>" and every date counts from it.
    - Step 2: four short questions, pre-filled from their plan page when there is one.
-   - The two weeks with real dates, and once the pilot runs, "Today" at the top.
+   - The two weeks (real dates once the call is booked), and once the pilot runs, "Today" at the top.
    - A quiet way to ask for the refund.
 
    Same look as the plan pages (served as a whole HTML document, no site header or footer).
@@ -18,9 +19,9 @@
    there yet, the page still works: it remembers a booking and the answers in the browser.
 
    In development, /welcome/preview shows sample data. Add ?state=booked, done, holiday,
-   duplicate, refunded, processing, running or site to see each case. */
+   duplicate, refunded, processing, running, over or site to see each case. */
 import { CSS } from "../../plan/[slug]/styles";
-import { PLAN_DB, PLAN_KEY, SLUG, getPilotSession, inHolidayPause, nextStart, pilotRpc, type PaidSession } from "../../api/_pilot/shared";
+import { PLAN_DB, PLAN_KEY, SLUG, getPilotSession, pilotRpc, type PaidSession } from "../../api/_pilot/shared";
 import { CAL, PILOT, PLAN, usd } from "@/lib/offer";
 import { addDays, isoDay, longDate, shortDate, weekdayDate } from "@/lib/pilot-dates";
 
@@ -29,15 +30,16 @@ export const dynamic = "force-dynamic";
 const ABHINAV = "abhinav@unmutedstudio.com";
 
 type Onboarding = {
-  start?: string | null;
   booked_start?: string | null;
   intake?: Record<string, unknown> | null;
   duplicate_of?: string | null;
-  overbooked?: boolean | null;
   refunded?: boolean | null;
   refund_requested?: boolean | null;
 };
 type Plan = { first_name: string | null; company: string | null; plan: { known_for?: string } | null; audience: { who: string }[] | null };
+
+/** Unmuted's yearly break, December 21 to January 1 (no calls are bookable then). */
+const inHolidayPause = (d: Date) => (d.getUTCMonth() === 11 && d.getUTCDate() >= 21) || (d.getUTCMonth() === 0 && d.getUTCDate() === 1);
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -107,23 +109,16 @@ function simple(title: string, h1: string, lede: string, status = 200, extraHead
 
 /* ——— sample data for /welcome/preview (development only) ——— */
 function preview(state: string): { s: PaidSession; o: Onboarding | null; plan: Plan | null; now: Date } {
-  const now = new Date();
-  const start = new Date(now);
-  start.setUTCDate(start.getUTCDate() + 7 + ((8 - start.getUTCDay()) % 7));
-  while (inHolidayPause(start)) start.setUTCDate(start.getUTCDate() + 7);
-  let startIso = isoDay(start);
-  let today = now;
-  if (state === "holiday") {
-    today = new Date(Date.UTC(now.getUTCFullYear(), 11, 23));
-    startIso = isoDay(new Date(Date.UTC(now.getUTCFullYear() + 1, 0, 4 + ((8 - new Date(Date.UTC(now.getUTCFullYear() + 1, 0, 4)).getUTCDay()) % 7))));
-  }
-  if (state === "running") today = addDays(startIso, 4);
-  const thu = addDays(startIso, 3);
-  thu.setUTCHours(15, 0, 0, 0);
+  let now = new Date();
+  if (state === "holiday") now = new Date(Date.UTC(now.getUTCFullYear(), 11, 23, 10));
+  const call = new Date(now);
+  call.setUTCDate(call.getUTCDate() + 2);
+  call.setUTCHours(15, 0, 0, 0);
+  if (state === "running") now = new Date(call.getTime() + 4 * 86400000);
+  if (state === "over") now = new Date(call.getTime() + 15 * 86400000);
   const o: Onboarding = {
-    start: startIso,
-    booked_start: ["booked", "done", "running"].includes(state) ? thu.toISOString() : null,
-    intake: ["done", "running"].includes(state) ? { known_for: "x" } : null,
+    booked_start: ["booked", "done", "running", "over"].includes(state) ? call.toISOString() : null,
+    intake: ["done", "running", "over"].includes(state) ? { known_for: "x" } : null,
     duplicate_of: state === "duplicate" ? "cs_test_first" : null,
     refunded: state === "refunded",
   };
@@ -131,8 +126,8 @@ function preview(state: string): { s: PaidSession; o: Onboarding | null; plan: P
     s: {
       id: "preview",
       payment_status: state === "processing" ? "unpaid" : "paid",
-      created: Math.floor(today.getTime() / 1000),
-      metadata: { kind: "pilot", pilot_start: startIso, slug: state === "site" ? "" : "preview" },
+      created: Math.floor((["running", "over"].includes(state) ? call.getTime() - 86400000 : now.getTime()) / 1000),
+      metadata: { kind: "pilot", slug: state === "site" ? "" : "preview" },
       customer_details: { name: "Maya Chen", email: "maya@example.com" },
       payment_intent: { id: "pi_preview", latest_charge: { receipt_url: "https://stripe.com" } },
     },
@@ -146,7 +141,7 @@ function preview(state: string): { s: PaidSession; o: Onboarding | null; plan: P
             plan: { known_for: "Finance teams shouldn't wait a month to know where the money went." },
             audience: [{ who: "Heads of finance at Series A startups" }, { who: "Founders running their own books" }],
           },
-    now: today,
+    now,
   };
 }
 
@@ -196,7 +191,6 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     plan = pl;
   }
 
-  const start = o?.start || s.metadata?.pilot_start || (await nextStart());
   const name = (s.customer_details?.name || "").trim();
   const first = plan?.first_name || name.split(/\s+/)[0] || "";
   const hi = first ? `, ${esc(first)}` : "";
@@ -213,20 +207,21 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     );
   }
 
-  const startD = addDays(start, 0);
-  const thursday = addDays(start, 3);
+  // The two weeks start at the onboarding call. Until it's booked there is no date.
+  const bookedAt = o?.booked_start || null;
+  const start = bookedAt ? isoDay(new Date(bookedAt)) : null;
+  const startD = start ? addDays(start, 0) : null;
   const paidAt = s.created ? new Date(s.created * 1000) : now;
-  const pause = inHolidayPause(paidAt) || inHolidayPause(now);
-  const offset = Math.floor((now.getTime() - startD.getTime()) / 86400000);
-  const running = offset >= 0 && offset <= 13;
-  const over = offset > 13;
+  const pause = inHolidayPause(now);
+  const offset = startD ? Math.floor((now.getTime() - startD.getTime()) / 86400000) : -1;
+  const running = !!startD && offset >= 0 && offset <= 13;
+  const over = !!startD && offset > 13;
 
   // Prefills for the questions: the founder's plan page, when they came from one.
   const knownFor = plan?.plan?.known_for || "";
   const reach = (plan?.audience || []).map((a) => a.who).filter(Boolean).join("\n");
 
   const calLink = process.env.CAL_RECORDING_LINK || CAL.recording;
-  const bookedAt = o?.booked_start || null;
   const answered = !!o?.intake;
 
   // "Today", once the pilot has started.
@@ -238,7 +233,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
       exact
         ? `<h2>${esc(exact.title)}</h2><p>${esc(exact.what)}</p>`
         : `<h2>We're writing, editing and posting.</h2><p>Nothing needed from you today unless an approval link lands in your inbox.</p>`
-    }${next && !exact ? `<p class="next-up">Next: <b>${esc(next.title)}</b>, ${esc(weekdayDate(addDays(start, next.day)))}.</p>` : ""}</div>`;
+    }${next && !exact && start ? `<p class="next-up">Next: <b>${esc(next.title)}</b>, ${esc(weekdayDate(addDays(start, next.day)))}.</p>` : ""}</div>`;
   } else if (over) {
     today = `<div class="today-card reveal"><p class="eyebrow">Your two weeks are done</p><h2>Stay or stop: your call.</h2><p>Reply to Abhinav's last email either way. Staying makes it ${esc(PLAN.name)} at ${usd(PLAN.monthlyPrice)} a month, with your ${usd(PILOT.price)} off month one. Nothing is charged automatically.</p></div>`;
   }
@@ -248,13 +243,19 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     notes.push(`<p class="flag"><b>You paid twice.</b> No problem: the second $1,000 is being refunded. You'll get an email when it's done.</p>`);
   }
   if (pause && !running) {
-    notes.push(`<p class="flag soft"><b>We're off from December 21 to January 1.</b> Replies may take a day. Your pilot starts ${esc(longDate(startD))}, as planned.</p>`);
+    notes.push(`<p class="flag soft"><b>We're off from December 21 to January 1.</b> Replies may take a day, and the first call times open after the break.</p>`);
   }
 
   const timeline = [
-    { date: weekdayDate(paidAt), title: "You paid", what: "Done. Book your onboarding call and answer the questions below, and you're set.", you: true, done: true },
-    { date: weekdayDate(addDays(start, -3)), title: "Your week-one plan", what: "An email with your first week, day by day, and your Thursday time.", you: false },
-    ...PILOT.days.map((d) => ({ date: weekdayDate(addDays(start, d.day)), title: d.title, what: d.what, you: d.you, done: running ? d.day < offset : over })),
+    { off: null as number | null, date: weekdayDate(paidAt), title: "You paid", what: "Done. Book your onboarding call and answer the questions below, and you're set.", you: true, done: true },
+    ...PILOT.days.map((d) => ({
+      off: d.day as number | null,
+      date: start ? weekdayDate(addDays(start, d.day)) : `Day ${d.day + 1}`,
+      title: d.title,
+      what: d.what,
+      you: d.you,
+      done: running ? d.day < offset : over,
+    })),
   ];
 
   const data = {
@@ -263,8 +264,6 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
     calLink,
     name,
     email,
-    thursday: isoDay(thursday),
-    month: isoDay(thursday).slice(0, 7),
     bookedAt,
     answered,
     mail: ABHINAV,
@@ -273,18 +272,20 @@ export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }
   const body = `
 <section class="hero grain welcome">
   <div class="wrap">
-    <p class="eyebrow"><span class="okdot" aria-hidden="true"></span>${running || over ? `Your pilot · started ${esc(shortDate(startD))}` : `Payment received · ${usd(PILOT.price)}`}</p>
+    <p class="eyebrow"><span class="okdot" aria-hidden="true"></span>${(running || over) && startD ? `Your pilot · started ${esc(shortDate(startD))}` : `Payment received · ${usd(PILOT.price)}`}</p>
     <h1>${
       running
         ? `Day ${offset + 1}${hi ? `${hi}` : ""}. <em>${13 - offset === 0 ? "Decision day." : `${13 - offset} to go.`}</em>`
         : over
           ? `Two weeks done${hi}. <em>Your call.</em>`
-          : `You're in${hi}. <em>We start ${esc(longDate(startD))}.</em>`
+          : startD
+            ? `You're in${hi}. <em>We start ${esc(longDate(startD))}.</em>`
+            : `You're in${hi}. <em>Let's get you started.</em>`
     }</h1>
     ${
       running || over
         ? `<p class="lede">This page follows your pilot day by day. The links in Abhinav's emails all lead back here.</p>`
-        : `<p class="lede">Two things left, about five minutes in all. Then the rest is on us.</p>
+        : `<p class="lede">${startD ? "Your two weeks start at your onboarding call." : "Pick any day for your onboarding call. Your two weeks start there."} Two things to do, about five minutes in all. Then the rest is on us.</p>
     <ol class="checklist" aria-label="What's left">
       <li id="chk-book" class="${bookedAt ? "done" : ""}"><a href="#book"><i aria-hidden="true"></i><span>Book your onboarding call</span></a></li>
       <li id="chk-intake" class="${answered ? "done" : ""}"><a href="#intake"><i aria-hidden="true"></i><span>Four short questions</span></a></li>
@@ -304,8 +305,8 @@ ${
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow reveal">Step 1</p>
-      <h2 class="reveal">Book your onboarding call <em>for ${esc(longDate(thursday))}.</em></h2>
-      <p class="lede reveal">One hour, on your own phone or laptop. No kit, no studio. We send the scripts the day before and direct you live. The first 10 minutes we set up your frame and sound together.</p>
+      <h2 class="reveal">Book your onboarding call, <em>any day that suits you.</em></h2>
+      <p class="lede reveal">One hour on a video call, on your own phone or laptop. No kit, no studio. We set up your frame and sound together, talk through what you want to be known for, and record your first videos while we direct you live. Your two weeks start that day.</p>
     </div>
     <div class="booked reveal" id="booked" ${bookedAt ? "" : "hidden"}>
       <i aria-hidden="true">✓</i>
@@ -313,7 +314,7 @@ ${
     </div>
     <div class="calbox reveal" id="calbox" ${bookedAt ? "hidden" : ""}>
       <div id="cal-inline" class="cal-inline"><p class="cal-wait">Opening the calendar…</p></div>
-      <p class="note cal-alt">Calendar not loading? <a href="https://cal.com/${esc(calLink)}?date=${data.thursday}&month=${data.month}&name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&metadata[pilot]=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" id="cal-link">Open it in a new tab</a>.</p>
+      <p class="note cal-alt">Calendar not loading? <a href="https://cal.com/${esc(calLink)}?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&metadata[pilot]=${encodeURIComponent(s.id)}" target="_blank" rel="noopener" id="cal-link">Open it in a new tab</a>.</p>
     </div>
   </div>
 </section>`
@@ -358,17 +359,17 @@ ${
     <div class="sec-head">
       <p class="eyebrow reveal">Your two weeks</p>
       <h2 class="reveal">One hour a week from you. <em>The rest is on us.</em></h2>
-      <p class="lede reveal">Every step comes to your inbox from Abhinav. Approvals take about 10 minutes, in one link.</p>
+      <p class="lede reveal">Counted from your onboarding call. Every step comes to your inbox from Abhinav, and approvals take about 10 minutes, in one link.</p>
     </div>
     <ol class="tl reveal">
-      ${timeline.map((t) => `<li class="tl-row${t.you ? " you" : ""}${t.done ? " done" : ""}"><div class="tl-when"><b>${esc(t.date)}</b></div><div class="tl-rail"><i></i></div><div class="tl-what"><h3>${esc(t.title)}</h3><p>${esc(t.what)}</p></div></li>`).join("")}
+      ${timeline.map((t) => `<li class="tl-row${t.you ? " you" : ""}${t.done ? " done" : ""}"><div class="tl-when"><b${t.off === null ? "" : ` data-off="${t.off}"`}>${esc(t.date)}</b>${t.off !== null ? `<span>Day ${t.off + 1}</span>` : ""}</div><div class="tl-rail"><i></i></div><div class="tl-what"><h3>${esc(t.title)}</h3><p>${esc(t.what)}</p></div></li>`).join("")}
     </ol>
   </div>
 </section>
 
 <section class="sec alt" id="good">
   <div class="wrap">
-    <div class="sec-head"><p class="eyebrow reveal">Good to know</p><h2 class="reveal">${running || over ? "For every <em>recording.</em>" : "Before <em>Thursday.</em>"}</h2></div>
+    <div class="sec-head"><p class="eyebrow reveal">Good to know</p><h2 class="reveal">${running || over ? "For every <em>recording.</em>" : "Before <em>your call.</em>"}</h2></div>
     <div class="good reveal">
       <div><h3>Recording setup</h3><p>A quiet room. A window or lamp in front of you, not behind. Phone or laptop at eye level, on a stack of books if needed. Earbuds with a mic help. That's all.</p></div>
       <div><h3>Your time</h3><p>One recording hour each week and about 10 minutes to approve. Everything else is async, by email.</p></div>
@@ -424,6 +425,16 @@ ${
     booked.hidden = false; if (calbox) calbox.hidden = true;
     document.getElementById('booked-when').textContent = iso ? fmt(iso) : '';
     var c = document.getElementById('chk-book'); if (c) c.classList.add('done');
+    datesFrom(iso);
+  }
+  /* once the call is booked, every day of the two weeks gets its real date */
+  function datesFrom(iso) {
+    var d0 = new Date(iso); if (!iso || isNaN(d0)) return;
+    d0.setHours(0, 0, 0, 0);
+    document.querySelectorAll('[data-off]').forEach(function (e) {
+      var x = new Date(d0); x.setDate(x.getDate() + (+e.getAttribute('data-off')));
+      e.textContent = x.toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' });
+    });
   }
   var bookedAt = P.bookedAt || recall('booked');
   if (bookedAt) showBooked(bookedAt);
@@ -436,7 +447,7 @@ ${
     Cal.ns.pilot("inline", {
       elementOrSelector: "#cal-inline",
       calLink: P.calLink,
-      config: { layout: "month_view", theme: dark ? "dark" : "light", name: P.name, email: P.email, date: P.thursday, month: P.month, "metadata[pilot]": P.id }
+      config: { layout: "month_view", theme: dark ? "dark" : "light", name: P.name, email: P.email, "metadata[pilot]": P.id }
     });
     Cal.ns.pilot("ui", { theme: dark ? "dark" : "light", styles: { branding: { brandColor: "#c98a4b" } }, hideEventTypeDetails: false, layout: "month_view" });
     function done(e) {

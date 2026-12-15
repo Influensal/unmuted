@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Waveform, Chevron } from "../premium";
-import { CTA, LINKS, CAPACITY_LINE } from "@/lib/offer";
+import { CTA, LINKS, START_LINE } from "@/lib/offer";
 
 /* the close: a quiet panel with the waveform behind a soft scrim, so the
    line stays readable. Used at the bottom of every page. */
@@ -24,7 +24,7 @@ export default function ClosingCTA() {
             Your raise is still news. <span className="up-serif up-metal">Use it.</span>
           </h2>
           <p className="mx-auto mt-7 max-w-[30rem]" style={{ color: "var(--mute)" }}>
-            {CAPACITY_LINE}
+            {START_LINE}
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={LINKS.pilot} className="up-btn up-btn-light px-6 py-3.5">

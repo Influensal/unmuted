@@ -101,7 +101,7 @@ export const GUIDES: Guide[] = [
       h: "An example",
       p: "A founder joins a batch in January. Week one, they post why they started. Week two, the first customer call. By March, investors have seen ten weeks of progress before the pitch.",
     },
-    closing: `${BRAND.name} starts you in the batch with one recorded hour a week. Pilots start on ${PILOT.startDay}s.`,
+    closing: `${BRAND.name} starts you in the batch with one recorded hour a week. You can start any day.`,
     published: D,
     modified: D,
   },

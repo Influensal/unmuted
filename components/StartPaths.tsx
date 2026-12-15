@@ -75,7 +75,7 @@ function Paths() {
           <div className="flex-1" />
           <PilotButton className="mt-8" />
           <p className="mt-4 text-center text-[0.8rem]" style={{ color: "var(--mute)" }}>
-            Secure checkout with Stripe. Pilots start {PILOT.startDay}s.
+            Secure checkout with Stripe. Start any day.
           </p>
         </Card>
 

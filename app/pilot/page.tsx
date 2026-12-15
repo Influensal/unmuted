@@ -4,7 +4,7 @@ import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import FAQAccordion from "@/components/FAQAccordion";
 import Timeline from "@/components/Timeline";
-import PilotButton, { NextStartLine } from "@/components/PilotButton";
+import PilotButton from "@/components/PilotButton";
 import ClientStory from "@/components/sections/ClientStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { Eyebrow, H2, Section, em } from "@/components/premium";
@@ -17,8 +17,7 @@ const DESC = `Try ${BRAND.name} for ${PILOT.weeks} weeks for ${usd(PILOT.price)}
 
 const PILOT_FAQ = FAQ_CATEGORIES.find((c) => c.id === "pilot")?.items ?? [];
 
-const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-const dayLabel = (d: number) => `Day ${d + 1} · ${DAY_NAMES[d % 7]}`;
+const dayLabel = (d: number) => `Day ${d + 1}`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -62,7 +61,7 @@ export default function PilotPage() {
             or {CTA.call.toLowerCase()}
           </Link>
         </div>
-        <NextStartLine className="mt-6 text-[0.9rem]" />
+        <p className="mt-6 text-[0.9rem]" style={{ color: "var(--mute)" }}>{PILOT.start}</p>
       </PageHero>
 
       {/* what goes out */}
@@ -144,7 +143,7 @@ export default function PilotPage() {
                 </li>
               ))}
             </ol>
-            <NextStartLine className="mt-8 text-[0.85rem]" />
+            <p className="mt-8 text-[0.85rem]" style={{ color: "var(--mute)" }}>{PILOT.start}</p>
           </aside>
         </div>
       </Section>

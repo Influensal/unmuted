@@ -1,6 +1,6 @@
 import type { QAItem } from "@/components/FAQAccordion";
 import {
-  BRAND, PLAN, PILOT, FOUNDER_TIME, MONTHLY_OUTPUT, NOT_INCLUDED, CAPACITY, usd,
+  BRAND, PLAN, PILOT, FOUNDER_TIME, MONTHLY_OUTPUT, NOT_INCLUDED, usd,
 } from "@/lib/offer";
 
 /* Every answer leads with yes, no or the number, then the reason.
@@ -101,11 +101,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "When can I start?",
-        a: `On a ${PILOT.startDay}. Pilots start every ${PILOT.startDay}, and you record that Thursday. The next free ${PILOT.startDay} is shown on the pilot button.`,
-      },
-      {
-        q: "How many founders do you take?",
-        a: `${CAPACITY.perWeek} new founders a week. Each one gets a directed recording hour every week, so that's our real limit.`,
+        a: `Any day. ${PILOT.start.replace(/^Start any day\. /, "")}`,
       },
     ],
   },
@@ -120,7 +116,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "When do my scripts arrive?",
-        a: `By ${FOUNDER_TIME.scriptsBy} every week. You record in one sitting, and we direct you live for the first few weeks.`,
+        a: `The day before you record, every week. You record in one sitting, and we direct you live.`,
       },
       {
         q: "How does approval work?",

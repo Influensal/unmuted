@@ -3,8 +3,8 @@
    checkout.session.completed / async_payment_succeeded (paid)
      Records the pilot through record_pilot: the pilot row, the week's slot, the founder set to
      pilot_paid, their outreach cancelled and a loud payment alert. A pilot bought on the
-     website's own /pilot page has no slug and is recorded by email. If the start Monday is
-     missing, the next free one is used, so a paid pilot is never dropped. Then the extra
+     website's own /pilot page has no slug and is recorded by email. There is no start date:
+     the pilot starts at the onboarding call. Then the extra
      details (name, company, country) go in through pilot_event, and the agent is asked to
      send the alert to Telegram straight away.
    checkout.session.expired             an abandoned checkout: quiet alert (and the agent's
@@ -21,7 +21,7 @@
    are optional. The signature is checked by hand with Node's crypto: no extra package. */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import { SLUG, isMonday, nextStart, pilotRpc, pingAgent, recordPilot, stripeGet } from "../../_pilot/shared";
+import { SLUG, pilotRpc, pingAgent, recordPilot, stripeGet } from "../../_pilot/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -66,9 +66,8 @@ async function sessionFor(paymentIntent: string | null | undefined): Promise<Ses
 async function paid(s: Session, test: boolean): Promise<Response> {
   const raw = s.metadata?.slug || s.client_reference_id || "";
   const slug = SLUG.test(raw) ? raw : null;
-  const start = isMonday(s.metadata?.pilot_start || "") ? s.metadata!.pilot_start : await nextStart();
   try {
-    await recordPilot({ session: s.id, slug, start, email: s.customer_details?.email ?? null, test });
+    await recordPilot({ session: s.id, slug, email: s.customer_details?.email ?? null, test });
   } catch {
     return new Response("could not store", { status: 500 }); // Stripe retries
   }

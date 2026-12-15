@@ -44,8 +44,8 @@ export default function Home() {
             <span style={{ color: "var(--fg)" }}>For YC founders</span>
             <span className="h-3 w-px" style={{ background: "var(--line-strong)" }} />
             <span className="up-dot" />
-            <span className="hidden sm:inline">{`Pilots start every ${PILOT.startDay}`}</span>
-            <span className="sm:hidden">{`Starts ${PILOT.startDay}s`}</span>
+            <span className="hidden sm:inline">Start any day</span>
+            <span className="sm:hidden">Start any day</span>
             <Chevron />
           </Link>
 

@@ -2,19 +2,19 @@
 
    GET /api/pilot-checkout?slug=<slug>[&p=plan]  from a founder's plan page (/plan/<slug>, older /for/<slug>)
    GET /api/pilot-checkout?src=site              from the website itself (/pilot, /start, pricing)
-   GET /api/pilot-checkout?peek=1                returns {"start": "YYYY-MM-DD"}, the next free Monday
+   GET /api/pilot-checkout?peek=1                old pages asked for a start Monday here; returns {}
 
-   The payment carries kind=pilot, the source, the slug (if any) and the start Monday. Checkout
+   The payment carries kind=pilot, the source and the slug (if any). There is no start date:
+   the pilot starts at the onboarding call, booked right after paying. Checkout
    asks for the billing address (the Stripe account is Indian, so payments from abroad need it)
    and an optional company name, takes cards only (Apple Pay and Google Pay included), and
-   expires after an hour so it never holds a start date for long.
+   expires after an hour.
 
    A founder who already paid is sent to their pilot page instead of a second checkout.
    After paying, Stripe sends them to /welcome/<checkout id>, their pilot page.
    Needs STRIPE_SECRET_KEY; until it is set (or if Stripe fails), the button opens the call booking on /start.
    STRIPE_INVOICES=1 also has Stripe email a proper invoice PDF. */
-import { PILOT_PRICE_ID, PILOT_USD, SITE, SLUG, SESSION_ID, nextStart, pilotRpc, stripePost } from "../_pilot/shared";
-import { addDays, longDate } from "@/lib/pilot-dates";
+import { PILOT_PRICE_ID, PILOT_USD, SITE, SLUG, SESSION_ID, pilotRpc, stripePost } from "../_pilot/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -26,7 +26,7 @@ export async function GET(req: Request) {
   const url = new URL(req.url);
 
   if (url.searchParams.get("peek")) {
-    return Response.json({ start: await nextStart() }, { headers: { "Cache-Control": "public, s-maxage=60" } });
+    return Response.json({}, { headers: { "Cache-Control": "public, s-maxage=3600" } });
   }
 
   const key = process.env.STRIPE_SECRET_KEY;
@@ -46,9 +46,8 @@ export async function GET(req: Request) {
     }
   }
 
-  const start = await nextStart();
   const source = fromSite ? "site" : page;
-  const meta: Record<string, string> = { kind: "pilot", source, pilot_start: start, page };
+  const meta: Record<string, string> = { kind: "pilot", source, page };
   if (!fromSite) meta.slug = slug;
 
   const form = new URLSearchParams({
@@ -59,7 +58,7 @@ export async function GET(req: Request) {
     "payment_method_types[0]": "card",
     expires_at: String(Math.floor(Date.now() / 1000) + EXPIRES_SECONDS),
     "payment_intent_data[description]": "Unmuted Studio two-week pilot (content services)",
-    "custom_text[submit][message]": `Your pilot starts ${longDate(addDays(start, 0))}. If you wouldn't post what we make, you get the full $1,000 back.`,
+    "custom_text[submit][message]": "Right after paying, you book your onboarding call at a time that suits you. If you wouldn't post what we make, you get the full $1,000 back.",
     "custom_fields[0][key]": "company",
     "custom_fields[0][label][type]": "custom",
     "custom_fields[0][label][custom]": "Company",

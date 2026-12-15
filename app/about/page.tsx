@@ -4,7 +4,7 @@ import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { JsonLd, breadcrumbs, person } from "@/lib/jsonld";
-import { ABOUT, BRAND, CAPACITY, FOUNDER_TIME } from "@/lib/offer";
+import { ABOUT, BRAND, FOUNDER_TIME } from "@/lib/offer";
 
 const TITLE = `About ${BRAND.name}`;
 const DESC = `${BRAND.name} is ${BRAND.descriptor}. Founded by ${ABOUT.founderName}. Formerly called ${BRAND.formerName}.`;
@@ -69,15 +69,6 @@ export default function AboutPage() {
               .
             </p>
           )}
-
-          <h2>How many founders do you take on?</h2>
-          <p className="answer">
-            We start {CAPACITY.perWeek} new founders a week.
-          </p>
-          <p>
-            Every founder gets a directed recording hour each week, so the cap
-            is real. When we&rsquo;re full, we say so.
-          </p>
 
           <h2>What do you not do?</h2>
           <p>

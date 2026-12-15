@@ -15,7 +15,7 @@ alter table public.pilots add column if not exists customer_name text;
 alter table public.pilots add column if not exists company text;
 alter table public.pilots add column if not exists country text;
 alter table public.pilots add column if not exists source text;                 -- plan | for | site
-alter table public.pilots add column if not exists booked_start timestamptz;    -- the first recording hour
+alter table public.pilots add column if not exists booked_start timestamptz;    -- the onboarding call: day 1 of the two weeks
 alter table public.pilots add column if not exists booking_uid text;
 alter table public.pilots add column if not exists booking_time_zone text;
 alter table public.pilots add column if not exists intake jsonb;
@@ -26,7 +26,6 @@ alter table public.pilots add column if not exists refunded_at timestamptz;
 alter table public.pilots add column if not exists amount_refunded int;
 alter table public.pilots add column if not exists disputed_at timestamptz;
 alter table public.pilots add column if not exists duplicate_of uuid references public.pilots(id);
-alter table public.pilots add column if not exists overbooked boolean not null default false;
 alter table public.pilots add column if not exists decision text check (decision in ('stay', 'stop'));
 -- the welcome email and reminders the agent sends, by name, so each goes once
 alter table public.pilots add column if not exists emails_sent jsonb not null default '{}'::jsonb;
@@ -44,31 +43,15 @@ create table if not exists public.pilot_checkouts (
 );
 alter table public.pilot_checkouts enable row level security;
 
--- 2. The holiday pause every year, plus the settings list, and duplicates never count ------
+-- 2. No start dates any more: a pilot starts at the onboarding call, any day, no weekly cap.
+--    Old /for pages still ask for a start date; they get today and no longer show it.
 create or replace function public.pilot_next_start()
 returns date
-language plpgsql stable security definer set search_path = public
-as $$
-declare
-  lead int := coalesce((select (value #>> '{}')::int from settings where key = 'pilot_lead_days'), 3);
-  cap int := coalesce((select (value #>> '{}')::int from settings where key = 'max_new_pilots_per_week'), 2);
-  blocked jsonb := coalesce((select value from settings where key = 'pilot_blocked_mondays'), '[]'::jsonb);
-  d date := (now() at time zone 'Asia/Kolkata')::date + lead;
-begin
-  d := d + ((8 - extract(isodow from d)::int) % 7);   -- next Monday on or after d
-  for i in 1..60 loop
-    if not blocked ? to_char(d, 'YYYY-MM-DD')
-       and not ((extract(month from d) = 12 and extract(day from d) >= 21) or (extract(month from d) = 1 and extract(day from d) <= 1))
-       and (select count(*) from pilots p
-             where p.start_monday = d and not p.refunded and not p.is_test and p.duplicate_of is null) < cap then
-      return d;
-    end if;
-    d := d + 7;
-  end loop;
-  return d;
-end $$;
+language sql stable security definer set search_path = public
+as $$ select (now() at time zone 'Asia/Kolkata')::date $$;
 
--- 3. record_pilot: now also catches a second payment and an overbooked week ---------------
+-- 3. record_pilot: now also catches a second payment. p_start is the day of payment
+--    (pilots.start_monday keeps it, for old reports); the real start is booked_start. ---------------
 create or replace function public.record_pilot(
   p_token text, p_slug text, p_start date, p_payment_id text, p_email text, p_test boolean default false)
 returns jsonb
@@ -79,8 +62,6 @@ declare
   pid uuid;
   first_pilot uuid;
   cancelled int := 0;
-  taken int := 0;
-  cap int := coalesce((select (value #>> '{}')::int from settings where key = 'max_new_pilots_per_week'), 2);
   who text;
   msg text;
 begin
@@ -107,15 +88,10 @@ begin
           or (p_email is not null and lower(customer_email) = lower(p_email)))
    order by paid_at limit 1;
 
-  if first_pilot is null then
-    select count(*) into taken from pilots
-     where start_monday = p_start and not refunded and not is_test and duplicate_of is null;
-  end if;
-
   insert into pilots (founder_id, slug, paid_at, stripe_payment_id, start_monday, customer_email, is_test,
-                      duplicate_of, overbooked)
+                      duplicate_of)
   values (f.id, coalesce(p_slug, f.slug), now(), p_payment_id, p_start, p_email, p_test,
-          first_pilot, first_pilot is null and taken >= cap)
+          first_pilot)
   returning id into pid;
 
   who := coalesce(nullif(trim(coalesce(f.first_name, '') || ' ' || coalesce(f.last_name, '')), ''), p_email, p_slug);
@@ -125,7 +101,7 @@ begin
     values ('payment', true,
       (case when p_test then '[TEST] ' else '' end) ||
       'Paid twice: ' || who || ' just paid $1,000 again. Refund this second payment in Stripe (search ' ||
-      coalesce(p_email, who) || '). Their pilot and start date stay as they were. Their page already tells them the refund is coming.',
+      coalesce(p_email, who) || '). Their first pilot stays as it was. Their page already tells them the refund is coming.',
       f.id, 'pilot:' || p_payment_id, p_test);
     return jsonb_build_object('ok', true, 'pilot_id', pid, 'duplicate_of', first_pilot);
   end if;
@@ -138,16 +114,12 @@ begin
   end if;
 
   msg := (case when p_test then '[TEST] ' else '' end) ||
-    'Pilot paid: ' || who || coalesce(' (' || f.company || ')', '') || ', $1,000. Starts Monday ' ||
-    to_char(p_start, 'FMMonth FMDD') || '. They are on their pilot page now, booking Thursday and answering the questions.';
+    'Pilot paid: ' || who || coalesce(' (' || f.company || ')', '') || , $1,000. They are on their pilot page now, booking their onboarding call and answering four questions.';
   if f.id is not null and f.email is not null and p_email is not null and lower(f.email) <> lower(p_email) then
     msg := msg || ' Paid as ' || p_email || ', we know them as ' || f.email || '.';
   end if;
   if f.id is null then
     msg := msg || ' Bought on the website, not from a plan page.';
-  end if;
-  if taken >= cap then
-    msg := msg || ' Heads up: that week now has ' || (taken + 1) || ' pilots (max ' || cap || '). Keep it, or offer them the next Monday.';
   end if;
   if cancelled = 1 then msg := msg || ' 1 outreach touch cancelled.';
   elsif cancelled > 1 then msg := msg || ' ' || cancelled || ' outreach touches cancelled.';
@@ -156,8 +128,7 @@ begin
   insert into alerts (kind, loud, text, founder_id, dedupe_key, is_test)
   values ('payment', true, msg, f.id, 'pilot:' || p_payment_id, p_test);
 
-  return jsonb_build_object('ok', true, 'pilot_id', pid, 'founder', f.id is not null, 'cancelled', cancelled,
-                            'overbooked', taken >= cap);
+  return jsonb_build_object('ok', true, 'pilot_id', pid, 'founder', f.id is not null, 'cancelled', cancelled);
 end $$;
 
 -- 4. Paid already? The pilot button sends a founder who paid to their page instead. -------
@@ -312,7 +283,6 @@ begin
     'booked_start', p.booked_start,
     'intake', p.intake,
     'duplicate_of', p.duplicate_of,
-    'overbooked', p.overbooked,
     'refunded', p.refunded,
     'refund_requested', p.refund_requested_at is not null);
 end $$;

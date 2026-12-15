@@ -1,11 +1,10 @@
-/* Pilot start dates, the paid-pilot store and small Stripe helpers, shared by
+/* The paid-pilot store and small Stripe helpers, shared by
    /api/pilot-checkout, /api/stripe/webhook, /api/pilot/*, /api/cal/webhook, the
    /plan/<slug> pages and the founder's pilot page at /welcome/<checkout id>.
 
    Everything lives in the Unmuted agent's database (Supabase project auevnygowujovpxvlfwq),
-   so pilots are counted in one place, old /for pages included. The rules are in the
-   database function pilot_next_start: a Monday at least 3 days away, at most 2 pilots a
-   week, never in the holiday pause. */
+   old /for pages included. A pilot has no start date: it starts any day, at the onboarding
+   call the founder books right after paying. */
 
 export const PLAN_DB = "https://auevnygowujovpxvlfwq.supabase.co";
 // Supabase's PUBLISHABLE key: public by design. It can call a few functions and read no
@@ -29,34 +28,6 @@ async function rpc(fn: string, args: Record<string, unknown>) {
     body: JSON.stringify(args),
     cache: "no-store",
   });
-}
-
-export function isMonday(iso: string): boolean {
-  return /^\d{4}-\d{2}-\d{2}$/.test(iso) && new Date(iso + "T00:00:00Z").getUTCDay() === 1;
-}
-
-/** True for a date inside the holiday pause (Dec 21 to Jan 1), when no pilot starts. */
-export function inHolidayPause(d: Date): boolean {
-  const m = d.getUTCMonth(), day = d.getUTCDate();
-  return (m === 11 && day >= 21) || (m === 0 && day <= 1);
-}
-
-/** The next Monday with a free pilot slot. If the database can't be read, falls back to
-    the first Monday at least a week out that isn't in the holiday pause. */
-export async function nextStart(): Promise<string> {
-  try {
-    const r = await rpc("pilot_next_start", {});
-    if (r.ok) {
-      const d = (await r.json()) as string;
-      if (isMonday(d)) return d;
-    }
-  } catch {
-    // never block a founder from paying because the count couldn't be read
-  }
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() + 7 + ((8 - d.getUTCDay()) % 7));
-  while (inHolidayPause(d)) d.setUTCDate(d.getUTCDate() + 7);
-  return d.toISOString().slice(0, 10);
 }
 
 /** Call one of the private pilot functions (they all check PILOT_WRITER_TOKEN).
@@ -131,14 +102,16 @@ export async function getPilotSession(id: string): Promise<PaidSession | null> {
 }
 
 /** Store a paid pilot. Throws if it couldn't be stored, so Stripe retries the webhook.
-    slug is null for a pilot bought on the website's own /pilot page. */
-export async function recordPilot(p: { session: string; slug: string | null; start: string; email: string | null; test: boolean }) {
+    slug is null for a pilot bought on the website's own /pilot page. record_pilot still takes
+    a p_start date from the Monday-start days; it gets the day of payment, and the updated
+    function (docs/pilot-onboarding/migration.sql) ignores it. */
+export async function recordPilot(p: { session: string; slug: string | null; email: string | null; test: boolean }) {
   const token = process.env.PILOT_WRITER_TOKEN;
   if (!token) throw new Error("PILOT_WRITER_TOKEN is not set");
   const r = await rpc("record_pilot", {
     p_token: token,
     p_slug: p.slug,
-    p_start: p.start,
+    p_start: new Date().toISOString().slice(0, 10),
     p_payment_id: p.session,
     p_email: p.email,
     p_test: p.test,

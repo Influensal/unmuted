@@ -110,7 +110,7 @@ export const COMPARE_PAGES: ComparePage[] = [
       },
       {
         h: "How fast can each start?",
-        p: "A hire takes weeks to find and more weeks to ramp up. The Unmuted Studio pilot starts on a Monday.",
+        p: "A hire takes weeks to find and more weeks to ramp up. The Unmuted Studio pilot starts the day you book your onboarding call.",
       },
       {
         h: "Can I stop?",

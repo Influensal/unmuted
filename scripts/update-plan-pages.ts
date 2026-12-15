@@ -23,7 +23,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import {
-  PLAN, PILOT, FOUNDER_TIME, LINKS, CTA, CAPACITY_LINE, usd,
+  PLAN, PILOT, FOUNDER_TIME, LINKS, CTA, START_LINE, usd,
 } from "../lib/offer.ts";
 
 import { readFileSync as rd } from "node:fs";
@@ -76,7 +76,7 @@ const SLOTS: Slot[] = [
     original: /<p class="status-note">20 minutes\.[\s\S]*?<p class="founding">[\s\S]*?<\/p>/,
     render: () => `<p class="status-note">Start with a ${PILOT.weeks}-week pilot for ${pilotPrice}. If you wouldn't post what we make, you get it all back. Or pick a time below for a 20-minute call first.</p>
           <p><a class="btn btn-signal btn-lg" href="${pilot}">${CTA.pilotShort} →</a></p>
-          <p class="founding"><span class="dot"></span>${esc(CAPACITY_LINE)}</p>`,
+          <p class="founding"><span class="dot"></span>${esc(START_LINE)}</p>`,
   },
   {
     name: "about",

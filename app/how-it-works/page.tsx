@@ -63,7 +63,7 @@ export default function HowItWorksPage() {
           <p className="answer">We do.</p>
           <p>
             Scripts come from what you already say on sales calls, investor
-            calls and in the shared channel. They land by {FOUNDER_TIME.scriptsBy},
+            calls and in your interviews. They land {FOUNDER_TIME.scriptsBy},
             so you never face a blank page.
           </p>
 
