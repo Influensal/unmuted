@@ -1,15 +1,16 @@
 /* Stripe webhook: a paid $1,000 pilot from a plan page.
 
-   On checkout.session.completed (paid), stores the founder's slug, paid_at and
-   pilot start Monday in the tracking schema. The local prospecting agent copies it,
-   marks the founder as a pilot and counts the slot (2 a week).
+   On checkout.session.completed (paid), records the pilot in the agent's database through
+   record_pilot: the pilot row, the slot taken, the founder set to pilot_paid, their remaining
+   outreach cancelled and a payment alert queued. Then it asks the agent to send that alert to
+   Telegram straight away (the agent's hourly check sends it if that call fails).
 
    Needs STRIPE_WEBHOOK_SECRET (to check the call really came from Stripe) and
-   PILOT_WRITER_TOKEN (to write the pilot). The signature is checked by hand with
-   Node's crypto: no extra package. */
+   PILOT_WRITER_TOKEN (to write the pilot). AGENT_ALERT_URL and AGENT_ALERT_SECRET are
+   optional. The signature is checked by hand with Node's crypto: no extra package. */
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import { SLUG, isMonday, recordPilot } from "../../_pilot/shared";
+import { SLUG, isMonday, pingAgent, recordPilot } from "../../_pilot/shared";
 
 export const dynamic = "force-dynamic";
 
@@ -46,7 +47,7 @@ export async function POST(req: Request) {
     return new Response("bad signature", { status: 400 });
   }
 
-  const event = JSON.parse(body) as { type: string; data: { object: Session } };
+  const event = JSON.parse(body) as { type: string; livemode?: boolean; data: { object: Session } };
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return new Response("ignored", { status: 200 });
   }
@@ -63,11 +64,12 @@ export async function POST(req: Request) {
       session: s.id,
       slug,
       start,
-      amount: s.amount_total ?? null,
       email: s.customer_details?.email ?? null,
+      test: event.livemode === false,
     });
   } catch {
     return new Response("could not store", { status: 500 }); // Stripe retries
   }
+  await pingAgent();
   return new Response("ok", { status: 200 });
 }
