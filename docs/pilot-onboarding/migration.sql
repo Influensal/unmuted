@@ -114,7 +114,7 @@ begin
   end if;
 
   msg := (case when p_test then '[TEST] ' else '' end) ||
-    'Pilot paid: ' || who || coalesce(' (' || f.company || ')', '') || , $1,000. They are on their pilot page now, booking their onboarding call and answering four questions.';
+    'Pilot paid: ' || who || coalesce(' (' || f.company || ')', '') || ', $1,000. They are on their pilot page now, booking their onboarding call and answering four questions.';
   if f.id is not null and f.email is not null and p_email is not null and lower(f.email) <> lower(p_email) then
     msg := msg || ' Paid as ' || p_email || ', we know them as ' || f.email || '.';
   end if;
