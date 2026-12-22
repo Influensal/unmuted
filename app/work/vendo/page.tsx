@@ -3,17 +3,20 @@ import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import ClientStory from "@/components/sections/ClientStory";
+import VendoStory from "@/components/sections/VendoStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { BRAND } from "@/lib/offer";
+import { SAMPLE } from "@/data/vendo";
+
+/* the full story shows once data/vendo.ts holds confirmed facts; until then, dev only */
+const FULL = !SAMPLE || process.env.NODE_ENV !== "production";
 
 const TITLE = "Vendo (YC S26) case study";
 const DESC = `How ${BRAND.name} works with Vendo (YC S26): Yousef Helal and Nour, in their own words.`;
 
-/* TODO_CLIENT_PERMISSIONS: only facts Vendo has confirmed go here. Add the
-   number of posts and videos, and any result (a deal, a hire, an investor
-   intro), once Yousef and Nour agree to share it. Until then the page shows
-   no numbers at all. */
+/* TODO_CLIENT_PERMISSIONS: only facts Vendo has confirmed go here. Numbers and
+   results go in data/vendo.ts, once Yousef and Nour agree to share them. */
 const FACTS = [
   { k: "Company", v: "Vendo" },
   { k: "Founders", v: "Yousef Helal and Nour" },
@@ -48,6 +51,8 @@ export default function VendoPage() {
         lede="Two founders in the same YC batch, one shared voice for the company. Here is what they say about working with us."
       />
 
+      {FULL ? <VendoStory /> : (
+      <>
       <section className="bg-ink pb-4">
         <div className="prose-u px-5 sm:px-0">
           <div className="table-wrap">
@@ -65,7 +70,10 @@ export default function VendoPage() {
         </div>
       </section>
 
+
       <ClientStory />
+      </>
+      )}
 
       <section className="bg-ink pb-20 sm:pb-28">
         <div className="prose-u px-5 sm:px-0">
