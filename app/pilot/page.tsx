@@ -7,6 +7,7 @@ import Timeline from "@/components/Timeline";
 import PilotButton from "@/components/PilotButton";
 import ClientStory from "@/components/sections/ClientStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
+import WhyNot from "@/components/sections/WhyNot";
 import FitCheck from "@/components/sections/FitCheck";
 import { Eyebrow, H2, Section, em } from "@/components/premium";
 import { FAQ_CATEGORIES } from "@/data/faqData";
@@ -148,6 +149,8 @@ export default function PilotPage() {
           </aside>
         </div>
       </Section>
+
+      <WhyNot />
 
       {PILOT_FAQ.length > 0 && (
         <Section rule>

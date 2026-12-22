@@ -5,6 +5,9 @@ import PageHero from "@/components/PageHero";
 import Timeline from "@/components/Timeline";
 import HowItWorks from "@/components/sections/HowItWorks";
 import MonthlyOutput from "@/components/sections/MonthlyOutput";
+import SampleWork from "@/components/sections/SampleWork";
+import WeekLine from "@/components/WeekLine";
+import { Eyebrow, H2, em } from "@/components/premium";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { BRAND, FOUNDER_TIME, BONUSES } from "@/lib/offer";
@@ -34,18 +37,20 @@ export default function HowItWorksPage() {
       <JsonLd data={breadcrumbs([{ name: "How it works", path: "/how-it-works" }])} />
       <PageHero
         eyebrow="how it works"
-        title="How much of my time does it take?"
+        title={<>How much of my time {em("does it take?")}</>}
         lede={`About 70 minutes a week: one recorded hour, plus a ${FOUNDER_TIME.approvalMinutes}-minute approval. ${FOUNDER_TIME.async}`}
-      />
+      >
+        <WeekLine />
+      </PageHero>
 
-      <HowItWorks full />
+      <HowItWorks full n="01" />
+
+      <SampleWork n="02" />
 
       <section className="bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8">
-          <p className="mono-label text-center text-signal">an example week</p>
-          <h2 className="font-display text-section mt-4 text-center text-paper">
-            What does a real week look like?
-          </h2>
+          <div className="flex justify-center"><Eyebrow n="03">An example week</Eyebrow></div>
+          <H2 className="mt-5 text-center">What does a week {em("look like?")}</H2>
           <p className="measure mx-auto mt-5 text-center text-lg text-fog">
             The two highlighted steps are the only ones that need you.
           </p>

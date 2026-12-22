@@ -20,6 +20,7 @@
    Needs STRIPE_WEBHOOK_SECRET and PILOT_WRITER_TOKEN. AGENT_ALERT_URL and AGENT_ALERT_SECRET
    are optional. The signature is checked by hand with Node's crypto: no extra package. */
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { track } from "@vercel/analytics/server";
 
 import { SLUG, pilotRpc, pingAgent, recordPilot, stripeGet } from "../../_pilot/shared";
 
@@ -63,11 +64,13 @@ async function sessionFor(paymentIntent: string | null | undefined): Promise<Ses
   return s && isOurs(s) ? s : null;
 }
 
-async function paid(s: Session, test: boolean): Promise<Response> {
+async function paid(s: Session, test: boolean, headers: Headers): Promise<Response> {
   const raw = s.metadata?.slug || s.client_reference_id || "";
   const slug = SLUG.test(raw) ? raw : null;
+  let again = false;
   try {
-    await recordPilot({ session: s.id, slug, email: s.customer_details?.email ?? null, test });
+    const r = (await recordPilot({ session: s.id, slug, email: s.customer_details?.email ?? null, test })) as { duplicate?: boolean } | null;
+    again = !!r?.duplicate; // Stripe sent the same payment twice
   } catch {
     return new Response("could not store", { status: 500 }); // Stripe retries
   }
@@ -81,6 +84,8 @@ async function paid(s: Session, test: boolean): Promise<Response> {
       source: s.metadata?.source ?? (slug ? "plan" : "site"),
     },
   });
+  // the last step of the funnel in Vercel Analytics: no name, email or checkout id
+  if (!test && !again) await track("pilot_paid", { source: s.metadata?.source ?? (slug ? "plan" : "site") }, { headers }).catch(() => undefined);
   await pingAgent();
   return new Response("ok", { status: 200 });
 }
@@ -103,7 +108,7 @@ export async function POST(req: Request) {
     case "checkout.session.async_payment_succeeded": {
       const s = o as Session;
       if (!isOurs(s) || s.payment_status !== "paid") return new Response("ignored", { status: 200 });
-      return paid(s, test);
+      return paid(s, test, req.headers);
     }
     case "checkout.session.expired":
     case "checkout.session.async_payment_failed": {

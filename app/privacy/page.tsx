@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <li><strong>If we wrote to you first:</strong> public details about you and your company, and whether you opened the page we made for you.</li>
       </ul>
       <h2>What about the free post ideas?</h2>
-      <p>What you type is sent to Anthropic, whose AI writes the ideas. We don&rsquo;t save it ourselves. Anthropic may keep it for a limited time under its own policy, so please don&rsquo;t paste anything confidential.</p>
+      <p>What you type is sent to Anthropic, whose AI writes the ideas. We don&rsquo;t save it ourselves, unless you ask us to email you the ideas. Then we keep your email, your answers and the ideas for up to 12 months, and send you that one email. Anthropic may keep it for a limited time under its own policy, so please don&rsquo;t paste anything confidential.</p>
       <h2>Who else handles it?</h2>
       <p>Stripe for payments, Cal.com for bookings, Google for email, Supabase for our database, Vercel for this website, and Anthropic for AI tools. Videos from Instagram and YouTube load from those companies when you press play.</p>
       <h2>How long do you keep it?</h2>

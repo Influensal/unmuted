@@ -21,7 +21,7 @@ export default function IdeasPage() {
         title={<>What should you <em className="up-serif">post this week?</em></>}
         lede="Three ideas from what you're building, with the first line done. No email needed."
       />
-      <section className="px-5 pb-28 sm:pb-40"><IdeasTool /></section>
+      <section className="px-5 pb-28 sm:pb-40"><IdeasTool canEmail={process.env.NODE_ENV !== "production" || process.env.IDEAS_EMAIL === "1"} /></section>
     </main>
   );
 }

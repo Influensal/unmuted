@@ -6,14 +6,14 @@ import PilotButton from "../PilotButton";
 /* one plan, one way in, and what we guarantee. Every number comes from
    lib/offer.ts. `bare`: just the cards, for /pricing, where the page's own
    H1 already asks "How much does Unmuted Studio cost?". */
-export default function Pricing({ bare = false }: { bare?: boolean }) {
+export default function Pricing({ bare = false, n = "01" }: { bare?: boolean; n?: string }) {
   return (
     <section id="pricing" className="relative scroll-mt-24 overflow-hidden px-5 py-24 sm:py-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
   <div className="pointer-events-none absolute left-1/2 top-[30%] h-[600px] w-[1000px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(30px)" }} />
   <div className="relative mx-auto max-w-[1200px]">
     {!bare && (
           <div data-reveal className="mx-auto max-w-[760px] text-center">
-            <div className="flex justify-center"><Eyebrow n="04">Pricing</Eyebrow></div>
+            <div className="flex justify-center"><Eyebrow n={n}>Pricing</Eyebrow></div>
             <H2 className="mt-5">One plan. {em("No call needed to see the price.")}</H2>
           </div>
         )}

@@ -91,6 +91,13 @@ export const ABOUT = {
   founderRole: "Founder",
   bio: null as string | null,
   basedIn: null as string | null,
+  /** the founder's story on /about, in first person. Abhinav's own words only: null
+      shows the prompt in development and nothing on the live site. */
+  story: [
+    { q: "Why I started this", a: null, ask: "2 or 3 sentences. What did you see founders getting wrong, or missing?" },
+    { q: "What I did before", a: null, ask: "2 sentences. The work that taught you this." },
+    { q: "What I look for on camera", a: null, ask: "1 or 2 sentences. How do you know a take is the good one?" },
+  ] as { q: string; a: string | null; ask: string }[],
   profiles: [] as { label: string; href: string }[],
 };
 

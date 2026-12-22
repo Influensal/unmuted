@@ -10,6 +10,7 @@ import ClientStory from "@/components/sections/ClientStory";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Pricing from "@/components/sections/Pricing";
 import VSL from "@/components/sections/VSL";
+import SampleWork from "@/components/sections/SampleWork";
 import IdeasBand from "@/components/sections/IdeasBand";
 import ReelGrid from "@/components/ReelGrid";
 import ClosingCTA from "@/components/sections/ClosingCTA";
@@ -135,17 +136,19 @@ export default function Home() {
       </div>
     </section>
 
-    <HowItWorks />
+    <SampleWork n="03" />
 
-    <Pricing />
+    <HowItWorks n="04" />
 
-    <IdeasBand />
+    <Pricing n="05" />
+
+    <IdeasBand n="06" />
 
     {/* ---------- faq ---------- */}
     <section id="faq" className="scroll-mt-24 px-5 py-28 sm:py-40" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div data-reveal>
-          <Eyebrow n="06">Questions</Eyebrow>
+          <Eyebrow n="07">Questions</Eyebrow>
           <H2 className="mt-5">Before {em("you ask.")}</H2>
           <Link href="/faq" className="up-link mt-6 inline-flex items-center gap-1.5 text-[0.95rem]">Every question <Chevron /></Link>
         </div>

@@ -6,6 +6,8 @@
    also set a monthly spend limit on the key before going live. */
 import Anthropic from "@anthropic-ai/sdk";
 
+import { signIdeas } from "./sign";
+
 export const maxDuration = 60;
 
 type Idea = { angle: string; first_line: string; why: string };
@@ -79,7 +81,7 @@ export async function POST(req: Request) {
   if (building.length < 15) return fail("Tell us a little more about what you're building.", 400);
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    if (process.env.NODE_ENV !== "production") return Response.json({ ok: true, sample: true, ideas: SAMPLE });
+    if (process.env.NODE_ENV !== "production") return Response.json({ ok: true, sample: true, ideas: SAMPLE, sig: signIdeas(SAMPLE) });
     return fail("This isn't available right now. Please try again later.", 503);
   }
 
@@ -106,7 +108,7 @@ export async function POST(req: Request) {
     const out = r.content.map((c) => (c.type === "text" ? c.text : "")).join("");
     const ideas = (JSON.parse(out) as { ideas: Idea[] }).ideas.slice(0, 3);
     if (ideas.length < 3) return fail("That didn't work. Please try again.", 502);
-    return Response.json({ ok: true, ideas });
+    return Response.json({ ok: true, ideas, sig: signIdeas(ideas) });
   } catch (e) {
     if (e instanceof Anthropic.APIError) console.error(`ideas: Claude API ${e.status}`);
     else console.error("ideas: unreadable answer");

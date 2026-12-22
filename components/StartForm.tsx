@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { CAL } from "@/lib/offer";
 
@@ -57,6 +58,7 @@ function BookingSkeleton() {
 export default function StartForm({ note }: { note?: string }) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [ready, setReady] = useState(false);
+  const booked = useRef(false);
 
   useEffect(() => {
     // matches the pattern in ThemeToggle.tsx — data-theme is only known
@@ -85,6 +87,14 @@ export default function StartForm({ note }: { note?: string }) {
 
       const cal = await getCalApi({ namespace: CAL_NAMESPACE });
       cal("on", { action: "linkReady", callback: () => setReady(true) });
+      // Cal may send one or both of these for a single booking: count it once
+      const onBooked = () => {
+        if (booked.current) return;
+        booked.current = true;
+        track("call_booked");
+      };
+      cal("on", { action: "bookingSuccessfulV2", callback: onBooked });
+      cal("on", { action: "bookingSuccessful", callback: onBooked });
       cal("ui", {
         theme,
         styles: { branding: { brandColor: "#c98a4b" } },

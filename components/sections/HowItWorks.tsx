@@ -45,12 +45,12 @@ function ApprovalFlow() {
 }
 
 /* `full` adds the approval flow, for /how-it-works */
-export default function HowItWorks({ full = false }: { full?: boolean }) {
+export default function HowItWorks({ full = false, n = "01" }: { full?: boolean; n?: string }) {
   return (
     <section id="how" className="scroll-mt-24 px-5 py-24 sm:py-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="max-w-[760px]">
-          <Eyebrow n="03">How your week works</Eyebrow>
+          <Eyebrow n={n}>How your week works</Eyebrow>
           <H2 className="mt-5">
             Two steps need you.
             <br />

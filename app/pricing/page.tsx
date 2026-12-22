@@ -5,6 +5,8 @@ import PageHero from "@/components/PageHero";
 import Pricing from "@/components/sections/Pricing";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import FAQAccordion from "@/components/FAQAccordion";
+import PayLine from "@/components/PayLine";
+import { em } from "@/components/premium";
 import OptionCards from "@/components/OptionCards";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { OPTIONS, COMPARE_READ_ON } from "@/data/compare";
@@ -39,9 +41,11 @@ export default function PricingPage() {
       />
       <PageHero
         eyebrow="pricing"
-        title={<>How much does {BRAND.name} cost?</>}
+        title={<>How much does {em(BRAND.name)} cost?</>}
         lede={`${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice. No setup fee. Start with a ${PILOT_LINE}.`}
       />
+
+      <PayLine />
 
       <Pricing bare />
 

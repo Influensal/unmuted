@@ -9,6 +9,7 @@
    pilot. Bookings without it (someone booking from a plain link) are matched by email in the
    database, and other bookings (the 15-minute calls) are simply ignored there. */
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { track } from "@vercel/analytics/server";
 
 import { SESSION_ID, pilotRpc, pingAgent } from "../../_pilot/shared";
 
@@ -63,6 +64,10 @@ export async function POST(req: Request) {
       event: p.type ?? null,
     },
   });
+  // counted for Vercel Analytics, new bookings only, with nothing about who booked
+  if (b.triggerEvent === "BOOKING_CREATED" && /^cs_live_/.test(pilot)) {
+    await track("onboarding_booked", {}, { headers: req.headers }).catch(() => undefined);
+  }
   await pingAgent();
   return new Response("ok", { status: 200 });
 }
