@@ -22,7 +22,7 @@ Quiet, cinematic, expensive. Near-black (or warm paper) with off-white type, one
 3. **Every heading = sans statement + italic serif turn.** "Be known by *Demo Day.*" / "Two steps need you. *We do the rest.*"
 4. **Fine lines, not boxes.** Hairlines (`--line`) separate things. Cards are barely-there gradients with a 1px inset line.
 5. **Real proof only.** Real screenshots, real video, real logos with names under them. Never mock dashboards or invented numbers.
-6. **Wide and airy.** 1200px content width, 112–160px between sections. When in doubt, add space, not elements.
+6. **Wide and airy.** 1200px content width, 96–144px above and below each section. When in doubt, add space, not elements.
 7. **Motion is slow and soft.** 1s eases, blur-to-sharp reveals, a 9s breathing wave. Nothing bounces.
 
 ---
@@ -74,7 +74,7 @@ The full variable set for both modes is in section 11. Mode changes animate: `tr
 
 ### Status green
 
-`#3FBF7F` is used only for the live dot in the hero chip ("Pilots start every Monday"). Never anywhere else.
+`#3FBF7F` is used only for the live dot in the hero chip ("Start any day"). Never anywhere else.
 
 ---
 
@@ -201,7 +201,7 @@ function Waveform({ id, lines = 64, height = 560 }: { id: string; lines?: number
 | Content width | `max-w-[1200px]`, centred, `px-5` gutters |
 | Full-bleed panels (logo wall, close) | `max-w-[1240px]` inside `px-3 sm:px-5` |
 | Heading block width | `max-w-[720px]`–`[760px]` |
-| Section padding | `py-28 sm:py-40` (112 / 160px). Sections that follow a heavy one use `pb-` only |
+| Section padding | `py-24 sm:py-36` (96 / 144px); `py-20 sm:py-32` on inner pages. Sections that follow a heavy one use `pb-` only |
 | Heading → content | `mt-14`–`mt-16` |
 | Card gap | `gap-5 lg:gap-6` |
 | Hero | `pt-36 sm:pt-44`, `pb-56 sm:pb-72` (room for the wave) |
@@ -256,7 +256,7 @@ style={{ background: "var(--nav)", backdropFilter: "blur(18px) saturate(1.4)", b
 
 ### Hero chip
 
-Frosted pill above the H1: YC mark (20px circle), "For YC founders" in `--fg`, a 12px divider, the live green dot, then "Pilots start every Monday" and a chevron. On phones the last part shortens to "Starts Mondays". Only ever state true, current facts here.
+Frosted pill above the H1: YC mark (20px circle), "For YC founders" in `--fg`, a 12px divider, the live green dot, then "Start any day" and a chevron. Only ever state true, current facts here.
 
 ### Cards
 
@@ -321,7 +321,7 @@ Two columns: heading and "Every question" link left, accordion right. Native `<d
 
 ### Closing panel
 
-Rounded panel (`--close`) with the waveform, the scrim, and "Demo Day is coming. *Be known first.*" (with shimmer), the capacity line, then primary + ghost buttons.
+Rounded panel (`--close`) with the waveform, the scrim, and "Demo Day is coming. *Be known first.*" (with shimmer), the start line, the Demo Day line, then primary + ghost buttons.
 
 ### Footer
 
@@ -356,7 +356,7 @@ One easing curve everywhere: `cubic-bezier(.2,.7,.3,1)`.
 
 | Motion | Spec |
 |---|---|
-| Hero load | each element rises 18px out of an 8px blur over 1.1s, staggered 0 / 120 / 240 / 360 / 480ms (`.up-rise` + `--d`) |
+| Hero load | each element rises 18px over 0.6s, staggered by 0.4 × `--d` (`.up-rise`). It never starts hidden or blurred, so the headline is readable from the first frame |
 | Scroll reveal | anything with `data-reveal` rises 22px out of a 6px blur over 1s when 8% into view; lists stagger 70–120ms per item |
 | Hover lift | cards −3px, buttons −1px, chevron +2px |
 | Reel hover | image scales to 1.05 over 1.2s |
