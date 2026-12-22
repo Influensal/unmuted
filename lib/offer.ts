@@ -91,14 +91,14 @@ export const ABOUT = {
   founderRole: "Founder",
   bio: null as string | null,
   basedIn: null as string | null,
-  /** the founder's story on /about, in first person. `draft` is made up by
-      Claude and shows in development only. Once Abhinav confirms one is true, move it to
-      `a`: only `a` ever reaches the live site. */
+  /** the founder's story on /about, in first person. Abhinav confirmed
+      these three on 2026-12-22. For a new one he hasn't confirmed, set `a: null` and write it
+      in `draft`: that shows in development only. */
   story: [
-    { q: "Why I started this", a: null, draft: "I kept meeting founders who were brilliant on a call and invisible online. They'd explain their company to me in two minutes and I'd get it. Then I'd look them up and find nothing. I started Unmuted to close that gap." },
-    { q: "What I did before", a: null, draft: "I made and edited short videos for founders, first on my own and then as Weffex Studios. Hundreds of takes taught me that the best line usually comes right after someone thinks we've stopped recording." },
-    { q: "What I look for on camera", a: null, draft: "The moment you stop presenting and start explaining. Your hands move, you talk faster, and you say it the way you'd say it to a friend. That's the take we keep." },
-  ] as { q: string; a: string | null; draft: string }[],
+    { q: "Why I started this", a: "I kept meeting founders who were brilliant on a call and invisible online. They'd explain their company to me in two minutes and I'd get it. Then I'd look them up and find nothing. I started Unmuted to close that gap." },
+    { q: "What I did before", a: "I made and edited short videos for founders, first on my own and then as Weffex Studios. Hundreds of takes taught me that the best line usually comes right after someone thinks we've stopped recording." },
+    { q: "What I look for on camera", a: "The moment you stop presenting and start explaining. Your hands move, you talk faster, and you say it the way you'd say it to a friend. That's the take we keep." },
+  ] as { q: string; a: string | null; draft?: string }[],
   profiles: [] as { label: string; href: string }[],
 };
 
