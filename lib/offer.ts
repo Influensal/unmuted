@@ -91,13 +91,14 @@ export const ABOUT = {
   founderRole: "Founder",
   bio: null as string | null,
   basedIn: null as string | null,
-  /** the founder's story on /about, in first person. Abhinav's own words only: null
-      shows the prompt in development and nothing on the live site. */
+  /** the founder's story on /about, in first person. `draft` is made up by
+      Claude and shows in development only. Once Abhinav confirms one is true, move it to
+      `a`: only `a` ever reaches the live site. */
   story: [
-    { q: "Why I started this", a: null, ask: "2 or 3 sentences. What did you see founders getting wrong, or missing?" },
-    { q: "What I did before", a: null, ask: "2 sentences. The work that taught you this." },
-    { q: "What I look for on camera", a: null, ask: "1 or 2 sentences. How do you know a take is the good one?" },
-  ] as { q: string; a: string | null; ask: string }[],
+    { q: "Why I started this", a: null, draft: "I kept meeting founders who were brilliant on a call and invisible online. They'd explain their company to me in two minutes and I'd get it. Then I'd look them up and find nothing. I started Unmuted to close that gap." },
+    { q: "What I did before", a: null, draft: "I made and edited short videos for founders, first on my own and then as Weffex Studios. Hundreds of takes taught me that the best line usually comes right after someone thinks we've stopped recording." },
+    { q: "What I look for on camera", a: null, draft: "The moment you stop presenting and start explaining. Your hands move, you talk faster, and you say it the way you'd say it to a friend. That's the take we keep." },
+  ] as { q: string; a: string | null; draft: string }[],
   profiles: [] as { label: string; href: string }[],
 };
 

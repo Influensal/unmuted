@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 };
 
 /* Photo: put abhinav.jpg in /public. Story: fill ABOUT.story in lib/offer.ts.
-   Anything still empty shows as a labelled space in development and is simply
-   left out of the live site. */
+   Until then a missing photo shows as a labelled space, and made-up drafts are
+   tagged, in development only. The live site simply leaves them out. */
 const DEV = process.env.NODE_ENV !== "production";
 const PHOTO = "abhinav.jpg";
 const hasPhoto = fs.existsSync(path.join(process.cwd(), "public", PHOTO));
@@ -89,9 +89,12 @@ export default function AboutPage() {
               <dl className="mt-10" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
                 {story.map((s) => (
                   <div key={s.q} className="py-6" style={{ boxShadow: "inset 0 -1px 0 var(--line)" }}>
-                    <dt className="font-medium">{s.q}</dt>
-                    <dd className="mt-2 max-w-[36rem] leading-relaxed" style={{ color: s.a ? "var(--mute)" : "var(--accent)" }}>
-                      {s.a ?? `[Dev only: ${s.ask}]`}
+                    <dt className="flex items-center gap-3 font-medium">
+                      {s.q}
+                      {!s.a && <span className="rounded-full px-2.5 py-0.5 text-[0.72rem] font-normal" style={{ background: "var(--accent-soft)", color: "var(--accent)" }}>Made up, dev only</span>}
+                    </dt>
+                    <dd className="mt-2 max-w-[36rem] leading-relaxed" style={{ color: "var(--mute)" }}>
+                      {s.a ?? s.draft}
                     </dd>
                   </div>
                 ))}
