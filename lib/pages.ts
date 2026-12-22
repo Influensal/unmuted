@@ -28,6 +28,7 @@ export const CORE_PAGES: SitePage[] = [
   { path: "/work/vendo", name: "Vendo case study", about: "working with Vendo (YC S26), in the founders' own words", updated: D, priority: 0.6, group: "core" },
   { path: "/about", name: "About", about: "who runs Unmuted Studio and why it exists", updated: D, priority: 0.6, group: "core" },
   { path: "/faq", name: "FAQ", about: "every question founders ask, each answered in its first line", updated: D, priority: 0.7, group: "core" },
+  { path: "/ideas", name: "Free post ideas", about: "three post ideas for a founder, from what they are building", updated: "2026-12-22", priority: 0.6, group: "core" },
   { path: "/start", name: "Start", about: "start the pilot or book a 15-minute call", updated: D, priority: 0.6, group: "core" },
 ];
 

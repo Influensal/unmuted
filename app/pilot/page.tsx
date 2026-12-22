@@ -7,6 +7,7 @@ import Timeline from "@/components/Timeline";
 import PilotButton from "@/components/PilotButton";
 import ClientStory from "@/components/sections/ClientStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
+import FitCheck from "@/components/sections/FitCheck";
 import { Eyebrow, H2, Section, em } from "@/components/premium";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
@@ -158,6 +159,8 @@ export default function PilotPage() {
           </div>
         </Section>
       )}
+
+      <FitCheck />
 
       <ClosingCTA />
     </main>

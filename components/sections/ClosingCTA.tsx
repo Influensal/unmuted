@@ -21,7 +21,7 @@ export default function ClosingCTA() {
         <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(34% 30% at 50% 50%, var(--scrim-a), var(--scrim-b) 55%, transparent 100%)" }} />
         <div className="relative">
           <h2 className="up-display mx-auto max-w-[820px] text-balance" style={{ fontSize: "clamp(2.6rem, 6.4vw, 5.4rem)", lineHeight: 1 }}>
-            Your raise is still news. <span className="up-serif up-metal">Use it.</span>
+            Demo Day is coming. <span className="up-serif up-metal">Be known first.</span>
           </h2>
           <p className="mx-auto mt-7 max-w-[30rem]" style={{ color: "var(--mute)" }}>
             {START_LINE}

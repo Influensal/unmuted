@@ -2,15 +2,14 @@ import VideoTestimonials from "../VideoTestimonials";
 import { SHOTS } from "@/data/proof";
 import { Eyebrow, H2, Shot, em } from "../premium";
 
-/* real messages, shown as-is. Two more (Nour's and the "easiest agency"
-   text) sit beside the Yousef video near the top, so they aren't repeated.
+/* real messages, shown as-is. The first two in data/proof.ts sit beside the Yousef video near the top, so they aren't repeated.
    `videos` adds the clip testimonials, for /work. */
 export default function Testimonials({ videos = false }: { videos?: boolean }) {
   return (
     <section className="px-5 pb-24 sm:pb-36">
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="max-w-[760px]">
-          <Eyebrow n="06">In their words</Eyebrow>
+          <Eyebrow n="02">In their words</Eyebrow>
           <H2 className="mt-5">What founders text us {em("after the first batch.")}</H2>
         </div>
 

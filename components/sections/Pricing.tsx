@@ -13,7 +13,7 @@ export default function Pricing({ bare = false }: { bare?: boolean }) {
   <div className="relative mx-auto max-w-[1200px]">
     {!bare && (
           <div data-reveal className="mx-auto max-w-[760px] text-center">
-            <div className="flex justify-center"><Eyebrow n="05">Pricing</Eyebrow></div>
+            <div className="flex justify-center"><Eyebrow n="04">Pricing</Eyebrow></div>
             <H2 className="mt-5">One plan. {em("No call needed to see the price.")}</H2>
           </div>
         )}

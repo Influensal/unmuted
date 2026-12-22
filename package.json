@@ -10,6 +10,7 @@
     "postbuild": "node scripts/indexnow.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
     "@calcom/embed-react": "^1.5.3",
     "@vercel/analytics": "^2.0.1",
     "lenis": "^1.3.25",

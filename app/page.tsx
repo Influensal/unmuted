@@ -8,15 +8,15 @@ import { LOGOS } from "@/data/proof";
 import { Waveform, Chevron, Eyebrow, H2, em } from "@/components/premium";
 import ClientStory from "@/components/sections/ClientStory";
 import HowItWorks from "@/components/sections/HowItWorks";
-import MonthlyOutput from "@/components/sections/MonthlyOutput";
 import Pricing from "@/components/sections/Pricing";
-import Testimonials from "@/components/sections/Testimonials";
-import FitCheck from "@/components/sections/FitCheck";
+import VSL from "@/components/sections/VSL";
+import IdeasBand from "@/components/sections/IdeasBand";
+import ReelGrid from "@/components/ReelGrid";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 
 /* The homepage, in the premium style (STYLE_GUIDE.md). Order follows the
-   rebuild plan: buyer and proof first, then the argument, the deliverables,
-   the week, the work, the price, and the close. */
+   rebuild plan: buyer and proof first, then the work, the week, the price,
+   a free way in, and the close. Longer lists live on their own pages. */
 export default function Home() {
   return (
     <>
@@ -44,8 +44,7 @@ export default function Home() {
             <span style={{ color: "var(--fg)" }}>For YC founders</span>
             <span className="h-3 w-px" style={{ background: "var(--line-strong)" }} />
             <span className="up-dot" />
-            <span className="hidden sm:inline">Start any day</span>
-            <span className="sm:hidden">Start any day</span>
+            <span>Start any day</span>
             <Chevron />
           </Link>
 
@@ -66,7 +65,9 @@ export default function Home() {
             <a href="#work" className="up-btn up-btn-ghost px-6 py-3.5 text-[0.98rem]">See the work</a>
           </div>
 
-          <div className="up-stats up-rise mx-auto mt-20 grid max-w-[640px] grid-cols-3 sm:mt-24" style={{ ["--d" as string]: "480ms" }}>
+          <VSL />
+
+          <div className="up-stats up-rise mx-auto mt-14 grid max-w-[640px] grid-cols-3 sm:mt-16" style={{ ["--d" as string]: "480ms" }}>
             {[
               ["1 hr", "a week on camera"],
               ["10 min", "to approve the week"],
@@ -85,7 +86,7 @@ export default function Home() {
     {/* ---------- logo wall ---------- */}
     <section className="px-3 sm:px-5">
       <div data-reveal className="mx-auto max-w-[1240px] overflow-hidden rounded-[28px] px-5 py-16 sm:px-12 sm:py-20" style={{ background: "var(--panel)", color: "var(--panel-fg)", boxShadow: "var(--card-shadow)", transition: "background .6s" }}>
-        <p className="text-center text-[0.9rem]" style={{ color: "var(--panel-mute)" }}>Trusted by founders from YC S26 and F26</p>
+        <p className="text-center text-[0.9rem]" style={{ color: "var(--panel-mute)" }}>Founders we work with, and who backs them</p>
         <ul className="mt-10 grid grid-cols-2 sm:grid-cols-3" style={{ boxShadow: "inset 0 0 0 1px var(--panel-line)" }}>
           {LOGOS.map((l) => {
             const cell = (
@@ -115,7 +116,7 @@ export default function Home() {
       </div>
     </section>
 
-    <ClientStory />
+    <ClientStory more />
 
     {/* ---------- the work ---------- */}
     <section id="work" className="scroll-mt-24 px-5 pb-28 sm:pb-40">
@@ -128,41 +129,23 @@ export default function Home() {
           <Link href="/work" className="up-btn up-btn-ghost self-start px-5 py-3 text-[0.92rem] sm:self-auto">All work <Chevron /></Link>
         </div>
 
-        <ul className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-          {REELS.map((r, i) => (
-            <li key={r.id} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
-              <a href={r.url} target="_blank" rel="noreferrer" className="up-reel group block">
-                <span className="up-card up-lift block overflow-hidden rounded-[24px] p-2">
-                  <span className="relative block aspect-[9/16] overflow-hidden rounded-[18px] bg-black">
-                    <img src={r.thumb} alt={r.label} loading="lazy" className="h-full w-full object-cover" />
-                  </span>
-                </span>
-                <span className="mt-4 flex items-center justify-between px-1 text-[0.95rem]">
-                  {r.purpose}
-                  <span className="opacity-0 transition duration-300 group-hover:translate-x-0.5 group-hover:opacity-100"><Chevron /></span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-14">
+          <ReelGrid reels={REELS} />
+        </div>
       </div>
     </section>
 
     <HowItWorks />
 
-    <MonthlyOutput />
-
     <Pricing />
 
-    <Testimonials />
-
-    <FitCheck />
+    <IdeasBand />
 
     {/* ---------- faq ---------- */}
     <section id="faq" className="scroll-mt-24 px-5 py-28 sm:py-40" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div data-reveal>
-          <Eyebrow n="07">Questions</Eyebrow>
+          <Eyebrow n="06">Questions</Eyebrow>
           <H2 className="mt-5">Before {em("you ask.")}</H2>
           <Link href="/faq" className="up-link mt-6 inline-flex items-center gap-1.5 text-[0.95rem]">Every question <Chevron /></Link>
         </div>

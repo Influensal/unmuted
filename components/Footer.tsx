@@ -10,6 +10,10 @@ const LINKS = [
   { label: "Guides", href: "/guides" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
+  { label: "Free post ideas", href: "/ideas" },
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Refunds", href: "/refunds" },
 ];
 
 export default function Footer() {

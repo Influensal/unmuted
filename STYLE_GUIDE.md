@@ -321,7 +321,7 @@ Two columns: heading and "Every question" link left, accordion right. Native `<d
 
 ### Closing panel
 
-Rounded panel (`--close`) with the waveform, the scrim, and "Your raise is still news. *Use it.*" (with shimmer), the capacity line, then primary + ghost buttons.
+Rounded panel (`--close`) with the waveform, the scrim, and "Demo Day is coming. *Be known first.*" (with shimmer), the capacity line, then primary + ghost buttons.
 
 ### Footer
 

@@ -28,7 +28,8 @@ const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
 const exists = (file: string) =>
   fs.existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")));
 
-export default function ClientStory() {
+/* `more` adds two extra founder texts underneath, for the homepage */
+export default function ClientStory({ more = false }: { more?: boolean }) {
   if (!exists(VIDEO)) return null;
   const poster = exists(POSTER) ? POSTER : undefined;
   const captions = exists(CAPTIONS);
@@ -86,6 +87,16 @@ export default function ClientStory() {
             ))}
           </div>
         </div>
+
+        {more && (
+          <div className="mt-5 grid gap-5 md:grid-cols-2 lg:mt-6 lg:gap-6">
+            {SHOTS.slice(2, 4).map((s, i) => (
+              <div key={s.src} data-reveal style={{ ["--d" as string]: `${i * 120}ms` }} className="grid">
+                <Shot s={s} lazy />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
