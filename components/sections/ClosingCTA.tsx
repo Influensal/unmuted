@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Waveform, Chevron } from "../premium";
+import DemoDayLine from "../DemoDayLine";
 import { CTA, LINKS, START_LINE } from "@/lib/offer";
 
 /* the close: a quiet panel with the waveform behind a soft scrim, so the
@@ -26,6 +27,7 @@ export default function ClosingCTA() {
           <p className="mx-auto mt-7 max-w-[30rem]" style={{ color: "var(--mute)" }}>
             {START_LINE}
           </p>
+          <DemoDayLine className="mx-auto mt-3 max-w-[30rem]" />
           <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={LINKS.pilot} className="up-btn up-btn-light px-6 py-3.5">
               {CTA.pilot} <Chevron />

@@ -43,6 +43,8 @@ export const PILOT = {
   start: "Start any day. Your two weeks begin at your onboarding call, which you book right after paying.",
   /** refund rule, in plain words */
   refund: "If you wouldn't post what we make, you get the full $1,000 back.",
+  /** the refund in one short line, for under a button */
+  refundShort: "Full refund if you wouldn't post what we make.",
   /** what happens on day 14 (nothing is ever charged automatically) */
   rollover: "On day 14 you decide. Stay, and it becomes Unmuted 90 with the $1,000 off month one. Stop, and that's it.",
   /** what goes out under the founder's name in the two weeks (same as the plan pages) */
@@ -170,6 +172,9 @@ export const KEY_DATE = {
   iso: "2027-03-24",
   display: "March 24, 2027",
 };
+
+/** no onboarding calls on these days (blocked in Cal.com too) */
+export const HOLIDAY_BREAK = { from: "2026-12-21", to: "2027-01-01" };
 
 /** the 4 steps of a normal week */
 export const WEEK_STEPS: { when: string; title: string; who: "you" | "us"; short: string; body: string }[] = [

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- real logo/reel assets, arbitrary source sizes */
 import Link from "next/link";
 import { JsonLd, service, faqPage } from "@/lib/jsonld";
-import { PILOT, LINKS, usd } from "@/lib/offer";
+import { CTA, PILOT, LINKS, usd } from "@/lib/offer";
 import { REELS } from "@/data/reels";
 import { FAQ_PREVIEW } from "@/data/faqData";
 import { LOGOS } from "@/data/proof";
@@ -65,6 +65,12 @@ export default function Home() {
             </Link>
             <a href="#work" className="up-btn up-btn-ghost px-6 py-3.5 text-[0.98rem]">See the work</a>
           </div>
+          <p className="up-rise mt-6 text-[0.95rem]" style={{ ["--d" as string]: "420ms" }}>
+            {`${usd(PILOT.price)}. ${PILOT.refundShort}`}
+          </p>
+          <p className="up-rise mt-2 text-[0.92rem]" style={{ color: "var(--mute)", ["--d" as string]: "440ms" }}>
+            Rather talk first? <Link href={LINKS.call} className="up-link underline underline-offset-4">{CTA.call}</Link>
+          </p>
 
           <VSL />
 

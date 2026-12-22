@@ -28,8 +28,9 @@ const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
 const exists = (file: string) =>
   fs.existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")));
 
-/* `more` adds two extra founder texts underneath, for the homepage */
-export default function ClientStory({ more = false }: { more?: boolean }) {
+/* `more` adds two extra founder texts underneath, for the homepage; `brief` drops
+   the second text on phones (for /pilot, to keep the price close) */
+export default function ClientStory({ more = false, brief = false }: { more?: boolean; brief?: boolean }) {
   if (!exists(VIDEO)) return null;
   const poster = exists(POSTER) ? POSTER : undefined;
   const captions = exists(CAPTIONS);
@@ -79,7 +80,7 @@ export default function ClientStory({ more = false }: { more?: boolean }) {
               </blockquote>
             )}
             {SHOTS.slice(0, 2).map((s, i) => (
-              <div key={s.src} data-reveal style={{ ["--d" as string]: `${(i + 1) * 120}ms` }} className="flex">
+              <div key={s.src} data-reveal style={{ ["--d" as string]: `${(i + 1) * 120}ms` }} className={brief && i > 0 ? "hidden lg:flex" : "flex"}>
                 <div className="flex w-full flex-col">
                   <Shot s={s} />
                 </div>

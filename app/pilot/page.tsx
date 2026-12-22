@@ -7,6 +7,7 @@ import Timeline from "@/components/Timeline";
 import PilotButton from "@/components/PilotButton";
 import ClientStory from "@/components/sections/ClientStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
+import DemoDayLine from "@/components/DemoDayLine";
 import WhyNot from "@/components/sections/WhyNot";
 import FitCheck from "@/components/sections/FitCheck";
 import { Eyebrow, H2, Section, em } from "@/components/premium";
@@ -64,12 +65,15 @@ export default function PilotPage() {
           </Link>
         </div>
         <p className="mt-6 text-[0.9rem]" style={{ color: "var(--mute)" }}>{PILOT.start}</p>
+        <DemoDayLine className="mt-2 text-[0.9rem]" />
       </PageHero>
+
+      <ClientStory brief />
 
       {/* what goes out */}
       <Section rule>
         <div data-reveal className="max-w-[720px]">
-          <Eyebrow n="01">In two weeks</Eyebrow>
+          <Eyebrow n="02">In two weeks</Eyebrow>
           <H2 className="mt-5">What goes out {em("under your name.")}</H2>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -85,26 +89,11 @@ export default function PilotPage() {
         </p>
       </Section>
 
-      {/* the two weeks */}
-      <Section rule>
-        <div data-reveal className="mx-auto max-w-[760px] text-center">
-          <Eyebrow>Day 1 to 14</Eyebrow>
-          <H2 className="mt-5">One hour a week from you. {em("The rest is on us.")}</H2>
-        </div>
-        <div className="mt-14">
-          <Timeline
-            items={PILOT.days.map((d) => ({ label: dayLabel(d.day), title: d.title, body: d.what, accent: d.you }))}
-          />
-        </div>
-      </Section>
-
-      <ClientStory />
-
       {/* the money */}
       <Section rule id="start">
         <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-16">
           <div data-reveal>
-            <Eyebrow>The deal</Eyebrow>
+            <Eyebrow n="03">The deal</Eyebrow>
             <H2 className="mt-5">{usd(PILOT.price)}, {em("with a way out.")}</H2>
             <div className="mt-10 space-y-8 text-[1.05rem] leading-relaxed">
               <div>
@@ -125,7 +114,7 @@ export default function PilotPage() {
             </div>
           </div>
 
-          <aside data-reveal className="up-card rounded-[28px] p-8 sm:p-10" aria-label="The pilot price">
+          <aside data-reveal className="up-card order-first self-start lg:order-none rounded-[28px] p-8 sm:p-10" aria-label="The pilot price">
             <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>You pay</p>
             <p className="up-display mt-3 text-[4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</p>
             <p className="mt-2" style={{ color: "var(--mute)" }}>for the two weeks. Your time: one hour a week.</p>
@@ -150,7 +139,26 @@ export default function PilotPage() {
         </div>
       </Section>
 
-      <WhyNot />
+      {/* the two weeks */}
+      <Section rule>
+        <div data-reveal className="mx-auto max-w-[760px] text-center">
+          <div className="flex justify-center"><Eyebrow n="04">Day 1 to 14</Eyebrow></div>
+          <H2 className="mt-5">One hour a week from you. {em("The rest is on us.")}</H2>
+        </div>
+        {/* folded, so the price stays close; the text is in the page either way */}
+        <details className="up-faq mx-auto mt-10 max-w-[760px]">
+          <summary className="up-btn up-btn-ghost mx-auto flex w-fit cursor-pointer list-none items-center gap-3 px-6 py-3.5">
+            See every day <span className="up-plus inline-block transition duration-300" aria-hidden="true">+</span>
+          </summary>
+          <div className="mt-10">
+            <Timeline
+              items={PILOT.days.map((d) => ({ label: dayLabel(d.day), title: d.title, body: d.what, accent: d.you }))}
+            />
+          </div>
+        </details>
+      </Section>
+
+      <WhyNot n="05" />
 
       {PILOT_FAQ.length > 0 && (
         <Section rule>
