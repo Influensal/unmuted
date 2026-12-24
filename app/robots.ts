@@ -30,7 +30,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/" },
-      { userAgent: AI_BOTS, allow: "/", disallow: ["/for/", "/plan/"] },
+      { userAgent: AI_BOTS, allow: "/", disallow: ["/for/", "/plan/", "/free/"] },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
