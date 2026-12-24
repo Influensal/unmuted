@@ -3,6 +3,7 @@
    `updated` is the real date the page's content last changed (ISO). The
    /for/<slug> plan pages are private and noindex, so they are not here. */
 import { GUIDES } from "@/data/guides";
+import { isShown } from "@/lib/launch";
 import { COMPARE_PAGES } from "@/data/compare";
 import { UPDATED as AGENCIES_UPDATED } from "@/data/agencies";
 
@@ -18,7 +19,7 @@ export type SitePage = {
 
 const D = "2026-12-11";
 
-export const CORE_PAGES: SitePage[] = [
+const ALL_CORE: SitePage[] = [
   { path: "/", name: "Home", about: "who Unmuted Studio is for, how a week works, the plan and the pilot", updated: D, priority: 1, group: "core" },
   { path: "/pilot", name: "The pilot", about: "the $1,000 two-week pilot: what happens each day, the refund and the credit", updated: D, priority: 0.9, group: "core" },
   { path: "/pricing", name: "Pricing", about: "how much Unmuted Studio costs, what's included, what's left out, and how it compares", updated: D, priority: 0.9, group: "core" },
@@ -31,6 +32,8 @@ export const CORE_PAGES: SitePage[] = [
   { path: "/ideas", name: "Free post ideas", about: "three post ideas for a founder, from what they are building", updated: "2026-12-22", priority: 0.6, group: "core" },
   { path: "/start", name: "Start", about: "start the pilot or book a 15-minute call", updated: D, priority: 0.6, group: "core" },
 ];
+
+export const CORE_PAGES = ALL_CORE.filter((p) => isShown(p.path));
 
 export const LEARN_PAGES: SitePage[] = [
   { path: "/guides", name: "Guides", about: "every guide, one founder question each", updated: D, priority: 0.6, group: "learn" },

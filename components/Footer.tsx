@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOCIALS } from "@/data/socials";
+import { isShown } from "@/lib/launch";
 
 const LINKS = [
   { label: "The pilot", href: "/pilot" },
@@ -27,7 +28,7 @@ export default function Footer() {
           </a>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-7 gap-y-3">
-          {LINKS.map((l) => (
+          {LINKS.filter((l) => isShown(l.href)).map((l) => (
             <Link key={l.href} href={l.href} className="up-link">
               {l.label}
             </Link>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_LEGAL } from "@/lib/launch";
 import LegalPage, { DRAFT, LEGAL, fill } from "@/components/LegalPage";
 import { BRAND } from "@/lib/offer";
 
@@ -10,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
+  if (!SHOW_LEGAL) notFound();
   return (
     <LegalPage title="What do we do with your data?" lede="We use it to do the work you asked for. We don't sell it.">
       <h2>What do you collect?</h2>

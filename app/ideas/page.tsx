@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_IDEAS } from "@/lib/launch";
 import PageHero from "@/components/PageHero";
 import IdeasTool from "@/components/IdeasTool";
 import { pageOpenGraph } from "@/lib/site";
@@ -14,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function IdeasPage() {
+  if (!SHOW_IDEAS) notFound();
   return (
     <main id="main-content" tabIndex={-1}>
       <PageHero

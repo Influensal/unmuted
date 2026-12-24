@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SHOW_LEGAL } from "@/lib/launch";
 import Link from "next/link";
 import LegalPage, { DRAFT, LEGAL, fill } from "@/components/LegalPage";
 import { BRAND, GUARANTEES, PILOT, PLAN, usd } from "@/lib/offer";
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
+  if (!SHOW_LEGAL) notFound();
   return (
     <LegalPage title="What are you agreeing to?" lede="What you pay, what you get, who owns the work and how to stop.">
       <h2>Who is this with?</h2>
