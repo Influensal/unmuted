@@ -8,7 +8,7 @@ import { glideTo } from "./glide";
 /* The homepage headline, and the batch picker that makes it theirs.
    Outreach links can arrive with the batch already picked: /?batch=s26
    Only W27 may ever read about Demo Day: for every other batch it is over. */
-const AFTER = "Buyers and hires look you up before they reply. Give them something to find.";
+const AFTER = "Buyers look you up before they reply. Don't be a blank page.";
 
 const BATCHES = [
   {
@@ -18,11 +18,11 @@ const BATCHES = [
   },
   { key: "f26", label: "F26", line: "The batch is over. Now your buyers need to find you." },
   { key: "s26", label: "S26", line: AFTER },
-  { key: "x26", label: "Spring 26", line: AFTER },
+  { key: "x26", label: "X26", line: AFTER },
 ];
 
 /* before anyone picks: true for every batch */
-const ANYONE = "Investors, buyers and hires look you up first. Give them something to find.";
+const ANYONE = "People look you up before they reply. Don't be a blank page.";
 
 const noSub = () => () => {};
 const readBatch = () => new URLSearchParams(window.location.search).get("batch")?.toLowerCase() ?? "";
@@ -44,6 +44,7 @@ export default function HeroBatch() {
     glideTo(el);
     const ro = new ResizeObserver(() => glideTo(el));
     ro.observe(el);
+    if (el.parentElement) ro.observe(el.parentElement);
     return () => ro.disconnect();
   }, [key]);
 
@@ -57,9 +58,9 @@ export default function HeroBatch() {
         <span className="up-serif up-metal block">Now everyone else.</span>
       </h1>
 
-      <fieldset className="up-rise mt-10" style={{ ["--d" as string]: "220ms" }}>
+      <fieldset className="up-rise mt-8 sm:mt-10" style={{ ["--d" as string]: "220ms" }}>
         <legend className="mx-auto mb-3 text-[0.88rem]" style={{ color: "var(--mute)" }}>Which batch are you?</legend>
-        <div className="up-glide up-batch mx-auto flex w-full max-w-[25rem] rounded-full p-1">
+        <div className="up-glide up-batch mx-auto flex w-full max-w-[21rem] rounded-full p-1">
           {BATCHES.map((b) => (
             <label key={b.key} ref={(el) => { labels.current[b.key] = el; }} data-on={key === b.key}>
               <input type="radio" name="batch" value={b.key} checked={key === b.key} onChange={() => setPicked(b.key)} className="sr-only" />
@@ -70,8 +71,11 @@ export default function HeroBatch() {
       </fieldset>
 
       {/* keyed, so a new batch brings its own line in; the box keeps its height */}
-      <div className="mx-auto mt-7 flex min-h-[4.8rem] max-w-[50rem] items-center justify-center sm:min-h-[2rem]" aria-live="polite">
-        <p key={line} className="up-batch-line text-balance text-[1.15rem] font-medium leading-snug sm:text-[1.3rem]">{line}</p>
+      <div className="up-rise mx-auto mt-7 min-h-[7.3rem] max-w-[21rem] sm:mt-8 sm:min-h-[3.9rem] sm:max-w-[42rem]" style={{ ["--d" as string]: "300ms" }} aria-live="polite">
+        <p key={line} className="up-batch-line text-[1.12rem] leading-normal sm:text-[1.2rem]">
+          <span className="block text-balance">{line}</span>{" "}
+          <span className="mt-2 block text-balance sm:mt-1" style={{ color: "var(--mute)" }}>One hour a week on camera, and we run your LinkedIn and X.</span>
+        </p>
       </div>
     </>
   );

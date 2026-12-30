@@ -25,7 +25,7 @@ export default function Home() {
       <JsonLd data={[service, faqPage(FAQ_PREVIEW, "/")]} />
       <main id="main-content" tabIndex={-1}>
       {/* ---------- hero ---------- */}
-    <section className="relative overflow-hidden px-5 pb-56 pt-36 sm:pb-72 sm:pt-44">
+    <section className="relative overflow-hidden px-5 pb-56 pt-32 sm:pb-72 sm:pt-44">
       <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 50% at 50% 0%, var(--top-light), transparent 70%)" }} />
       <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[900px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(20px)" }} />
       <div
@@ -43,37 +43,19 @@ export default function Home() {
         <div className="mx-auto max-w-[1040px] text-center">
           <HeroBatch />
 
-          <p className="up-rise mx-auto mt-3 max-w-[34rem] text-[1.08rem] leading-relaxed sm:text-[1.2rem]" style={{ color: "var(--mute)", ["--d" as string]: "240ms" }}>
-            One hour a week on camera. We write, edit, post and reply on LinkedIn and X, in your voice.
-          </p>
-
-          <div className="up-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "360ms" }}>
-            <Link href={LINKS.pilot} className="up-btn up-btn-light px-6 py-3.5 text-[0.98rem]">
-              {`Start the ${PILOT.weeks}-week pilot`} <Chevron />
+          {/* two buttons of one size: side by side, or stacked full width on a phone */}
+          <div className="up-rise mx-auto mt-9 grid max-w-[21rem] gap-3 sm:mt-10 sm:max-w-[27rem] sm:grid-cols-2" style={{ ["--d" as string]: "360ms" }}>
+            <Link href={LINKS.pilot} className="up-btn up-btn-light h-[3.25rem] justify-center text-[1rem]">
+              {CTA.pilotShort} <Chevron />
             </Link>
-            <a href="#work" className="up-btn up-btn-ghost px-6 py-3.5 text-[0.98rem]">See the work</a>
+            <Link href={LINKS.call} className="up-btn up-btn-ghost h-[3.25rem] justify-center text-[1rem]">{CTA.call}</Link>
           </div>
-          <p className="up-rise mt-6 text-[0.95rem]" style={{ ["--d" as string]: "420ms" }}>
-            {`${usd(PILOT.price)}. ${PILOT.refundShort}`}
-          </p>
-          <p className="up-rise mt-2 text-[0.92rem]" style={{ color: "var(--mute)", ["--d" as string]: "440ms" }}>
-            Rather talk first? <Link href={LINKS.call} className="up-link underline underline-offset-4">{CTA.call}</Link>
+          <p className="up-rise mx-auto mt-5 max-w-[21rem] text-balance text-[0.9rem] leading-relaxed sm:max-w-none" style={{ color: "var(--mute)", ["--d" as string]: "420ms" }}>
+            {`${usd(PILOT.price)} for ${PILOT.weeks} weeks. ${PILOT.refundShort}`}
           </p>
 
           <VSL />
 
-          <div className="up-stats up-rise mx-auto mt-14 grid max-w-[640px] grid-cols-3 sm:mt-16" style={{ ["--d" as string]: "480ms" }}>
-            {[
-              ["1 hr", "a week on camera"],
-              ["10 min", "to approve the week"],
-              [usd(PILOT.price), `for the ${PILOT.weeks}-week pilot`],
-            ].map(([n, l], i) => (
-              <div key={n} className="px-3 sm:px-4" style={i ? { boxShadow: "inset 1px 0 0 var(--line)" } : undefined}>
-                <p className="up-display text-[1.9rem] sm:text-[2.9rem]" style={{ lineHeight: 1 }}>{n}</p>
-                <p className="mt-2 text-[0.8rem] sm:text-[0.88rem]" style={{ color: "var(--mute)" }}>{l}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
