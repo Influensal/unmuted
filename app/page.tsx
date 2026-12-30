@@ -12,7 +12,7 @@ import Pricing from "@/components/sections/Pricing";
 import VSL from "@/components/sections/VSL";
 import IdeasBand from "@/components/sections/IdeasBand";
 import { SHOW_IDEAS } from "@/lib/launch";
-import HeroHook from "@/components/HeroHook";
+import HeroBatch from "@/components/HeroBatch";
 import ReelGrid from "@/components/ReelGrid";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 
@@ -25,11 +25,11 @@ export default function Home() {
       <JsonLd data={[service, faqPage(FAQ_PREVIEW, "/")]} />
       <main id="main-content" tabIndex={-1}>
       {/* ---------- hero ---------- */}
-    <section className="up-hero relative overflow-hidden px-5 pb-56 pt-36 sm:pb-72 sm:pt-44">
+    <section className="relative overflow-hidden px-5 pb-56 pt-36 sm:pb-72 sm:pt-44">
       <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 50% at 50% 0%, var(--top-light), transparent 70%)" }} />
       <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[900px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(20px)" }} />
       <div
-        className="up-hero-wave pointer-events-none absolute inset-x-0 -bottom-[210px] h-[520px] sm:-bottom-[250px] sm:h-[600px]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[210px] h-[520px] sm:-bottom-[250px] sm:h-[600px]"
         style={{ WebkitMaskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)", maskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)" }}
       >
         <Waveform name="hero" />
@@ -40,20 +40,11 @@ export default function Home() {
         <span className="up-rail left-0 hidden lg:block" />
         <span className="up-rail right-0 hidden lg:block" />
 
-        <div className="mx-auto max-w-[900px] text-center">
-          <Link href={LINKS.pilot} className="up-chip up-rise text-[0.82rem]" style={{ color: "var(--mute)" }}>
-            <img src="/logo-yc.svg" alt="" className="h-[20px] w-[20px] rounded-full" />
-            <span style={{ color: "var(--fg)" }}>For YC founders</span>
-            <span className="h-3 w-px" style={{ background: "var(--line-strong)" }} />
-            <span className="up-dot" />
-            <span>Start any day</span>
-            <Chevron />
-          </Link>
+        <div className="mx-auto max-w-[1040px] text-center">
+          <HeroBatch />
 
-          <HeroHook />
-
-          <p className="up-rise mx-auto mt-8 max-w-[34rem] text-[1.08rem] leading-relaxed sm:text-[1.2rem]" style={{ color: "var(--mute)", ["--d" as string]: "240ms" }}>
-            Great on a call, silent online. <span style={{ color: "var(--fg)" }}>Give us one hour a week on camera</span> and be known by Demo Day. We write, edit, post and reply, in your voice.
+          <p className="up-rise mx-auto mt-3 max-w-[34rem] text-[1.08rem] leading-relaxed sm:text-[1.2rem]" style={{ color: "var(--mute)", ["--d" as string]: "240ms" }}>
+            One hour a week on camera. We write, edit, post and reply on LinkedIn and X, in your voice.
           </p>
 
           <div className="up-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "360ms" }}>
