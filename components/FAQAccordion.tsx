@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
-export type QAItem = { q: string; a: string };
+/* `link` points to a longer answer (a guide or a comparison) */
+export type QAItem = { q: string; a: string; link?: { href: string; label: string } };
 
 function Item({
   qa,
@@ -50,6 +52,12 @@ function Item({
         <div className="overflow-hidden">
           <p className="max-w-[40rem] pb-7 pl-11 leading-relaxed" style={{ color: "var(--mute)" }}>
             {qa.a}
+            {qa.link && (
+              <>
+                {" "}
+                <Link href={qa.link.href} tabIndex={open ? undefined : -1} className="up-link underline underline-offset-4">{qa.link.label}</Link>
+              </>
+            )}
           </p>
         </div>
       </div>

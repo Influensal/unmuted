@@ -7,6 +7,7 @@ import { FAQ_PREVIEW } from "@/data/faqData";
 import { LOGOS } from "@/data/proof";
 import { Waveform, Chevron, Eyebrow, H2, em } from "@/components/premium";
 import ClientStory from "@/components/sections/ClientStory";
+import WhatChanges from "@/components/sections/WhatChanges";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Pricing from "@/components/sections/Pricing";
 import VSL from "@/components/sections/VSL";
@@ -17,7 +18,7 @@ import ReelGrid from "@/components/ReelGrid";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 
 /* The homepage, in the premium style (STYLE_GUIDE.md). Order follows the
-   rebuild plan: buyer and proof first, then the work, the week, the price,
+   rebuild plan: who they are, what changes for them, the week, the work, proof, the price,
    a free way in, and the close. Longer lists live on their own pages. */
 export default function Home() {
   return (
@@ -93,14 +94,16 @@ export default function Home() {
       </div>
     </section>
 
-    <HowItWorks />
+    <WhatChanges n="01" />
+
+    <HowItWorks n="02" />
 
     {/* ---------- the work ---------- */}
     <section id="work" className="scroll-mt-24 px-5 pt-24 sm:pt-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-[640px]">
-            <Eyebrow n="02">The work</Eyebrow>
+            <Eyebrow n="03">The work</Eyebrow>
             <H2 className="mt-5">Some of the videos {em("we\u2019ve made.")}</H2>
           </div>
           <Link href="/work" className="up-btn up-btn-ghost self-start px-5 py-3 text-[0.92rem] sm:self-auto">All work <Chevron /></Link>
@@ -112,17 +115,17 @@ export default function Home() {
       </div>
     </section>
 
-    <ClientStory more study n="03" />
+    <ClientStory more study n="04" />
 
-    <Pricing n="04" />
+    <Pricing n="05" />
 
-    {SHOW_IDEAS && <IdeasBand n="05" />}
+    {SHOW_IDEAS && <IdeasBand n="06" />}
 
     {/* ---------- faq ---------- */}
     <section id="faq" className="scroll-mt-24 px-5 py-28 sm:py-40" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div data-reveal>
-          <Eyebrow n={SHOW_IDEAS ? "06" : "05"}>Questions</Eyebrow>
+          <Eyebrow n={SHOW_IDEAS ? "07" : "06"}>Questions</Eyebrow>
           <H2 className="mt-5">Before {em("you ask.")}</H2>
           <Link href="/faq" className="up-link mt-6 inline-flex items-center gap-1.5 text-[0.95rem]">Every question <Chevron /></Link>
         </div>
@@ -133,7 +136,7 @@ export default function Home() {
                 {f.q}
                 <span className="up-plus grid h-8 w-8 shrink-0 place-items-center rounded-full text-[1.1rem] transition duration-300" style={{ background: "var(--ghost)" }}>+</span>
               </summary>
-              <p className="max-w-[40rem] pb-7 leading-relaxed" style={{ color: "var(--mute)" }}>{f.a}</p>
+              <p className="max-w-[40rem] pb-7 leading-relaxed" style={{ color: "var(--mute)" }}>{f.a}{f.link && <>{" "}<Link href={f.link.href} className="up-link underline underline-offset-4">{f.link.label}</Link></>}</p>
             </details>
           ))}
         </div>

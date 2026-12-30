@@ -290,7 +290,7 @@ ${pieces.length ? `<section class="sec alt" id="content">
     </div>
     <div class="proof">
       <div class="reveal">
-        <video controls playsinline preload="metadata" poster="/yousef-helal-poster.jpg"><source src="/yousef-helal-testimonial.mp4" type="video/mp4"></video>
+        <video controls playsinline preload="metadata" poster="/yousef-helal-poster.jpg"><source src="/yousef-helal-testimonial.mp4" type="video/mp4"><track kind="captions" src="/yousef-helal-captions.vtt" srclang="en" label="English" default></video>
         <p class="who"><b>Yousef Helal</b>Founder of Gradon (YC F26) and Vendo (YC S26)</p>
       </div>
       <div class="shots reveal">

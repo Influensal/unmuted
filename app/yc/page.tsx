@@ -107,10 +107,10 @@ export default function YCPage() {
         title={<>Posting {em("during the batch.")}</>}
         rows={[
           { q: "When should I start posting?", a: <>In the first weeks of the batch. People trust names they&rsquo;ve seen many times, and that takes weeks, not days. Our guide covers <Link href="/guides/when-yc-founders-should-start-posting" className={ul}>when to start</Link>.</> },
-          { q: "What is the Demo Day kit?", a: `${DEMO_DAY_KIT?.detail} It's included in every plan.` },
+          { q: "What is the Demo Day kit?", a: <>{`${DEMO_DAY_KIT?.detail} It's included in every plan.`} Launching soon? Read <Link href="/guides/yc-launch-post-and-video" className={ul}>how to plan a launch post and video</Link>.</> },
           { q: "How much time does it take?", a: <>About 70 minutes a week: one recorded hour and a {FOUNDER_TIME.approvalMinutes}-minute approval. See <Link href="/how-it-works" className={ul}>how a week works</Link>.</> },
           { q: "Can I start in the middle of the batch?", a: <>Yes, any day. Try it for two weeks with <Link href="/pilot" className={ul}>the pilot</Link>.</> },
-          { q: "What if my Demo Day has passed?", a: "Then your buyers and hires matter most. We post the raise, your customers and what you're building, so they know you before the first call." },
+          { q: "What if my Demo Day has passed?", a: <>Then your buyers and hires matter most. We post the raise, your customers and what you&rsquo;re building, so they know you before the first call. See <Link href="/guides/what-yc-founders-should-post-after-demo-day" className={ul}>what to post after Demo Day</Link>.</> },
         ]}
       />
 

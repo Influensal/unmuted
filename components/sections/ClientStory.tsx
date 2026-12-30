@@ -19,7 +19,7 @@ import { Chevron, Eyebrow, H2, Shot, em } from "../premium";
 const VIDEO = "/yousef-helal-testimonial.mp4";
 const POSTER = "/yousef-helal-poster.jpg";
 const CAPTIONS = "/yousef-helal-captions.vtt";
-const QUOTE = "";
+const QUOTE = "We hired Abhinav around midway through the batch, and he was absolutely amazing.";
 /* the day the video was recorded (from the original file) */
 const RECORDED = "2026-12-03";
 
@@ -29,6 +29,16 @@ const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
 const exists = (file: string) =>
   fs.existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")));
 
+/* the spoken words, read from the captions file so the two can't drift apart */
+function readTranscript() {
+  if (!exists(CAPTIONS)) return "";
+  return fs
+    .readFileSync(path.join(process.cwd(), "public", CAPTIONS), "utf8")
+    .split(/\r?\n/)
+    .filter((l) => l && l !== "WEBVTT" && !l.includes("-->"))
+    .join(" ");
+}
+
 /* `more` adds two extra founder texts underneath, for the homepage; `brief` is the
    short version for /pilot: the video, with the heading and one text beside it;
    `study` links to the case study */
@@ -36,11 +46,12 @@ export default function ClientStory({ more = false, brief = false, study = false
   if (!exists(VIDEO)) return null;
   const poster = exists(POSTER) ? POSTER : undefined;
   const captions = exists(CAPTIONS);
+  const transcript = readTranscript();
 
   const heading = (
     <>
       <Eyebrow n={n}>Founder story</Eyebrow>
-      <H2 className="mt-5">A two-time YC founder, {em("in his own words.")}</H2>
+      <H2 className="mt-5">A YC founder, {em("in his own words.")}</H2>
     </>
   );
 
@@ -53,6 +64,7 @@ export default function ClientStory({ more = false, brief = false, study = false
           contentPath: VIDEO,
           thumbnailPath: poster ?? "/opengraph-image",
           uploadDate: RECORDED,
+          transcript: transcript || undefined,
         })}
       />
       <div className="mx-auto max-w-[1200px]">
@@ -86,6 +98,12 @@ export default function ClientStory({ more = false, brief = false, study = false
               <span className="block text-[0.85rem]" style={{ color: "var(--mute)" }}>
                 Vendo (YC S26) · Gradon (YC F26)
               </span>
+              {transcript && (
+                <details className="mt-3 text-[0.88rem]" style={{ color: "var(--mute)" }}>
+                  <summary className="up-link w-fit cursor-pointer underline underline-offset-4">Read the transcript</summary>
+                  <p className="mt-3 leading-relaxed">{transcript}</p>
+                </details>
+              )}
             </figcaption>
           </figure>
 

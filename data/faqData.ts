@@ -23,6 +23,7 @@ const weeklyMinutes = FOUNDER_TIME.recordingHoursPerWeek * 60 + FOUNDER_TIME.app
 const COST: QAItem = {
   q: "How much does it cost?",
   a: `${price} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice. No setup fee. You can start with a ${PILOT.weeks}-week pilot for ${pilotPrice}.`,
+  link: { href: "/guides/founder-content-agency-cost", label: "See what others charge" },
 };
 const TRIAL: QAItem = {
   q: "Can I try it first?",
@@ -31,6 +32,7 @@ const TRIAL: QAItem = {
 const TIME: QAItem = {
   q: "How much of my time does it take?",
   a: `About ${weeklyMinutes} minutes a week: one recorded hour, plus a ${FOUNDER_TIME.approvalMinutes}-minute approval. ${FOUNDER_TIME.async}`,
+  link: { href: "/guides/how-much-time-founder-content-takes", label: "Where the time goes" },
 };
 const VOICE: QAItem = {
   q: "Will it sound like me?",
@@ -67,6 +69,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         q: "How is this different from a ghostwriter?",
         a: "A ghostwriter writes text. We also make your short videos, post everything, and reply for you, all from one hour of your time.",
+        link: { href: "/compare/ghostwriter", label: "See them side by side" },
       },
       {
         q: "Do you use AI to write it?",
@@ -148,6 +151,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         q: "Do you help with Demo Day?",
         a: "Yes. The Demo Day kit is included: the posts and videos for Demo Day or a launch, scripted into your recording hour.",
+        link: { href: "/guides/yc-launch-post-and-video", label: "How to plan a launch" },
       },
       {
         q: "Do you write my investor update?",
@@ -166,6 +170,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         q: "How do I know it's working?",
         a: "Each month you get a one-page report: what worked, and what changes next month.",
+        link: { href: "/guides/is-founder-led-content-working", label: "What to track" },
       },
       PROMISE,
       {

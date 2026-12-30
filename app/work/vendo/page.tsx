@@ -78,7 +78,7 @@ export default function VendoPage() {
       <section className="bg-ink pb-20 sm:pb-28">
         <div className="prose-u px-5 sm:px-0">
           <p>
-            Yousef has founded two YC companies: Gradon (F26) and Vendo (S26).
+            Yousef and Nour now run Gradon (YC F26).
             See <Link href="/work">more of the work</Link>, or{" "}
             <Link href="/pilot">try it yourself for two weeks</Link>.
           </p>

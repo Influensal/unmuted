@@ -159,6 +159,7 @@ export function videoObject(opts: {
   contentPath: string;
   thumbnailPath: string;
   uploadDate: string;
+  transcript?: string;
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -168,6 +169,7 @@ export function videoObject(opts: {
     contentUrl: `${SITE_URL}${opts.contentPath}`,
     thumbnailUrl: `${SITE_URL}${opts.thumbnailPath}`,
     uploadDate: opts.uploadDate,
+    ...(opts.transcript ? { transcript: opts.transcript } : {}),
     publisher: { "@id": ORG_ID },
   };
 }
