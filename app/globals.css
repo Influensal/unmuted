@@ -475,6 +475,11 @@ a:hover > .up-chev {
     font-size: clamp(3.6rem, 6.3vw, 5.5rem);
   }
 }
+@media (min-width: 1024px) {
+  .up-hook-side {
+    font-size: clamp(3.6rem, 5.6vw, 5.1rem);
+  }
+}
 .up-hook-yc {
   display: inline-block;
   width: 0.82em;
