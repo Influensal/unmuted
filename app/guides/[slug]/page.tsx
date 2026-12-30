@@ -38,7 +38,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = GUIDES.find((x) => x.slug === slug);
   if (!g) notFound();
   const path = `/guides/${g.slug}`;
-  const others = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+  // the next three in the list, looping round, so every guide gets linked to
+  const at = GUIDES.indexOf(g);
+  const others = [1, 2, 3].map((n) => GUIDES[(at + n) % GUIDES.length]);
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -51,7 +53,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           ]),
         ]}
       />
-      <PageHero eyebrow="guide" title={g.title}>
+      <PageHero eyebrow="guide" title={g.title.replace("founder-led", "founder\u2011led") /* keep it on one line */}>
         <p className="mono-label mt-6 text-steel">{`updated ${dateLabel(g.modified)}`}</p>
       </PageHero>
 
@@ -85,6 +87,19 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
               <Link href="/how-it-works">How it works</Link>
             </p>
           </div>
+
+          {g.sources && (
+            <>
+              <h2>Sources</h2>
+              <ul>
+                {g.sources.map((src) => (
+                  <li key={src.href}>
+                    <a href={src.href} target="_blank" rel="noopener noreferrer">{src.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2>More guides</h2>
           <ul>

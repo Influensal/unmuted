@@ -19,12 +19,15 @@ export type Guide = {
   answer: string;
   sections: { h: string; p?: string[]; list?: string[] }[];
   example: { h: string; p: string };
+  /** outside pages the facts were read on */
+  sources?: { label: string; href: string }[];
   closing: string;
   published: string;
   modified: string;
 };
 
 const D = "2026-12-11";
+const D2 = "2026-12-31";
 
 export const GUIDES: Guide[] = [
   {
@@ -151,6 +154,129 @@ export const GUIDES: Guide[] = [
     modified: D,
   },
   {
+    slug: "yc-launch-post-and-video",
+    title: "How do I plan a YC launch post and video?",
+    description:
+      "How to plan a YC launch: where to post, what to say first, how to make a simple launch video, and what to do on the day.",
+    answer:
+      "Say what you do in one plain sentence, then show it working. Use that same message everywhere, but write a different post for LinkedIn, X, YC's launch page and Hacker News.",
+    sections: [
+      {
+        h: "Where should I launch?",
+        list: [
+          "YC's launch page. It's public, and companies post there years after their batch, so you haven't missed it.",
+          "LinkedIn, from your own profile. Your buyers, old colleagues and future hires are there.",
+          "X, from your own account. Other founders and many investors are there.",
+          "Hacker News, if builders would find it interesting. YC startups can apply for a Launch HN. You only get one, and the team can take up to two weeks to say yes, so apply early.",
+        ],
+      },
+      {
+        h: "What goes in the post?",
+        list: [
+          "Line one: what you do and who it's for. No \"we're excited to announce\".",
+          "The problem, and where you were when you ran into it.",
+          "What it does now, not what it will do one day.",
+          "One piece of proof: a customer, a number or a demo.",
+          "One ask: try it, book a call, or send it to one person.",
+        ],
+      },
+      {
+        h: "What goes in the launch video?",
+        p: ["Keep it simple. You talking, then the product working, beats an expensive film that never says what you do."],
+        list: [
+          "Open with the problem or the product. Skip the logo.",
+          "Say what you do in the first few seconds.",
+          "Show the real product doing one thing from start to finish.",
+          "End with the same ask as the post.",
+          "Add captions, because many people watch with the sound off.",
+        ],
+      },
+      {
+        h: "How is Hacker News different?",
+        p: [
+          "Its own guide asks you to write like you're talking to another engineer. No sales talk, no \"fastest\" or \"best\", clear pricing, and a way to try the product without a sign-up wall.",
+          "Don't ask friends to leave nice comments. It's against the rules, and the guide calls it the worst mistake you can make there.",
+        ],
+      },
+      {
+        h: "What do I do on launch day?",
+        list: [
+          "Have every post and video finished the day before.",
+          "Block the day for replies. Answer every real question.",
+          "Send the link personally to customers and people who asked about it.",
+          "Write down the questions you keep getting. Those are your next posts.",
+        ],
+      },
+      {
+        h: "What if hardly anyone notices?",
+        p: ["Launch again. A new feature, a first big customer or a lesson learned is a good reason to post. One quiet day doesn't mean the product is bad."],
+      },
+    ],
+    example: {
+      h: "An example",
+      p: "Weak: \"We're thrilled to launch the future of finance operations.\" Clear: \"We chase late invoices for small construction firms. I used to do it by hand at my dad's company. Here's one getting paid.\" We made this one up to show the difference.",
+    },
+    sources: [
+      { label: "Hacker News: Launch HN instructions for YC startups", href: "https://news.ycombinator.com/yli.html" },
+      { label: "YC's public launch page", href: "https://www.ycombinator.com/launches" },
+    ],
+    closing: `${BRAND.name} can script your launch posts and videos into your weekly recording hour. That's you on camera, not an animated product film. Try it first with the ${PILOT_LINE}.`,
+    published: D2,
+    modified: D2,
+  },
+  {
+    slug: "what-yc-founders-should-post-after-demo-day",
+    title: "What should YC founders post after Demo Day?",
+    description:
+      "What to post once YC Demo Day is over: customer stories, what you're learning, and who you're hiring, so buyers and hires can find you.",
+    answer:
+      "Stop posting for investors and start posting for buyers and hires. Share customer problems, what you shipped, what you got wrong and who you're looking for.",
+    sections: [
+      {
+        h: "What changes after Demo Day?",
+        p: [
+          "During the batch, everyone is watching. Afterwards, nobody is waiting for your update. The people who matter now are the ones checking you out before they reply: a buyer, a candidate, or an investor for the next round.",
+        ],
+      },
+      {
+        h: "What should I post for buyers?",
+        list: [
+          "A problem you hear on nearly every sales call.",
+          "How one customer did the job before, and how they do it now, with permission.",
+          "An honest answer to the objection you hear most.",
+          "Who your product is not for.",
+        ],
+      },
+      {
+        h: "What should I post for hires?",
+        list: [
+          "The hardest problem the team is working on.",
+          "How you make decisions, with a real one.",
+          "The role, what the first month looks like, and why it matters.",
+        ],
+      },
+      {
+        h: "What if I went quiet for months?",
+        p: ["Just start. You don't need a comeback post or an apology. Post something useful today, and do it again in two days."],
+      },
+      {
+        h: "Isn't this a distraction from building?",
+        p: [
+          "It can be. Sam Altman wrote that many startups slow down after YC because they swap building and selling for \"fake work\", and he names chasing personal press as one of the worst kinds.",
+          "So keep it close to selling. If a post wouldn't help a buyer, a candidate or a customer, skip it. And put a limit on the time it takes you each week.",
+        ],
+      },
+    ],
+    example: {
+      h: "An example week",
+      p: "Monday: a question three buyers asked last week, answered. Wednesday: a short video of you explaining a mistake and what you changed. Friday: what shipped, and the customer who asked for it. All of it can come from one conversation.",
+    },
+    sources: [{ label: "Sam Altman: The Post-YC Slump", href: "https://blog.samaltman.com/the-post-yc-slump" }],
+    closing: `${BRAND.name} turns one recorded hour a week into that whole week of posts on LinkedIn and X, so you can get back to building and selling. Try it first with the ${PILOT_LINE}.`,
+    published: D2,
+    modified: D2,
+  },
+  {
     slug: "linkedin-or-x-for-yc-founders",
     title: "LinkedIn or X: where should a YC founder post?",
     description:
@@ -219,6 +345,63 @@ export const GUIDES: Guide[] = [
     closing: `With ${BRAND.name}, your time is one recorded hour and a ${FOUNDER_TIME.approvalMinutes}-minute approval each week.`,
     published: D,
     modified: D,
+  },
+  {
+    slug: "is-founder-led-content-working",
+    title: "How do I know if founder-led content is working?",
+    description:
+      "How to measure founder-led content without fancy tools: who replies, what people say on calls, and one question to ask every new lead.",
+    answer:
+      "Look at who responds, not how many. It's working when the right people reply, mention your posts on calls, or tell you that's how they found you.",
+    sections: [
+      {
+        h: "What should I track?",
+        list: [
+          "Replies and messages from people you'd want as customers, hires or investors.",
+          "Calls where someone says \"I saw your post\".",
+          "Leads who found you through your content.",
+          "Deals where the buyer had already seen your posts.",
+        ],
+      },
+      {
+        h: "What's the easiest way to track it?",
+        p: [
+          "Ask every new lead one question: \"How did you hear about us?\" Leave it as an empty box, not a list of options, and ask it again on the call.",
+          "Then keep one simple sheet: the date, the person, what they mentioned and what happened next. People often read for weeks before they say anything, so link clicks alone will miss a lot of it.",
+        ],
+      },
+      {
+        h: "Which numbers can fool me?",
+        list: [
+          "Views. A joke can beat your best customer story and bring in nobody.",
+          "Followers. A thousand strangers are worth less than ten buyers.",
+          "Likes from friends and batchmates. Kind, but they aren't buying.",
+        ],
+      },
+      {
+        h: "How long should I give it?",
+        p: [
+          "There's no fixed date, and anyone who promises one is guessing. Look for early signs first, like replies from the right people. Leads usually come later, and deals later still.",
+          "Check once a month, not after every post.",
+        ],
+      },
+      {
+        h: "What if it isn't working?",
+        list: [
+          "Lots of views, wrong people: talk about your buyer's problem, not startup life.",
+          "Right people, no replies: take a clearer position, or ask a real question.",
+          "Replies, no calls: say what you do and how to reach you more often.",
+          "Nothing at all: check that you've really posted every week before you change the plan.",
+        ],
+      },
+    ],
+    example: {
+      h: "An example",
+      p: "Post A gets 20,000 views and no messages. Post B gets 900 views, and two heads of finance write to you. Make more of post B. The numbers are made up, but the choice is one you'll face.",
+    },
+    closing: `With ${BRAND.name}, you get a one-page report each month: what worked, and what changes next month. We don't promise followers or revenue. Try it first with the ${PILOT_LINE}.`,
+    published: D2,
+    modified: D2,
   },
   {
     slug: "ghostwriter-vs-agency-vs-in-house",

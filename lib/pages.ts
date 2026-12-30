@@ -36,7 +36,7 @@ const ALL_CORE: SitePage[] = [
 export const CORE_PAGES = ALL_CORE.filter((p) => isShown(p.path));
 
 export const LEARN_PAGES: SitePage[] = [
-  { path: "/guides", name: "Guides", about: "every guide, one founder question each", updated: D, priority: 0.6, group: "learn" },
+  { path: "/guides", name: "Guides", about: "every guide, one founder question each", updated: "2026-12-31", priority: 0.6, group: "learn" },
   ...GUIDES.map((g): SitePage => ({
     path: `/guides/${g.slug}`,
     name: g.title,
