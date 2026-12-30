@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { LogoLockup } from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import Chevron from "./Chevron";
+import { glideTo } from "./glide";
 import { CTA, LINKS as OFFER_LINKS } from "@/lib/offer";
 
 const LINKS = [
@@ -96,7 +97,11 @@ export default function Nav() {
           </Link>
 
           {/* the middle column is exactly centered between the two sides */}
-          <div className="hidden items-center gap-8 text-[0.92rem] lg:flex">
+          <div
+            className="up-glide up-nav-links hidden items-center text-[0.92rem] lg:flex"
+            onPointerLeave={(e) => { delete e.currentTarget.dataset.glide; }}
+            onBlur={(e) => { delete e.currentTarget.dataset.glide; }}
+          >
             {LINKS.map((l) => {
               const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
               return (
@@ -104,7 +109,9 @@ export default function Nav() {
                   key={l.href}
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className="up-link"
+                  className="up-link rounded-full px-4 py-2"
+                  onPointerEnter={(e) => glideTo(e.currentTarget)}
+                  onFocus={(e) => glideTo(e.currentTarget)}
                   style={active ? { color: "var(--fg)" } : undefined}
                 >
                   {l.label}

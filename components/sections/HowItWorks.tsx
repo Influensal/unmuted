@@ -1,3 +1,4 @@
+import ApprovalDemo from "../ApprovalDemo";
 import { Eyebrow, H2, em } from "../premium";
 import { WEEK_STEPS, FOUNDER_TIME } from "@/lib/offer";
 
@@ -29,17 +30,7 @@ function ApprovalFlow() {
           You watch the batch once, tap approve, and it’s live all week. Nothing else to do.
         </p>
       </div>
-      <div className="p-8 sm:p-12" style={{ boxShadow: "inset 1px 0 0 var(--line)" }}>
-        <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>This week, scheduled</p>
-        <ul className="mt-5">
-          {SCHEDULE.map((d) => (
-            <li key={d.day} className="flex items-center gap-4 py-3.5" style={{ boxShadow: "inset 0 -1px 0 var(--line)" }}>
-              <span className="w-10 shrink-0 text-[0.85rem]" style={{ color: "var(--accent)" }}>{d.day}</span>
-              <span>{d.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ApprovalDemo slots={SCHEDULE} />
     </figure>
   );
 }

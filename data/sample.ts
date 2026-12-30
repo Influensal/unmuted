@@ -8,8 +8,24 @@ export const SAMPLE_WORK = {
   label: "An example we wrote. Not a client.",
   who: "A founder selling invoicing software to plumbers",
   question: "What did you get wrong about your customers?",
-  answer:
-    "Yeah so, honestly, I thought plumbers just hated software. And we kept asking people what features they wanted, right? Then I spent a day in a van with one of them. Four apps open on one phone. And it's not that they hate software, it's, you try typing with wet hands. So now you just say what you did and it writes the invoice.",
+  /* `cut` is filler we would strike; `used` lists the pieces built from those words */
+  answer: [
+    { text: "Yeah so, honestly, ", cut: true },
+    { text: "I thought plumbers just hated software.", used: ["linkedin"] },
+    { text: " And " },
+    { text: "we kept asking people what features they wanted", used: ["script", "linkedin"] },
+    { text: ", right?", cut: true },
+    { text: " Then " },
+    { text: "I spent a day in a van", used: ["script", "linkedin", "x"] },
+    { text: " with one of them. Four apps open on one phone.", used: ["script", "linkedin"] },
+    { text: " And it's not that " },
+    { text: "they hate software", used: ["script", "x"] },
+    { text: ", it's, you try", cut: true },
+    { text: " " },
+    { text: "typing with wet hands.", used: ["script", "linkedin", "x"] },
+    { text: " So now you just " },
+    { text: "say what you did and it writes the invoice.", used: ["script", "linkedin"] },
+  ] as { text: string; cut?: boolean; used?: string[] }[],
   pieces: [
     {
       key: "script",
