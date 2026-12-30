@@ -25,7 +25,7 @@ export default function Home() {
       <JsonLd data={[service, faqPage(FAQ_PREVIEW, "/")]} />
       <main id="main-content" tabIndex={-1}>
       {/* ---------- hero ---------- */}
-    <section className="relative overflow-hidden px-5 pb-56 pt-32 sm:pb-72 sm:pt-44">
+    <section className="relative overflow-hidden px-5 pb-[17rem] pt-32 sm:pb-72 sm:pt-44">
       <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 50% at 50% 0%, var(--top-light), transparent 70%)" }} />
       <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[900px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(20px)" }} />
       <div
