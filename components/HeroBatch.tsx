@@ -24,13 +24,12 @@ function readLine() {
   return batch === "w27" && demoDayOver ? AFTER : LINES[batch];
 }
 
-/* `side` is the left-aligned version, for a hero with something on its right */
-export default function HeroBatch({ side = false }: { side?: boolean }) {
+export default function HeroBatch() {
   const line = useSyncExternalStore(() => () => {}, readLine, () => ANYONE);
 
   return (
     <>
-      <h1 className={`up-display up-hook up-rise ${side ? "up-hook-side" : ""}`} style={{ ["--d" as string]: "120ms" }}>
+      <h1 className="up-display up-hook up-rise" style={{ ["--d" as string]: "120ms" }}>
         <span className="inline-block">
           You convinced <img src="/logo-yc.svg" alt="YC" className="up-hook-yc" />
         </span>{" "}
@@ -38,7 +37,7 @@ export default function HeroBatch({ side = false }: { side?: boolean }) {
         <span className="up-serif up-metal block">Now everyone else.</span>
       </h1>
 
-      <p className={`up-rise mx-auto mt-8 max-w-[21rem] text-[1.12rem] leading-normal sm:max-w-[42rem] sm:text-[1.25rem] ${side ? "lg:mx-0" : "sm:mt-10"}`} style={{ ["--d" as string]: "240ms" }}>
+      <p className="up-rise mx-auto mt-8 max-w-[21rem] text-[1.12rem] leading-normal sm:mt-10 sm:max-w-[42rem] sm:text-[1.25rem]" style={{ ["--d" as string]: "240ms" }}>
         <span className="block text-balance">{line}</span>{" "}
         <span className="mt-2 block text-balance sm:mt-1" style={{ color: "var(--mute)" }}>One hour a week on camera, and we run your LinkedIn and X.</span>
       </p>
