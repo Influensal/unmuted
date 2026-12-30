@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LinkedInIcon, XIcon } from "./BrandIcons";
 
 /* The hero headline: the line every founder has heard on a call, with a switch
@@ -8,9 +8,23 @@ import { LinkedInIcon, XIcon } from "./BrandIcons";
    the hero (see .up-hero in globals.css, which reads aria-checked). */
 export default function HeroHook() {
   const [live, setLive] = useState(false);
+  const head = useRef<HTMLHeadingElement>(null);
+
+  // nobody should scroll past a flat wave: leaving the headline behind unmutes it, once
+  useEffect(() => {
+    const el = head.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting || e.boundingClientRect.top > 0) return;
+      setLive(true);
+      io.disconnect();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <h1 className="up-display up-hook up-rise mt-9" data-live={live} style={{ ["--d" as string]: "120ms" }}>
+    <h1 ref={head} className="up-display up-hook up-rise mt-9" data-live={live} style={{ ["--d" as string]: "120ms" }}>
       <span className="block">
         You&rsquo;re{" "}
         <span className="up-swap">
