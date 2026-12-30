@@ -82,6 +82,7 @@ export const PILOT = {
    simply not shown (and stay out of the structured data). */
 export const ABOUT = {
   founderName: "Abhinav",
+  fullName: "Abhinav Singh",
   founderRole: "Founder",
   bio: null as string | null,
   basedIn: null as string | null,
@@ -93,7 +94,11 @@ export const ABOUT = {
     { q: "What I did before", a: "I made and edited short videos for founders, first on my own and then as Weffex Studios. Hundreds of takes taught me that the best line usually comes right after someone thinks we've stopped recording." },
     { q: "What I look for on camera", a: "The moment you stop presenting and start explaining. Your hands move, you talk faster, and you say it the way you'd say it to a friend. That's the take we keep." },
   ] as { q: string; a: string | null; draft?: string }[],
-  profiles: [] as { label: string; href: string }[],
+  /** checked signed in as Abhinav on 2026-12-31 */
+  profiles: [
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/abhinavops" },
+    { label: "X", href: "https://x.com/abhinavops" },
+  ] as { label: string; href: string }[],
 };
 
 export const FOUNDER_TIME = {

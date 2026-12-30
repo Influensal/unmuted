@@ -6,6 +6,7 @@ import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { GUIDES } from "@/data/guides";
 import { JsonLd, article, breadcrumbs } from "@/lib/jsonld";
+import { ABOUT, BRAND } from "@/lib/offer";
 
 export const dynamicParams = false;
 
@@ -54,7 +55,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         ]}
       />
       <PageHero eyebrow="guide" title={g.title.replace("founder-led", "founder\u2011led") /* keep it on one line */}>
-        <p className="mono-label mt-6 text-steel">{`updated ${dateLabel(g.modified)}`}</p>
+        <p className="mt-7 text-[0.98rem]">
+          By <Link href="/about" className="up-link underline underline-offset-4">{ABOUT.fullName}</Link>, founder of {BRAND.name}
+        </p>
+        <p className="mono-label mt-3 text-steel">{`updated ${dateLabel(g.modified)}`}</p>
       </PageHero>
 
       <article className="bg-ink pb-20 sm:pb-28">

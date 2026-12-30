@@ -1,6 +1,6 @@
 import type { QAItem } from "@/components/FAQAccordion";
 import { CONTACT_EMAIL, ONE_LINER, SITE_NAME, SITE_URL } from "@/lib/site";
-import { BRAND, PLAN, PILOT, MONTHLY_OUTPUT, PRICE_LINE } from "@/lib/offer";
+import { ABOUT, BRAND, PLAN, PILOT, MONTHLY_OUTPUT, PRICE_LINE } from "@/lib/offer";
 
 /* Structured data (schema.org JSON-LD). Google, Bing and AI answer engines
    read these to understand who Unmuted Studio is, what it sells and for how much.
@@ -19,6 +19,18 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
 }
 
 const ORG_ID = `${SITE_URL}/#organization`;
+const FOUNDER_ID = `${SITE_URL}/about#abhinav-singh`;
+
+/* the founder: on /about in full, and as the author of every guide */
+export const founder: Json = {
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: ABOUT.fullName,
+  jobTitle: `${ABOUT.founderRole}, ${BRAND.name}`,
+  url: `${SITE_URL}/about`,
+  worksFor: { "@id": ORG_ID },
+  sameAs: ABOUT.profiles.map((p) => p.href),
+};
 
 export const organization: Json = {
   "@context": "https://schema.org",
@@ -30,6 +42,7 @@ export const organization: Json = {
   logo: `${SITE_URL}/logo.png`,
   email: CONTACT_EMAIL,
   description: ONE_LINER,
+  founder,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
@@ -118,7 +131,7 @@ export function breadcrumbs(trail: { name: string; path: string }[]): Json {
   };
 }
 
-/* an article (guides, the comparison list), dated, written by the company */
+/* an article (guides, the comparison list), dated, written by the founder */
 export function article(opts: {
   path: string;
   headline: string;
@@ -135,20 +148,8 @@ export function article(opts: {
     datePublished: opts.published,
     dateModified: opts.modified,
     mainEntityOfPage: `${SITE_URL}${opts.path}`,
-    author: { "@id": ORG_ID },
+    author: founder,
     publisher: { "@id": ORG_ID },
-  };
-}
-
-/* the founder, on /about. Only fields that are actually known are included. */
-export function person(opts: { name: string; jobTitle: string; sameAs?: string[] }): Json {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: opts.name,
-    jobTitle: opts.jobTitle,
-    worksFor: { "@id": ORG_ID },
-    ...(opts.sameAs && opts.sameAs.length ? { sameAs: opts.sameAs } : {}),
   };
 }
 

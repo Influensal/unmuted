@@ -5,7 +5,7 @@ import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { AGENCIES, READ_ON, PUBLISHED, UPDATED } from "@/data/agencies";
 import { JsonLd, article, breadcrumbs } from "@/lib/jsonld";
-import { BRAND } from "@/lib/offer";
+import { ABOUT, BRAND } from "@/lib/offer";
 
 const PATH = "/best-content-agencies-for-yc-founders";
 const TITLE = "The best content agencies for YC founders (December 2026)";
@@ -35,7 +35,10 @@ export default function BestAgenciesPage() {
         title="What are the best content agencies for YC founders?"
         lede="It depends on one thing: will you go on camera every week? Here are the real options, who each suits, the published price and one limit each."
       >
-        <p className="mono-label mt-6 text-steel">{`prices read on ${READ_ON}`}</p>
+        <p className="mt-7 text-[0.98rem]">
+          By <Link href="/about" className="up-link underline underline-offset-4">{ABOUT.fullName}</Link>, founder of {BRAND.name}
+        </p>
+        <p className="mono-label mt-3 text-steel">{`prices read on ${READ_ON}`}</p>
       </PageHero>
 
       <section className="bg-ink pb-20 sm:pb-28">

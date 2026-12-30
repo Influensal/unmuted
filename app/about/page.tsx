@@ -7,11 +7,11 @@ import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { Eyebrow, H2, em } from "@/components/premium";
-import { JsonLd, breadcrumbs, person } from "@/lib/jsonld";
+import { JsonLd, breadcrumbs, founder } from "@/lib/jsonld";
 import { ABOUT, BRAND, FOUNDER_TIME } from "@/lib/offer";
 
 const TITLE = `About ${BRAND.name}`;
-const DESC = `${BRAND.name} is ${BRAND.descriptor}. Founded by ${ABOUT.founderName}. Formerly called ${BRAND.formerName}.`;
+const DESC = `${BRAND.name} is ${BRAND.descriptor}. Founded by ${ABOUT.fullName}. Formerly called ${BRAND.formerName}.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,11 +41,7 @@ export default function AboutPage() {
     <main id="main-content" tabIndex={-1}>
       <JsonLd
         data={[
-          person({
-            name: ABOUT.founderName,
-            jobTitle: `${ABOUT.founderRole}, ${BRAND.name}`,
-            sameAs: ABOUT.profiles.map((p) => p.href),
-          }),
+          { "@context": "https://schema.org", ...founder },
           breadcrumbs([{ name: "About", path: "/about" }]),
         ]}
       />
@@ -60,7 +56,7 @@ export default function AboutPage() {
           {showPortrait && (
             <figure className="up-card self-start rounded-[28px] p-2.5">
               {hasPhoto ? (
-                <img src={`/${PHOTO}`} alt={`${ABOUT.founderName}, founder of ${BRAND.name}`} className="aspect-[4/5] w-full rounded-[22px] object-cover" />
+                <img src={`/${PHOTO}`} alt={`${ABOUT.fullName}, founder of ${BRAND.name}`} className="aspect-[4/5] w-full rounded-[22px] object-cover" />
               ) : (
                 <div className="up-stage grid aspect-[4/5] w-full place-items-center rounded-[22px] px-6 text-center">
                   <div>
@@ -70,7 +66,7 @@ export default function AboutPage() {
                 </div>
               )}
               <figcaption className="flex flex-wrap items-baseline gap-x-3 px-3 pb-2 pt-4">
-                <span className="font-medium">{ABOUT.founderName}</span>
+                <span className="font-medium">{ABOUT.fullName}</span>
                 <span className="text-[0.85rem]" style={{ color: "var(--mute)" }}>
                   {ABOUT.founderRole}{ABOUT.basedIn ? `, ${ABOUT.basedIn}` : ""}
                 </span>
@@ -80,7 +76,7 @@ export default function AboutPage() {
 
           <div className="self-center">
             <Eyebrow n="01">The founder</Eyebrow>
-            <H2 className="mt-5">Hi, {em(`I'm ${ABOUT.founderName}.`)}</H2>
+            <H2 className="mt-5">Hi, {em(`I'm ${ABOUT.fullName}.`)}</H2>
             <p className="mt-7 max-w-[36rem] text-[1.1rem] leading-relaxed">
               I run {BRAND.name}. Founders give us one hour a week to record. We make
               sure the investors, buyers and hires they need know who they are.
