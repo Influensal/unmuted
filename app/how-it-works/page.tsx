@@ -5,7 +5,6 @@ import PageHero from "@/components/PageHero";
 import Timeline from "@/components/Timeline";
 import HowItWorks from "@/components/sections/HowItWorks";
 import MonthlyOutput from "@/components/sections/MonthlyOutput";
-import SampleWork from "@/components/sections/SampleWork";
 import WeekLine from "@/components/WeekLine";
 import { Eyebrow, H2, em } from "@/components/premium";
 import ClosingCTA from "@/components/sections/ClosingCTA";
@@ -45,11 +44,9 @@ export default function HowItWorksPage() {
 
       <HowItWorks full n="01" />
 
-      <SampleWork n="02" />
-
       <section className="bg-ink py-20 sm:py-28">
         <div className="mx-auto max-w-[860px] px-5 sm:px-8">
-          <div className="flex justify-center"><Eyebrow n="03">An example week</Eyebrow></div>
+          <div className="flex justify-center"><Eyebrow n="02">An example week</Eyebrow></div>
           <H2 className="mt-5 text-center">What does a week {em("look like?")}</H2>
           <p className="measure mx-auto mt-5 text-center text-lg text-fog">
             The two highlighted steps are the only ones that need you.

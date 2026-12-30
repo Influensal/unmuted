@@ -10,9 +10,9 @@ import ClientStory from "@/components/sections/ClientStory";
 import HowItWorks from "@/components/sections/HowItWorks";
 import Pricing from "@/components/sections/Pricing";
 import VSL from "@/components/sections/VSL";
-import SampleWork from "@/components/sections/SampleWork";
 import IdeasBand from "@/components/sections/IdeasBand";
 import { SHOW_IDEAS } from "@/lib/launch";
+import HeroHook from "@/components/HeroHook";
 import ReelGrid from "@/components/ReelGrid";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 
@@ -25,11 +25,11 @@ export default function Home() {
       <JsonLd data={[service, faqPage(FAQ_PREVIEW, "/")]} />
       <main id="main-content" tabIndex={-1}>
       {/* ---------- hero ---------- */}
-    <section className="relative overflow-hidden px-5 pb-56 pt-36 sm:pb-72 sm:pt-44">
+    <section className="up-hero relative overflow-hidden px-5 pb-56 pt-36 sm:pb-72 sm:pt-44">
       <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(70% 50% at 50% 0%, var(--top-light), transparent 70%)" }} />
       <div className="pointer-events-none absolute left-1/2 top-[38%] h-[520px] w-[900px] -translate-x-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, var(--glow), transparent)", filter: "blur(20px)" }} />
       <div
-        className="pointer-events-none absolute inset-x-0 -bottom-[210px] h-[520px] sm:-bottom-[250px] sm:h-[600px]"
+        className="up-hero-wave pointer-events-none absolute inset-x-0 -bottom-[210px] h-[520px] sm:-bottom-[250px] sm:h-[600px]"
         style={{ WebkitMaskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)", maskImage: "radial-gradient(60% 60% at 50% 50%, #000 30%, transparent 75%)" }}
       >
         <Waveform name="hero" />
@@ -50,14 +50,10 @@ export default function Home() {
             <Chevron />
           </Link>
 
-          <h1 className="up-display up-rise mt-9" style={{ fontSize: "clamp(3.1rem, 8.4vw, 6.9rem)", lineHeight: 0.97, ["--d" as string]: "120ms" }}>
-            Be known by
-            <br />
-            <span className="up-serif up-metal" style={{ fontSize: "1.08em" }}>Demo Day.</span>
-          </h1>
+          <HeroHook />
 
           <p className="up-rise mx-auto mt-8 max-w-[34rem] text-[1.08rem] leading-relaxed sm:text-[1.2rem]" style={{ color: "var(--mute)", ["--d" as string]: "240ms" }}>
-            One hour a week on camera. We write, edit, post and reply on LinkedIn and X, in your voice.
+            Great on a call, silent online. <span style={{ color: "var(--fg)" }}>Give us one hour a week on camera</span> and be known by Demo Day. We write, edit, post and reply, in your voice.
           </p>
 
           <div className="up-rise mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ ["--d" as string]: "360ms" }}>
@@ -143,19 +139,17 @@ export default function Home() {
       </div>
     </section>
 
-    <SampleWork n="03" />
+    <HowItWorks n="03" />
 
-    <HowItWorks n="04" />
+    <Pricing n="04" />
 
-    <Pricing n="05" />
-
-    {SHOW_IDEAS && <IdeasBand n="06" />}
+    {SHOW_IDEAS && <IdeasBand n="05" />}
 
     {/* ---------- faq ---------- */}
     <section id="faq" className="scroll-mt-24 px-5 py-28 sm:py-40" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <div data-reveal>
-          <Eyebrow n={SHOW_IDEAS ? "07" : "06"}>Questions</Eyebrow>
+          <Eyebrow n={SHOW_IDEAS ? "06" : "05"}>Questions</Eyebrow>
           <H2 className="mt-5">Before {em("you ask.")}</H2>
           <Link href="/faq" className="up-link mt-6 inline-flex items-center gap-1.5 text-[0.95rem]">Every question <Chevron /></Link>
         </div>

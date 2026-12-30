@@ -465,70 +465,159 @@ a:hover > .up-chev {
 .up-nav-links::before {
   background: var(--ghost-line);
 }
-.up-tabs {
-  background: var(--ghost);
-  box-shadow: inset 0 0 0 1px var(--line);
+/* ——— the hero hook: "You're on mute", and the switch that ends it ——— */
+.up-hook {
+  font-size: clamp(2.95rem, 9.4vw, 7.4rem);
+  line-height: 1.02;
 }
-.up-tabs::before {
-  background: var(--btn-bg);
+.up-swap {
+  display: inline-grid;
+  text-align: left;
 }
-.up-tabs [role="tab"] {
-  color: var(--mute);
-  transition: color 0.3s;
+.up-swap > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: opacity 0.35s, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-.up-tabs [role="tab"]:hover {
-  color: var(--fg);
-}
-.up-tabs [aria-selected="true"],
-.up-tabs [aria-selected="true"]:hover {
-  color: var(--btn-fg);
-}
-.up-tabs:not([data-glide]) [aria-selected="true"] {
-  background: var(--btn-bg);
-}
-
-/* ——— the edit: filler struck out, kept words underlined ——— */
-.up-cut,
-.up-kept {
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 100% 1px;
-  transition: background-size 0.7s cubic-bezier(0.2, 0.7, 0.3, 1), color 0.45s, opacity 0.45s;
-}
-.up-cut {
-  opacity: 0.75;
-}
-.fx-ready [data-reveal]:not(.is-in) .up-cut {
-  background-size: 0% 1px;
-}
-.is-in .up-cut {
-  transition-delay: 0.6s;
-}
-.up-kept {
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-position: 0 96%;
-  background-size: 0% 1.5px;
-}
-.up-kept[data-on="true"] {
-  color: var(--fg);
-  background-size: 100% 1.5px;
-}
-.fx-ready [data-reveal]:not(.is-in) .up-kept {
-  background-size: 0% 1.5px;
-}
-.up-panel {
-  visibility: hidden;
-}
-.up-panel[data-on="true"] {
-  visibility: visible;
-}
-.up-panel .up-line {
+.up-swap > span:last-child,
+.up-hook[data-live="true"] .up-swap > span:first-child {
   opacity: 0;
-  transform: translateY(8px);
 }
-.up-panel[data-on="true"] .up-line {
+.up-swap > span:last-child {
+  transform: translateY(0.22em);
+}
+.up-hook[data-live="true"] .up-swap > span:first-child {
+  transform: translateY(-0.22em);
+}
+.up-hook[data-live="true"] .up-swap > span:last-child {
   opacity: 1;
   transform: none;
-  transition: opacity 0.4s, transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
-  transition-delay: calc(var(--n) * 55ms);
+}
+.up-hook-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  margin-top: 0.12em;
+}
+.up-mic {
+  --mic-h: 0.86em;
+  --mic-w: 2.2em;
+  position: relative;
+  width: var(--mic-w);
+  height: var(--mic-h);
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 999px !important;
+  background: var(--ghost-line);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--fg);
+  transition: background 0.45s, color 0.45s, transform 0.2s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+/* a full-size touch target on phones, where the pill is 41px tall */
+.up-mic::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.up-mic:active {
+  transform: scale(0.97);
+}
+.up-mic[aria-checked="true"] {
+  background: var(--accent);
+  color: #0a0a09;
+}
+.up-mic-knob {
+  position: absolute;
+  left: 0.07em;
+  top: 0.07em;
+  display: grid;
+  place-items: center;
+  width: calc(var(--mic-h) - 0.14em);
+  height: calc(var(--mic-h) - 0.14em);
+  border-radius: 999px;
+  background: #f4f1ea;
+  color: #d92d20;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1), color 0.3s;
+  animation: up-mic-peek 4.5s 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+.up-mic:hover .up-mic-knob {
+  animation: none;
+  transform: translateX(0.1em);
+}
+.up-mic[aria-checked="true"] .up-mic-knob {
+  animation: none;
+  color: #0a0a09;
+  transform: translateX(calc(var(--mic-w) - var(--mic-h)));
+}
+@keyframes up-mic-peek {
+  0%, 14%, 100% { transform: none; }
+  7% { transform: translateX(0.14em); }
+}
+.up-mic-knob svg {
+  width: 58%;
+  height: 58%;
+}
+.up-mic-slash {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 0.35s;
+}
+.up-mic[aria-checked="true"] .up-mic-slash {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.up-mic-label > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-body);
+  font-size: 0.29em;
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s;
+}
+.up-mic-label > span:first-child {
+  padding-left: calc(0.72em / 0.29);
+}
+.up-mic-label > span:last-child {
+  padding-right: calc(0.72em / 0.29);
+}
+.up-mic[aria-checked="false"] .up-mic-label > span:last-child,
+.up-mic[aria-checked="true"] .up-mic-label > span:first-child {
+  opacity: 0;
+}
+.up-app {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.2em;
+  color: var(--mute);
+  background: var(--ghost-line);
+  transition: background 0.5s, color 0.5s, transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.up-hook[data-live="true"] .up-app {
+  transform: translateY(-0.05em);
+}
+.up-hook[data-live="true"] .up-app-in {
+  color: #fff;
+  background: #0a66c2;
+  transition-delay: 0.12s;
+}
+.up-hook[data-live="true"] .up-app-x {
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  transition-delay: 0.24s;
+}
+/* muted: the wave behind the hero lies almost flat */
+.up-hero-wave {
+  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.8s;
+}
+.up-hero:has(.up-mic[aria-checked="false"]) .up-hero-wave {
+  transform: scaleY(0.1);
+  opacity: 0.65;
 }
 
 /* ——— labels that roll inside a fixed box ——— */
@@ -793,6 +882,7 @@ a:hover > .up-chev {
   .animate-pulse-dot,
   .animate-pulse-glow,
   .up-wave,
+  .up-mic-knob,
   .up-metal,
   .up-plan,
   .up-dot::after,
@@ -807,9 +897,11 @@ a:hover > .up-chev {
     animation: none;
   }
   .up-glide::before,
-  .up-cut,
-  .up-kept,
-  .up-panel[data-on="true"] .up-line,
+  .up-hero-wave,
+  .up-swap > span,
+  .up-mic,
+  .up-mic *,
+  .up-app,
   .up-roll > span,
   .up-state > span,
   .up-faq::details-content {
