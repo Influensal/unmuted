@@ -10,14 +10,14 @@ export default function Testimonials({ videos = false }: { videos?: boolean }) {
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="max-w-[760px]">
           <Eyebrow n="02">In their words</Eyebrow>
-          <H2 className="mt-5">What founders text us {em("after the first batch.")}</H2>
+          <H2 className="mt-5">What founders say {em("about working with us.")}</H2>
         </div>
 
         {videos && (
           <div className="mt-16">
             <VideoTestimonials />
             <p className="mt-6 text-[0.88rem]" style={{ color: "var(--mute)" }}>
-              These founders mention Weffex Studios. That was Unmuted Studio&rsquo;s name before the rebrand.
+              The videos mention Weffex Studios, our old name.
             </p>
           </div>
         )}

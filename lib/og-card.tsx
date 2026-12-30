@@ -59,19 +59,20 @@ export async function renderOgCard(size: { width: number; height: number }) {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 96,
+              fontSize: 66,
               lineHeight: 1.04,
               letterSpacing: -2.8,
               color: "#f4f4f2",
             }}
           >
-            <div style={{ display: "flex" }}>Be known by</div>
+            <div style={{ display: "flex" }}>You convinced YC</div>
+            <div style={{ display: "flex" }}>in 10 minutes.</div>
             <div style={{ display: "flex" }}>
-              <span style={{ color: "#e85d11" }}>Demo Day.</span>
+              <span style={{ color: "#e85d11" }}>Now everyone else.</span>
             </div>
           </div>
           <div style={{ display: "flex", fontSize: 28, color: "#b9bcc1" }}>
-            Unmuted Studio · a content team for YC founders
+            A content team for YC founders
           </div>
         </div>
         <div

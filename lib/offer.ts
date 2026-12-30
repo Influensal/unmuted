@@ -51,37 +51,29 @@ export const PILOT = {
   gets: [
     { figure: "8 to 10", label: "short videos, edited and captioned" },
     { figure: "6 to 8", label: "LinkedIn posts" },
-    { figure: "Daily", label: "X posts, all 14 days" },
-    { figure: "Daily", label: "replies on your posts" },
+    { figure: "Daily", label: "X posts, from day\u00a03" },
+    { figure: "Daily", label: "replies to your comments" },
   ],
   /** what happens in the minutes after paying */
   afterPay: [
-    "Your pilot page opens straight away, with your receipt.",
+    "Your pilot page opens right away, with your receipt.",
     "You book your onboarding call on it, any day that suits you, and answer four short questions.",
     "Abhinav emails you within a minute. Everything after that comes by email.",
   ],
   /** how recording works: no kit, no shipping */
   recording: "You record on your own phone or laptop, on a video call where we direct you live.",
   /** the two weeks, day by day. `day` counts from the onboarding call (0 = the call itself).
+      `yours` is what the founder has to do that day, if anything.
       Every page (/pilot, the plan pages, the founder's pilot page) reads this list. */
   days: [
-    { day: 0, title: "Your onboarding call", what: "One hour on a video call. We set up your frame and sound on your own phone or laptop, talk through what you want to be known for, and record your first videos with you.", you: true },
-    { day: 1, title: "Your profile rebuild", what: "New LinkedIn headline, About and banner, and your X bio, ready to approve.", you: false },
-    { day: 2, title: "Your first posts", what: "Written posts to approve in one link, about 10 minutes. They go out the same day.", you: false },
-    { day: 4, title: "Your first videos", what: "Edited, captioned videos to approve. Posting and replies run every day from here.", you: false },
-    { day: 6, title: "Your scripts arrive", what: "Scripts and talking points for your second recording, written from what you already say.", you: false },
-    { day: 7, title: "Your second recording", what: "One hour, scripted and directed the same way, at a time you pick.", you: true },
-    { day: 11, title: "One-page recap", what: "What went out, what people responded to, and what we'd do next.", you: false },
-    { day: 13, title: "You decide", what: "Stay, and it becomes Unmuted 90 with your $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back.", you: true },
-  ],
-  /** the same two weeks in short steps */
-  timeline: [
-    { when: "Right after paying", what: "You book your onboarding call, any day that suits you, and answer four short questions." },
-    { when: "Day 1", what: "Your onboarding call: one hour on your own phone or laptop. We set up your frame and record your first videos with you." },
-    { when: "Days 2 to 14", what: "You approve each batch in about 10 minutes. We post on LinkedIn and X and handle replies every day." },
-    { when: "Week 2", what: "Your second recording hour, scripted and directed the same way." },
-    { when: "Day 12", what: "A one-page recap: what shipped, the best piece, and next month's plan." },
-    { when: "Day 14", what: "You decide. Stay, and it becomes Unmuted 90 with the $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back." },
+    { day: 0, title: "Your onboarding call", what: "One hour on a video call. We set up your frame and sound on your own phone or laptop, talk through what you want to be known for, and record your first videos with you.", you: true, yours: "1 hour" },
+    { day: 1, title: "Your profile rebuild", what: "New LinkedIn headline, About and banner, and your X bio, ready to approve.", you: false, yours: "10 min" },
+    { day: 2, title: "Your first posts", what: "Written posts to approve in one link. They go out the same day, and we post and reply daily from here.", you: false, yours: "10 min" },
+    { day: 4, title: "Your first videos", what: "Edited, captioned videos to approve. They go out over the rest of the two weeks.", you: false, yours: "10 min" },
+    { day: 6, title: "Your scripts arrive", what: "Scripts and talking points for your second recording, written from what you already say.", you: false, yours: "" },
+    { day: 7, title: "Your second recording", what: "One hour, scripted and directed the same way, at a time you pick.", you: true, yours: "1 hour" },
+    { day: 11, title: "One-page recap", what: "What went out, what people responded to, and what we'd do next.", you: false, yours: "" },
+    { day: 13, title: "You decide", what: "Stay, and it becomes Unmuted 90 with your $1,000 off month one. Stop, and that's it. If you wouldn't post the work, you get the $1,000 back.", you: true, yours: "Your call" },
   ],
 };
 
@@ -124,9 +116,9 @@ export const MONTHLY_OUTPUT = [
 export const MONTHLY_TILES = [
   { figure: "16–20", label: "short videos", detail: "scripted, edited and captioned" },
   { figure: "12–16", label: "LinkedIn posts", detail: "written in your voice" },
-  { figure: "daily", label: "X posts", detail: "every day of the week" },
-  { figure: "daily", label: "replies", detail: "comments handled for you" },
-  { figure: "1 page", label: "monthly report", detail: "what worked, what changes next" },
+  { figure: "Daily", label: "X posts", detail: "every day of the week" },
+  { figure: "Daily", label: "replies", detail: "comments handled for you" },
+  { figure: "1-page", label: "monthly report", detail: "what worked, what changes next" },
 ];
 
 /** the named bonuses */

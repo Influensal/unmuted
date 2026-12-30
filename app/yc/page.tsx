@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
+import DemoDayLine from "@/components/DemoDayLine";
+import Rows from "@/components/sections/Rows";
+import { em } from "@/components/premium";
 import ClosingCTA from "@/components/sections/ClosingCTA";
 import { JsonLd, breadcrumbs } from "@/lib/jsonld";
-import { BONUSES, BRAND, FOUNDER_TIME, KEY_DATE, PILOT } from "@/lib/offer";
+import { BONUSES, FOUNDER_TIME, KEY_DATE } from "@/lib/offer";
 
 const TITLE = "Content for YC founders, from batch day to Demo Day";
 const DESC = `What a YC founder should post in each part of the batch: the first weeks, the run-up to Demo Day, Demo Day week and the raise after. ${KEY_DATE.label} is ${KEY_DATE.display}.`;
 
+const ul = "up-link underline underline-offset-4";
 const DEMO_DAY_KIT = BONUSES.find((b) => b.name === "Demo Day kit");
 
 /* the batch, phase by phase. Example posts from clients will be added here
@@ -36,7 +40,7 @@ const PHASES = [
   },
   {
     when: "Demo Day week",
-    goal: "Be the founder investors already recognise.",
+    goal: "Be the founder investors already recognize.",
     posts: [
       "The one-line pitch, said on camera.",
       "The proof: traction, customers, the team.",
@@ -66,7 +70,7 @@ export default function YCPage() {
     <main id="main-content" tabIndex={-1}>
       <JsonLd data={breadcrumbs([{ name: "For YC founders", path: "/yc" }])} />
       <PageHero
-        eyebrow="for yc founders"
+        eyebrow="for YC founders"
         title={
           <>
             Content for YC founders, from batch day to{" "}
@@ -75,14 +79,14 @@ export default function YCPage() {
         }
         lede="Start in the first weeks of the batch. By Demo Day, investors, buyers and hires should already know who you are."
       >
-        <p className="mono-label mt-8 text-mist">{`${KEY_DATE.label} is ${KEY_DATE.display}`}</p>
+        <DemoDayLine className="mt-8 text-[0.95rem]" />
       </PageHero>
 
       <section className="bg-ink pb-20 sm:pb-28">
-        <ol className="mx-auto max-w-[760px] space-y-5 px-5 sm:px-8">
+        <ol className="mx-auto grid max-w-[1240px] gap-5 px-5 md:grid-cols-2 lg:gap-6">
           {PHASES.map((ph, i) => (
-            <li key={ph.when} className="card-surface rounded-3xl p-7 text-left sm:p-8">
-              <span className="font-mono text-sm text-signal">{`0${i + 1}`}</span>
+            <li key={ph.when} className="up-card rounded-[28px] p-7 text-left sm:p-10">
+              <span className="up-serif text-[1.6rem]" style={{ color: "var(--accent)" }}>{i + 1}</span>
               <h2 className="font-display mt-3 text-2xl text-paper">{ph.when}</h2>
               <p className="mt-2 text-paper">{ph.goal}</p>
               <ul className="mt-5 space-y-2.5">
@@ -98,45 +102,17 @@ export default function YCPage() {
         </ol>
       </section>
 
-      <section className="bg-ink pb-20 sm:pb-28">
-        <div className="prose-u px-5 sm:px-0">
-          <h2>When should a YC founder start posting?</h2>
-          <p className="answer">In the first weeks of the batch.</p>
-          <p>
-            Every week you wait is one less week of audience before investors
-            look you up. People trust names they&rsquo;ve seen many times, and
-            that takes weeks, not days.
-          </p>
-
-          <h2>What is the Demo Day kit?</h2>
-          <p className="answer">{DEMO_DAY_KIT?.detail}</p>
-          <p>
-            It&rsquo;s included in every {BRAND.name}{" "}plan. You don&rsquo;t book
-            a separate shoot: it fits into your normal recording hour.
-          </p>
-
-          <h2>How much time does this take in the batch?</h2>
-          <p className="answer">
-            About 70 minutes a week: one recorded hour and a{" "}
-            {FOUNDER_TIME.approvalMinutes}-minute approval.
-          </p>
-          <p>
-            We write the scripts, direct the recording, edit, post on LinkedIn
-            and X, and reply every day. Read <Link href="/how-it-works">how a week works</Link>.
-          </p>
-
-          <h2>Can I start in the middle of the batch?</h2>
-          <p className="answer">
-            Yes. Start any day: your two weeks begin at your onboarding call.
-          </p>
-          <p>
-            Try it for two weeks with <Link href="/pilot">the pilot</Link>. More
-            answers in our guides on{" "}
-            <Link href="/guides/when-yc-founders-should-start-posting">when to start posting</Link> and{" "}
-            <Link href="/guides/what-yc-founders-should-post-before-demo-day">what to post before Demo Day</Link>.
-          </p>
-        </div>
-      </section>
+      <Rows
+        label="Good to know"
+        title={<>Posting {em("during the batch.")}</>}
+        rows={[
+          { q: "When should I start posting?", a: <>In the first weeks of the batch. People trust names they&rsquo;ve seen many times, and that takes weeks, not days. Our guide covers <Link href="/guides/when-yc-founders-should-start-posting" className={ul}>when to start</Link>.</> },
+          { q: "What is the Demo Day kit?", a: `${DEMO_DAY_KIT?.detail} It's included in every plan.` },
+          { q: "How much time does it take?", a: <>About 70 minutes a week: one recorded hour and a {FOUNDER_TIME.approvalMinutes}-minute approval. See <Link href="/how-it-works" className={ul}>how a week works</Link>.</> },
+          { q: "Can I start in the middle of the batch?", a: <>Yes, any day. Try it for two weeks with <Link href="/pilot" className={ul}>the pilot</Link>.</> },
+          { q: "What if my Demo Day has passed?", a: "Then your buyers and hires matter most. We post the raise, your customers and what you're building, so they know you before the first call." },
+        ]}
+      />
 
       <ClosingCTA />
     </main>

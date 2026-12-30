@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Waveform, Chevron } from "../premium";
-import DemoDayLine from "../DemoDayLine";
-import { CTA, LINKS, START_LINE } from "@/lib/offer";
+import { CTA, LINKS, PILOT, usd } from "@/lib/offer";
 
 /* the close: a quiet panel. One headline, one line, two buttons, with the
    waveform sitting low so it stays clear of the words. Used at the bottom of every page. */
@@ -21,12 +20,14 @@ export default function ClosingCTA() {
         </div>
         <div className="relative">
           <h2 className="up-display mx-auto max-w-[820px] text-balance" style={{ fontSize: "clamp(2.5rem, 5.6vw, 4.6rem)", lineHeight: 1.06 }}>
-            Demo Day is coming. <span className="up-serif up-metal block">Be known first.</span>
+            They&rsquo;ll look you up. <span className="up-serif up-metal block">Give them something to find.</span>
           </h2>
-          <DemoDayLine className="mx-auto mt-9 max-w-[46rem] text-balance" after={START_LINE} />
+          <p className="mx-auto mt-9 max-w-[46rem] text-balance" style={{ color: "var(--mute)" }}>
+            {`Try it for ${PILOT.weeks} weeks. ${PILOT.refundShort}`}
+          </p>
           <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={LINKS.pilot} className="up-btn up-btn-light whitespace-nowrap px-5 py-3.5 text-[0.95rem] sm:px-6 sm:text-base">
-              {CTA.pilot} <Chevron />
+              {CTA.pilotShort} <span style={{ opacity: 0.6 }}>{usd(PILOT.price)}</span> <Chevron />
             </Link>
             <Link href={LINKS.call} className="up-btn up-btn-ghost px-6 py-3.5">
               {CTA.call}

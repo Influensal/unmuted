@@ -10,6 +10,7 @@ import { glideTo } from "./glide";
 import { CTA, LINKS as OFFER_LINKS } from "@/lib/offer";
 
 const LINKS = [
+  { label: "How it works", href: "/how-it-works" },
   { label: "Work", href: "/work" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
@@ -18,7 +19,6 @@ const LINKS = [
 /* the mobile overlay: the same pages plus the two ways to start */
 const OVERLAY_LINKS = [
   ...LINKS,
-  { label: "How it works", href: "/how-it-works" },
   { label: CTA.pilotShort, href: OFFER_LINKS.pilot },
   { label: CTA.call, href: OFFER_LINKS.call },
 ];

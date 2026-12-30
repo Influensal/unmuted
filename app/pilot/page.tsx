@@ -3,14 +3,12 @@ import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import FAQAccordion from "@/components/FAQAccordion";
-import Timeline from "@/components/Timeline";
 import PilotButton from "@/components/PilotButton";
 import ClientStory from "@/components/sections/ClientStory";
 import ClosingCTA from "@/components/sections/ClosingCTA";
-import DemoDayLine from "@/components/DemoDayLine";
 import WhyNot from "@/components/sections/WhyNot";
 import FitCheck from "@/components/sections/FitCheck";
-import { Eyebrow, H2, Section, em } from "@/components/premium";
+import { Chevron, Eyebrow, H2, Section, em } from "@/components/premium";
 import { FAQ_CATEGORIES } from "@/data/faqData";
 import { JsonLd, breadcrumbs, faqPage } from "@/lib/jsonld";
 import { BRAND, CTA, LINKS, PILOT, PLAN, usd } from "@/lib/offer";
@@ -18,9 +16,27 @@ import { BRAND, CTA, LINKS, PILOT, PLAN, usd } from "@/lib/offer";
 const TITLE = `The ${PILOT.weeks}-week pilot: try ${BRAND.name} for ${usd(PILOT.price)}`;
 const DESC = `Try ${BRAND.name} for ${PILOT.weeks} weeks for ${usd(PILOT.price)}. ${PILOT.recordingHours} recording hours on your own phone or laptop, about two weeks of content made and posted. ${PILOT.refund}`;
 
-const PILOT_FAQ = FAQ_CATEGORIES.find((c) => c.id === "pilot")?.items ?? [];
+/* only questions this page hasn't already answered */
+const ASK = ["Do I need any equipment?", "I'm not good on camera. Will it look awkward?", "Will it sound like me?", "How does approval work?", "Who owns the content?", "When can I start?"];
+const ALL_QA = FAQ_CATEGORIES.flatMap((c) => c.items);
+const PILOT_FAQ = ASK.flatMap((q) => ALL_QA.find((i) => i.q === q) ?? []);
 
-const dayLabel = (d: number) => `Day ${d + 1}`;
+const GETS = [
+  ...PILOT.gets,
+  { figure: "New profile", label: "LinkedIn headline, About and banner, and your X bio" },
+  { figure: "Recap", label: "one page on what went out and what people responded to" },
+];
+
+const DEAL = [
+  { q: "If you wouldn't post it", a: `You get the full ${usd(PILOT.price)} back. You decide that, not us, and you don't have to give a reason. Just tell us by day 14.` },
+  { q: "If you want to stay", a: `It becomes ${PLAN.name}: ${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm}. We take the ${usd(PILOT.price)} off, so month one is ${usd(PLAN.monthlyPrice - PILOT.price)}.` },
+  { q: "If you want to stop", a: "Then it ends there, and you keep everything we made. Nothing is ever charged automatically." },
+];
+
+const WEEKS = [
+  { name: "Week 1", days: PILOT.days.filter((d) => d.day < 7) },
+  { name: "Week 2", days: PILOT.days.filter((d) => d.day >= 7) },
+];
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,128 +66,140 @@ export default function PilotPage() {
         ]}
       />
       <PageHero
-        eyebrow="the pilot"
-        title={
-          <>
-            Try {BRAND.name} for <span className="up-serif up-metal">two weeks.</span>
-          </>
-        }
-        lede={`${usd(PILOT.price)}, once. One hour a week on your own phone or laptop, and about two weeks of content, made and posted. ${PILOT.refund}`}
+        eyebrow={`The ${PILOT.weeks}-week pilot`}
+        title={<>We run your LinkedIn and X <span className="up-serif up-metal">for two weeks.</span></>}
+        lede={`You record for one hour a week, on your own phone or laptop. We write the scripts, direct you live, edit, post and reply. ${usd(PILOT.price)}, once.`}
       >
-        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-7">
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PilotButton className="w-full sm:w-auto" />
-          <Link href={LINKS.call} className="up-link text-[0.95rem]">
-            or {CTA.call.toLowerCase()}
+          <Link href={LINKS.call} className="up-btn up-btn-ghost w-full justify-center px-6 py-3.5 sm:w-auto">
+            {CTA.call}
           </Link>
         </div>
-        <p className="mt-6 text-[0.9rem]" style={{ color: "var(--mute)" }}>{PILOT.start}</p>
-        <DemoDayLine className="mt-2 text-[0.9rem]" />
+        <p className="mt-6 text-[0.9rem]" style={{ color: "var(--mute)" }}>{PILOT.refundShort}</p>
       </PageHero>
 
-      <ClientStory brief />
-
-      {/* what goes out */}
+      {/* what you get */}
       <Section rule>
         <div data-reveal className="max-w-[720px]">
-          <Eyebrow n="02">In two weeks</Eyebrow>
-          <H2 className="mt-5">What goes out {em("under your name.")}</H2>
+          <Eyebrow n="01">What you get</Eyebrow>
+          <H2 className="mt-5">What {usd(PILOT.price)} {em("gets you.")}</H2>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {PILOT.gets.map((g, i) => (
-            <div key={g.label} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }} className="up-card rounded-[24px] p-6 sm:p-8">
-              <p className="up-display text-[2rem] sm:text-[2.6rem]" style={{ lineHeight: 1 }}>{g.figure}</p>
-              <p className="mt-3 text-[0.95rem]" style={{ color: "var(--mute)" }}>{g.label}</p>
+        <ul data-reveal className="up-card mt-14 grid grid-cols-2 overflow-hidden rounded-[28px] lg:grid-cols-3">
+          {GETS.map((g) => (
+            <li key={g.label} className="p-5 sm:p-9" style={{ boxShadow: "inset -1px -1px 0 var(--line)" }}>
+              <p className="up-display text-[1.45rem] sm:text-[2.6rem]" style={{ lineHeight: 1 }}>{g.figure}</p>
+              <p className="mt-3 text-[0.92rem] leading-relaxed sm:mt-4 sm:text-base" style={{ color: "var(--mute)" }}>{g.label}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* day by day */}
+      <Section rule id="days">
+        <div data-reveal className="max-w-[760px]">
+          <Eyebrow n="02">Day by day</Eyebrow>
+          <H2 className="mt-5">What happens {em("in the two weeks.")}</H2>
+          <p className="mt-6 max-w-[40rem] text-[1.05rem] leading-relaxed" style={{ color: "var(--mute)" }}>
+            Day 1 is your onboarding call, on any day you pick. The gold tags show what we need from you.
+            Everything else is our job.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-5 lg:grid-cols-2 lg:gap-6">
+          {WEEKS.map((w, i) => (
+            <div key={w.name} data-reveal className="up-card rounded-[28px] p-7 sm:p-10">
+              <h3 className="up-display text-[1.6rem]">{w.name}</h3>
+              <ol className="mt-6">
+                {w.days.map((d) => (
+                  <li key={d.day} className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[4rem_1fr]" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+                    <p className="up-serif text-[1.25rem]" style={{ color: d.yours ? "var(--accent)" : "var(--mute)", lineHeight: 1.3 }}>{`Day ${d.day + 1}`}</p>
+                    <div>
+                      <div className="flex items-start justify-between gap-4">
+                        <h4 className="text-[1.1rem] font-medium">{d.title}</h4>
+                        {d.yours && (
+                          <span className="shrink-0 rounded-full px-3 py-1 text-[0.78rem]" style={{ background: "var(--accent-soft)", color: "var(--accent)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }}>
+                            {d.yours === "Your call" ? d.yours : `You: ${d.yours}`}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 leading-relaxed" style={{ color: "var(--mute)" }}>{d.what}</p>
+                    </div>
+                  </li>
+                ))}
+                {i === 1 && (
+                  <li className="grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[4rem_1fr]" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+                    <p className="up-serif text-[1.25rem]" style={{ color: "var(--mute)", lineHeight: 1.3 }}>Daily</p>
+                    <div>
+                      <h4 className="text-[1.1rem] font-medium">We post and reply</h4>
+                      <p className="mt-2 leading-relaxed" style={{ color: "var(--mute)" }}>From day 3 to day 14, we post for you and reply to your comments.</p>
+                    </div>
+                  </li>
+                )}
+              </ol>
             </div>
           ))}
         </div>
-        <p data-reveal className="mt-8 max-w-[44rem]" style={{ color: "var(--mute)" }}>
-          Plus a profile rebuild in week one: your LinkedIn headline, About and banner, and your X bio. Nothing to ship or set up. {PILOT.recording}
-        </p>
       </Section>
 
       {/* the money */}
       <Section rule id="start">
-        <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,460px)] lg:gap-20">
           <div data-reveal>
             <Eyebrow n="03">The deal</Eyebrow>
-            <H2 className="mt-5">{usd(PILOT.price)}, {em("with a way out.")}</H2>
-            <div className="mt-10 space-y-8 text-[1.05rem] leading-relaxed">
-              <div>
-                <p className="up-display text-xl">What if I don&rsquo;t like it?</p>
-                <p className="mt-2" style={{ color: "var(--mute)" }}>
-                  {PILOT.refund} The test is simple: would you put your name on it? If not, the pilot was free.
-                </p>
-              </div>
-              <div>
-                <p className="up-display text-xl">What happens on day 14?</p>
-                <p className="mt-2" style={{ color: "var(--mute)" }}>
-                  {`${PILOT.rollover} ${PLAN.name} is ${usd(PLAN.monthlyPrice)} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice, so month one costs ${usd(PLAN.monthlyPrice - PILOT.price)}. Nothing is charged automatically.`}
-                </p>
-              </div>
-              <p style={{ color: "var(--mute)" }}>
-                Everything in the plan is on the <Link href="/pricing" className="up-link">pricing page</Link>.
-              </p>
-            </div>
+            <H2 className="mt-5">Pay once. {em("Decide on day 14.")}</H2>
+            <dl className="mt-10" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+              {DEAL.map((d) => (
+                <div key={d.q} className="py-7" style={{ boxShadow: "inset 0 -1px 0 var(--line)" }}>
+                  <dt className="text-[1.15rem] font-medium">{d.q}</dt>
+                  <dd className="mt-2 leading-relaxed" style={{ color: "var(--mute)" }}>{d.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/pricing" className="up-link mt-7 inline-flex items-center gap-1.5 text-[0.95rem]">See the monthly plan <Chevron /></Link>
           </div>
 
-          <aside data-reveal className="up-card order-first self-start lg:order-none rounded-[28px] p-8 sm:p-10" aria-label="The pilot price">
-            <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>You pay</p>
-            <p className="up-display mt-3 text-[4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</p>
-            <p className="mt-2" style={{ color: "var(--mute)" }}>for the two weeks. Your time: one hour a week.</p>
-            <div className="mt-6 flex gap-3 rounded-[18px] p-4" style={{ background: "var(--accent-soft)", boxShadow: "inset 0 0 0 1px var(--accent-line)" }}>
-              <span aria-hidden="true" style={{ color: "var(--positive, var(--accent))" }}>✓</span>
-              <p className="text-[0.95rem]"><b className="font-medium">Full refund</b> if you wouldn&rsquo;t post what we make.</p>
-            </div>
-            <PilotButton className="mt-8 w-full" />
-            <SecureLine />
-            <div className="my-8 h-px" style={{ background: "var(--line)" }} />
-            <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>Right after you pay</p>
-            <ol className="mt-4 space-y-3">
-              {PILOT.afterPay.map((step, i) => (
-                <li key={step} className="flex gap-3 text-[0.95rem] leading-relaxed">
-                  <span className="up-serif text-[1.1rem]" style={{ color: "var(--accent)" }}>{i + 1}</span>
-                  <span style={{ color: "var(--fg-2, var(--fg))" }}>{step}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-[0.85rem]" style={{ color: "var(--mute)" }}>{PILOT.start}</p>
+          <aside data-reveal className="up-plan self-start" aria-label="The pilot price">
+            <article className="p-8 sm:p-10">
+              <p style={{ color: "var(--mute)" }}>{`The ${PILOT.weeks}-week pilot`}</p>
+              <p className="mt-4 flex items-baseline gap-2.5">
+                <span className="up-display text-[4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</span>
+                <span style={{ color: "var(--mute)" }}>once</span>
+              </p>
+              <PilotButton className="mt-8 w-full" price={false} />
+              <SecureLine />
+              <div className="my-8 h-px" style={{ background: "var(--line)" }} />
+              <p className="font-medium">Right after you pay</p>
+              <ol className="mt-4 space-y-3">
+                {PILOT.afterPay.map((step, i) => (
+                  <li key={step} className="flex gap-3 text-[0.95rem] leading-relaxed">
+                    <span className="up-serif w-3 shrink-0 text-[1.1rem]" style={{ color: "var(--accent)" }}>{i + 1}</span>
+                    <span style={{ color: "var(--mute)" }}>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </article>
           </aside>
         </div>
       </Section>
 
-      {/* the two weeks */}
+      <div style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
+        <ClientStory brief n="04" />
+      </div>
+
+      <FitCheck n="05" />
+
+      <WhyNot n="06" />
+
       <Section rule>
-        <div data-reveal className="mx-auto max-w-[760px] text-center">
-          <div className="flex justify-center"><Eyebrow n="04">Day 1 to 14</Eyebrow></div>
-          <H2 className="mt-5">One hour a week from you. {em("The rest is on us.")}</H2>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <div>
+            <Eyebrow n="07">Questions</Eyebrow>
+            <H2 className="mt-5">Before {em("you start.")}</H2>
+            <Link href="/faq" className="up-link mt-6 inline-flex items-center gap-1.5 text-[0.95rem]">Every question <Chevron /></Link>
+          </div>
+          <FAQAccordion items={PILOT_FAQ} />
         </div>
-        {/* folded, so the price stays close; the text is in the page either way */}
-        <details className="up-faq mx-auto mt-10 max-w-[760px]">
-          <summary className="up-btn up-btn-ghost mx-auto flex w-fit cursor-pointer list-none items-center gap-3 px-6 py-3.5">
-            See every day <span className="up-plus inline-block transition duration-300" aria-hidden="true">+</span>
-          </summary>
-          <div className="mt-10">
-            <Timeline
-              items={PILOT.days.map((d) => ({ label: dayLabel(d.day), title: d.title, body: d.what, accent: d.you }))}
-            />
-          </div>
-        </details>
       </Section>
-
-      <WhyNot n="05" />
-
-      {PILOT_FAQ.length > 0 && (
-        <Section rule>
-          <div className="mx-auto max-w-[760px]">
-            <H2>Pilot {em("questions")}</H2>
-            <div className="mt-8">
-              <FAQAccordion items={PILOT_FAQ} />
-            </div>
-          </div>
-        </Section>
-      )}
-
-      <FitCheck />
 
       <ClosingCTA />
     </main>

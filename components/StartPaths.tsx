@@ -61,7 +61,7 @@ function Paths() {
     <>
       <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
         <Card active={path === "pilot"}>
-          <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>The way in</p>
+          <p className="text-[0.85rem]" style={{ color: "var(--accent)" }}>Start here</p>
           <h2 className="up-display mt-3 text-[1.8rem]">Start the {PILOT.weeks}-week pilot</h2>
           <p className="mt-4 flex items-baseline gap-2.5">
             <span className="up-display text-[3rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</span>

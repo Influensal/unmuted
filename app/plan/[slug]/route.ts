@@ -312,8 +312,8 @@ ${pieces.length ? `<section class="sec alt" id="content">
       <ul class="gets reveal">
         <li><b>8 to 10</b><span>short videos, edited and captioned</span></li>
         <li><b>6 to 8</b><span>LinkedIn posts</span></li>
-        <li><b>Daily</b><span>X posts, for all 14 days</span></li>
-        <li><b>Daily</b><span>replies on your posts</span></li>
+        <li><b>Daily</b><span>X posts, from day 3</span></li>
+        <li><b>Daily</b><span>replies to your comments</span></li>
       </ul>
       <p class="also reveal"><b>Also included:</b> ${w27 ? "a profile rebuild, a Demo Day kit and an investor update draft." : "a profile rebuild."} Nothing to ship or set up: you record on your own phone or laptop.</p>
     </div>

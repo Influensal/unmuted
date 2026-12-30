@@ -28,19 +28,17 @@ export default function StartPage() {
       <PageHero
         eyebrow="start"
         title={<>Two ways to <span className="up-serif up-metal">start.</span></>}
-        lede="Try the work for two weeks, or talk to us first. Both take a minute to book."
+        lede="Try us for two weeks, or talk to us first."
       />
 
       <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-32">
         <StartPaths />
 
         <div className="mt-12 flex flex-col items-center gap-4">
-          <a
-            href={`mailto:${BRAND.email}`}
-            className="up-link"
-          >
-            {BRAND.email}
-          </a>
+          <p style={{ color: "var(--mute)" }}>
+            Rather write? Email{" "}
+            <a href={`mailto:${BRAND.email}`} className="up-link underline underline-offset-4">{BRAND.email}</a>
+          </p>
         </div>
       </div>
     </main>

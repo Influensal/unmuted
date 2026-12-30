@@ -3,7 +3,8 @@ import path from "node:path";
 import { BRAND } from "@/lib/offer";
 import { JsonLd, videoObject } from "@/lib/jsonld";
 import { SHOTS } from "@/data/proof";
-import { Eyebrow, H2, Shot, em } from "../premium";
+import Link from "next/link";
+import { Chevron, Eyebrow, H2, Shot, em } from "../premium";
 
 /* The proof strip, on the second screen: one real founder on camera, with
    two real founder texts beside him. Nothing here is made up.
@@ -28,12 +29,20 @@ const COMPANIES = "founder of Vendo (YC S26) and Gradon (YC F26)";
 const exists = (file: string) =>
   fs.existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")));
 
-/* `more` adds two extra founder texts underneath, for the homepage; `brief` drops
-   the second text on phones (for /pilot, to keep the price close) */
-export default function ClientStory({ more = false, brief = false }: { more?: boolean; brief?: boolean }) {
+/* `more` adds two extra founder texts underneath, for the homepage; `brief` is the
+   short version for /pilot: the video, with the heading and one text beside it;
+   `study` links to the case study */
+export default function ClientStory({ more = false, brief = false, study = false, n = "01" }: { more?: boolean; brief?: boolean; study?: boolean; n?: string }) {
   if (!exists(VIDEO)) return null;
   const poster = exists(POSTER) ? POSTER : undefined;
   const captions = exists(CAPTIONS);
+
+  const heading = (
+    <>
+      <Eyebrow n={n}>Founder story</Eyebrow>
+      <H2 className="mt-5">A two-time YC founder, {em("in his own words.")}</H2>
+    </>
+  );
 
   return (
     <section id="client-story" className="scroll-mt-24 px-5 py-24 sm:py-36">
@@ -47,12 +56,19 @@ export default function ClientStory({ more = false, brief = false }: { more?: bo
         })}
       />
       <div className="mx-auto max-w-[1200px]">
-        <div data-reveal className="max-w-[720px]">
-          <Eyebrow n="01">From the batch</Eyebrow>
-          <H2 className="mt-5">A two-time YC founder, {em("in his own words.")}</H2>
-        </div>
+        {!brief && (
+          <div data-reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-[720px]">{heading}</div>
+            {study && (
+              <Link href="/work/vendo" className="up-btn up-btn-ghost self-start px-5 py-3 text-[0.92rem] sm:self-auto">
+                Vendo case study <Chevron />
+              </Link>
+            )}
+          </div>
+        )}
+        {brief && <div data-reveal className="lg:hidden">{heading}</div>}
 
-        <div className="mt-16 grid gap-5 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-6">
+        <div className={`grid gap-5 ${brief ? "mt-12 items-center lg:mt-0 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-20" : "mt-14 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-6"}`}>
           <figure data-reveal className="up-card overflow-hidden rounded-[28px] p-2.5">
             <video
               controls
@@ -74,13 +90,14 @@ export default function ClientStory({ more = false, brief = false }: { more?: bo
           </figure>
 
           <div className="grid gap-5 lg:gap-6">
+            {brief && <div data-reveal className="mb-6 hidden lg:block">{heading}</div>}
             {QUOTE && (
               <blockquote data-reveal className="up-display text-balance" style={{ fontSize: "clamp(1.5rem, 2.8vw, 2.2rem)", lineHeight: 1.12 }}>
                 &ldquo;{QUOTE}&rdquo;
               </blockquote>
             )}
-            {SHOTS.slice(0, 2).map((s, i) => (
-              <div key={s.src} data-reveal style={{ ["--d" as string]: `${(i + 1) * 120}ms` }} className={brief && i > 0 ? "hidden lg:flex" : "flex"}>
+            {(brief ? SHOTS.slice(1, 2) : SHOTS.slice(0, 2)).map((s, i) => (
+              <div key={s.src} data-reveal style={{ ["--d" as string]: `${(i + 1) * 120}ms` }} className="flex">
                 <div className="flex w-full flex-col">
                   <Shot s={s} />
                 </div>

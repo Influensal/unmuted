@@ -306,7 +306,7 @@ ${
     <div class="sec-head">
       <p class="eyebrow reveal">Step 1</p>
       <h2 class="reveal">Book your onboarding call, <em>any day that suits you.</em></h2>
-      <p class="lede reveal">One hour on a video call, on your own phone or laptop. No kit, no studio. We set up your frame and sound together, talk through what you want to be known for, and record your first videos while we direct you live. Your two weeks start that day.</p>
+      <p class="lede reveal">One hour on a video call, on your own phone or laptop. Nothing to buy or ship. We set up your frame and sound together, talk through what you want to be known for, and record your first videos while we direct you live. Your two weeks start that day.</p>
     </div>
     <div class="booked reveal" id="booked" ${bookedAt ? "" : "hidden"}>
       <i aria-hidden="true">✓</i>

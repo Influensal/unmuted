@@ -3,7 +3,7 @@ import { Eyebrow, H2, em } from "../premium";
 const FOR = [
   "You're in a YC batch, or raised in the last 12 months",
   "Your buyers, hires or investors are on LinkedIn or X",
-  "You want to be known before Demo Day, not after it",
+  "You want people to know you before the first call",
   "You can give one hour a week on camera",
 ];
 
@@ -11,7 +11,7 @@ const NOT = [
   "You haven't launched and have nothing to show",
   "You won't go on camera",
   "You want an AI avatar or made-up stories",
-  "You want follower counts more than buyers and hires",
+  "You care more about follower counts than buyers and hires",
 ];
 
 function List({ items, yes }: { items: string[]; yes: boolean }) {
@@ -44,12 +44,12 @@ function List({ items, yes }: { items: string[]; yes: boolean }) {
   );
 }
 
-export default function FitCheck() {
+export default function FitCheck({ n }: { n?: string }) {
   return (
-    <section className="px-5 pb-24 sm:pb-36">
+    <section className="px-5 py-24 sm:py-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="max-w-[760px]">
-          <Eyebrow>Fit check</Eyebrow>
+          <Eyebrow n={n}>Fit check</Eyebrow>
           <H2 className="mt-5">Is this {em("for you?")}</H2>
         </div>
         <div data-reveal className="up-card mt-14 grid overflow-hidden rounded-[28px] md:grid-cols-2">

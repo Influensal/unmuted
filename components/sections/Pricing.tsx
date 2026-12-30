@@ -14,7 +14,7 @@ export default function Pricing({ bare = false, n = "01" }: { bare?: boolean; n?
     {!bare && (
           <div data-reveal className="mx-auto max-w-[760px] text-center">
             <div className="flex justify-center"><Eyebrow n={n}>Pricing</Eyebrow></div>
-            <H2 className="mt-5">One plan. {em("No call needed to see the price.")}</H2>
+            <H2 className="mt-5">One plan, {em("one price.")}</H2>
           </div>
         )}
 
@@ -32,7 +32,7 @@ export default function Pricing({ bare = false, n = "01" }: { bare?: boolean; n?
             <span className="up-display text-[3.6rem] sm:text-[4.4rem]" style={{ lineHeight: 1 }}>{usd(PLAN.monthlyPrice)}</span>
             <span style={{ color: "var(--mute)" }}>/ month</span>
           </p>
-          <p className="mt-3" style={{ color: "var(--mute)" }}>{`${PLAN.noticeDays} days’ notice to stop. No setup fee.`}</p>
+          <p className="mt-3" style={{ color: "var(--mute)" }}>{`No setup fee. After ${PLAN.termDays} days, stop with ${PLAN.noticeDays} days’ notice.`}</p>
           <div className="my-9 h-px" style={{ background: "var(--line)" }} />
           <ul className="grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
             {MONTHLY_TILES.map((t) => (
@@ -53,7 +53,7 @@ export default function Pricing({ bare = false, n = "01" }: { bare?: boolean; n?
       </div>
 
       <article data-reveal style={{ ["--d" as string]: "120ms" }} className="up-card flex flex-col rounded-[28px] p-8 sm:p-11">
-        <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>The way in</p>
+        <p className="text-[0.85rem]" style={{ color: "var(--mute)" }}>Start here</p>
         <h3 className="up-display mt-3 text-[1.8rem]">{`The ${PILOT.weeks}-week pilot`}</h3>
         <p className="mt-6 flex items-baseline gap-2">
           <span className="up-display text-[3.6rem] sm:text-[4.4rem]" style={{ lineHeight: 1 }}>{usd(PILOT.price)}</span>

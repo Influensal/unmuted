@@ -25,8 +25,8 @@ const COST: QAItem = {
   a: `${price} a month for ${PLAN.termDays} days, then ${PLAN.afterTerm} with ${PLAN.noticeDays} days' notice. No setup fee. You can start with a ${PILOT.weeks}-week pilot for ${pilotPrice}.`,
 };
 const TRIAL: QAItem = {
-  q: "Is there a trial?",
-  a: `Yes. A ${PILOT.weeks}-week pilot for ${pilotPrice}. You get ${word(PILOT.recordingHours)} recording hours and about two weeks of content, made and posted. ${PILOT.refund}`,
+  q: "Can I try it first?",
+  a: `Yes, with a ${PILOT.weeks}-week pilot for ${pilotPrice}. You get ${word(PILOT.recordingHours)} recording hours and about two weeks of content, made and posted. ${PILOT.refund}`,
 };
 const TIME: QAItem = {
   q: "How much of my time does it take?",
@@ -93,7 +93,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       },
       {
         q: "What if I don't like what you make?",
-        a: `You get your money back. ${PILOT.refund}`,
+        a: `You get the full ${pilotPrice} back. If you wouldn't post it, tell us by day 14. You don't have to give a reason.`,
       },
       {
         q: "What happens after the pilot?",

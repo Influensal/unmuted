@@ -26,4 +26,4 @@ export function pageOpenGraph(path: string, title: string, description: string) 
 }
 
 /* same text as `alt` in app/opengraph-image.tsx */
-const OG_ALT = "Unmuted Studio. Be known by Demo Day. A content team for YC founders.";
+const OG_ALT = "Unmuted Studio. You convinced YC in 10 minutes. Now everyone else. A content team for YC founders.";

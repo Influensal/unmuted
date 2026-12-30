@@ -27,7 +27,7 @@ export default function WeekLine() {
         {DAYS.map((d) => <span key={d}>{d}</span>)}
       </div>
       <figcaption className="mt-7 flex flex-col gap-2 text-[0.95rem] sm:flex-row sm:justify-between">
-        <span>Every line is one hour of your week. <span style={{ color: "var(--accent)" }}>Gold is ours.</span></span>
+        <span>Every line is one hour of your week. <span style={{ color: "var(--accent)" }}>Gold is what we need from you.</span></span>
         <span style={{ color: "var(--mute)" }}>{`1 hour to record, ${FOUNDER_TIME.approvalMinutes} minutes to approve`}</span>
       </figcaption>
     </figure>

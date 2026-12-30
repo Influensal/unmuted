@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageOpenGraph } from "@/lib/site";
 import PageHero from "@/components/PageHero";
 import ReelGrid from "@/components/ReelGrid";
@@ -11,7 +10,7 @@ import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 import { BRAND } from "@/lib/offer";
 
 const TITLE = "The work: real videos and founder messages";
-const DESC = `Real short videos ${BRAND.name} made for founders, a YC founder on camera, and the messages founders sent us after their first batch.`;
+const DESC = `Real short videos ${BRAND.name} made for founders, a YC founder on camera, and the messages founders send us.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -27,7 +26,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="the work"
         title="What does the work look like?"
-        lede="Real videos from founders we work with, filmed in one recorded hour, then cut, captioned and posted by us."
+        lede="Videos we've made, and what founders say about working with us."
       />
 
       <section className="bg-ink pb-20 text-center sm:pb-28">
@@ -36,13 +35,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <ClientStory />
-
-      <section className="bg-ink pb-16 text-center">
-        <Link href="/work/vendo" className="link-orange text-lg text-fog transition-colors hover:text-paper">
-          Read the Vendo case study →
-        </Link>
-      </section>
+      <ClientStory study />
 
       <Testimonials videos />
       <ClosingCTA />

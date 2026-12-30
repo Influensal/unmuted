@@ -22,7 +22,7 @@ export function Waveform({ name }: { name: "hero" | "close" }) {
   );
 }
 
-/* "01  ——  From the batch" */
+/* "01  ——  Founder story" */
 export function Eyebrow({ n, children }: { n?: string; children: ReactNode }) {
   return (
     <p className="flex items-center gap-3 text-[0.8rem] font-medium" style={{ color: "var(--mute)" }}>
@@ -50,7 +50,7 @@ export type ShotData = { src: string; w: number; from: string; alt: string };
 
 export function Shot({ s, lazy = false, minH = "" }: { s: ShotData; lazy?: boolean; minH?: string }) {
   return (
-    <figure className="up-card up-lift flex flex-col overflow-hidden rounded-[28px] p-2.5">
+    <figure className="up-card up-lift flex flex-1 flex-col overflow-hidden rounded-[28px] p-2.5">
       <div className={`up-stage grid flex-1 place-items-center rounded-[22px] px-6 py-10 ${minH}`}>
         <img src={s.src} alt={s.alt} loading={lazy ? "lazy" : undefined} className="up-shot h-auto w-full rounded-xl" style={{ maxWidth: s.w }} />
       </div>

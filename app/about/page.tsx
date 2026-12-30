@@ -52,7 +52,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="about"
         title={<>Who is behind {em(`${BRAND.name}?`)}</>}
-        lede={`${BRAND.name} is ${BRAND.descriptor}. It is run by ${ABOUT.founderName}.`}
+        lede={`${BRAND.name} is ${BRAND.descriptor}.`}
       />
 
       <section className="px-5 pb-24 sm:pb-36">
@@ -79,7 +79,7 @@ export default function AboutPage() {
           )}
 
           <div className="self-center">
-            <Eyebrow n="01">Who runs it</Eyebrow>
+            <Eyebrow n="01">The founder</Eyebrow>
             <H2 className="mt-5">Hi, {em(`I'm ${ABOUT.founderName}.`)}</H2>
             <p className="mt-7 max-w-[36rem] text-[1.1rem] leading-relaxed">
               I run {BRAND.name}. Founders give us one hour a week to record. We make

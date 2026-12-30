@@ -27,7 +27,7 @@ function ApprovalFlow() {
           <span style={{ color: "var(--mute)" }}>minutes, start to finish</span>
         </p>
         <p className="mt-5 max-w-sm leading-relaxed" style={{ color: "var(--mute)" }}>
-          You watch the batch once, tap approve, and it’s live all week. Nothing else to do.
+          You go through the week’s videos and posts once and tap approve. We post them, day by day.
         </p>
       </div>
       <ApprovalDemo slots={SCHEDULE} />

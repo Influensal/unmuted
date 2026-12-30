@@ -93,15 +93,15 @@ export default function Home() {
       </div>
     </section>
 
-    <ClientStory more />
+    <HowItWorks />
 
     {/* ---------- the work ---------- */}
-    <section id="work" className="scroll-mt-24 px-5 pb-28 sm:pb-40">
+    <section id="work" className="scroll-mt-24 px-5 pt-24 sm:pt-36" style={{ boxShadow: "inset 0 1px 0 var(--line)" }}>
       <div className="mx-auto max-w-[1200px]">
         <div data-reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-[640px]">
             <Eyebrow n="02">The work</Eyebrow>
-            <H2 className="mt-5">Filmed in one hour. {em("Posted all week.")}</H2>
+            <H2 className="mt-5">Some of the videos {em("we\u2019ve made.")}</H2>
           </div>
           <Link href="/work" className="up-btn up-btn-ghost self-start px-5 py-3 text-[0.92rem] sm:self-auto">All work <Chevron /></Link>
         </div>
@@ -112,7 +112,7 @@ export default function Home() {
       </div>
     </section>
 
-    <HowItWorks n="03" />
+    <ClientStory more study n="03" />
 
     <Pricing n="04" />
 
